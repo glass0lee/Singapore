@@ -11,8 +11,29 @@
   "background_color": "#f9efda",
   "theme_color": "#203db0",
   "icons": [
-    { "src": "icons/merlion-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/merlion-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/merlion-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icons/merlion-v2-any-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/merlion-v2-any-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/merlion-v2-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/merlion-v2-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

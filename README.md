@@ -30,23 +30,24 @@ python3 -m http.server 8765 --bind 127.0.0.1     # 이 폴더에서
 
 ## 상하이 v2.9.1에서 옮긴 것
 
-`sw.js`·`js/offline.js`(해시 검증 캐시, 캐시 이름 `sg-trip-`), `js/search.js`의 searchNorm·matchAt·matchRank, `js/v28.js`의 famOpen·famLoad·famImportFile, `js/app.js`의 바우처 IndexedDB 구조, `js/route-map.js`의 ‘일정 사이 이동 버튼’ 방식. 상하이의 지도·중국어 주문·디즈니 콘텐츠와 저장 키(`shTrip*`, `ShanghaiTripLayout_v1`)는 가져오지 않았어요. 원본 상하이 앱 파일은 건드리지 않았어요.
+`sw.js`·`js/offline.js`(해시 검증 캐시, 캐시 이름 `sg-trip-`), `js/search.js`의 searchNorm·matchAt·matchRank, `js/app.js`의 바우처 IndexedDB 구조, `js/route-map.js`의 ‘일정 사이 이동 버튼’ 방식. 상하이의 지도·중국어 주문·디즈니 콘텐츠와 저장 키(`shTrip*`, `ShanghaiTripLayout_v1`)는 가져오지 않았어요. 원본 상하이 앱 파일은 건드리지 않았어요.
 
 ## 기기 저장 이름(싱가포르 전용)
 
-`localStorage: sgTrip2027.*` · `IndexedDB: SingaporeTrip2027_v1(바우처), sgTrip2027FamilyPhotos(가족 사진)` · `Cache: sg-trip-<버전>` · 매니페스트 `id: singapore-family-2027-02-26`
+`localStorage: sgTrip2027.*` · `IndexedDB: SingaporeTrip2027_v1(바우처)` · `Cache: sg-trip-<버전>` · 매니페스트 `id: singapore-family-2027-02-26`
 
-## 공개 파일과 가족 파일
+## 사진 (2026-12-03 가족 결정으로 변경)
 
-- 이 폴더에는 예약번호·예약서·가족 책 사진이 **없어요**. 공개 호스팅에 올려도 되는 파일만 있어요.
-- 가족 책 사진 78장은 `singapore-family-photos.json`(제공된 `tools/build_family_import.py`로 생성)으로 따로 전달해 각 휴대폰에서 가져와요.
-- 웹 사진은 출처 파일에 라이선스가 적힌 2장(센트럴 소방서 CC BY-SA 3.0, 플라워 돔 CC BY 2.0)만 넣었어요. 나머지 17장은 이용 조건을 확인하지 못해 뺐고, 그 자리는 가족 책 사진이나 선 아이콘이 보여요. 허락을 확인하면 `tools/build-data.py`의 `WEB_OK`에 ID를 추가하고 `photos/web/`에 파일을 넣으세요.
+- 새 휴대폰에서도 사진이 바로 보이도록 **웹 사진 19장(`photos/web`)과 여행책 사진 78장(`photos/book`)을 앱 파일에 넣었어요.** 가져오기 기능은 없앴어요.
+- 대표 사진 순서: 웹 사진(출발·귀국편 = 싱가포르항공, 도착·합류·출국 준비 = 창이공항 등) → 책 사진 → 없으면 선 아이콘(공원 미선택 때의 ‘공원 안에서 점심’ 1곳).
+- **주의:** 웹 사진 중 라이선스가 적힌 것은 2장(센트럴 소방서 CC BY-SA 3.0, 플라워 돔 CC BY 2.0)뿐이에요. 나머지 17장과 책 사진은 이용 허락을 확인하지 않은 채 공개 저장소에 올라가 있어요. 내리려면 `tools/build-data.py`의 `WEB_OK`에서 ID를 빼거나 `photos/book`의 파일을 지우고 다시 빌드하세요.
+- 예약번호·예약서는 이 폴더에 없어요. 각 휴대폰의 바우처 탭에만 저장돼요.
 
 ## 시험
 
 ```
 node tools/test-time.js                                   # 다음 일정 계산(시간대 3종)
-python3 tools/e2e-test.py <가족사진.json> <캡처 폴더>      # 5절 확인 장면 73개(Playwright + 크롬)
+python3 tools/e2e-test.py "" <캡처 폴더>                  # 확인 장면 76개(Playwright + 크롬)
 ```
 
 시험용 시각(`?now=2027-02-27T08:45:00+08:00`)은 localhost에서만 먹혀요. 배포 주소에서는 항상 휴대폰의 실제 시각을 써요.

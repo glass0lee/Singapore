@@ -21,7 +21,7 @@ function photoBox(c, p, cls) {
 function creditHTML(c) {
   if (!c) return "";
   if (c.web) return '<p class="credit">' + esc(c.web.caption) + ' · <a href="' + esc(c.web.page) + '" target="_blank" rel="noopener">사진 · ' + esc(c.web.credit) + "</a>" + (c.web.license ? ' · <a href="' + esc(c.web.licenseUrl) + '" target="_blank" rel="noopener">' + esc(c.web.license) + "</a> · 크기 조정" : "") + "</p>";
-  return '<p class="credit">' + esc(c.caption) + " · 가족 책 사진</p>";
+  return '<p class="credit">' + esc(c.caption) + " · 여행책 사진</p>";
 }
 const timeText = e => (e.date !== D.days[e.day].date ? T.shortDate(e.date) + " " : "") + T.clock(e);
 const whenText = e => T.dateLabel(e.date) + " · " + T.clock(e) + " 예정";
@@ -152,7 +152,7 @@ function backSheet() {
 function albumHTML(targets, title) {
   const rows = famRows(targets); if (!rows.length) return "";
   const key = targets.join(",");
-  return '<section class="album"><h3>' + esc(title || "책에서 본 모습") + " <small>" + rows.length + "장 · 이 휴대폰에만 있어요</small></h3><div class=\"album-row\">" +
+  return '<section class="album"><h3>' + esc(title || "책에서 본 모습") + " <small>" + rows.length + "장</small></h3><div class=\"album-row\">" +
     rows.map((r, i) => '<button type="button" class="thumb" data-act="photo" data-id="' + esc(key + "#" + i) + '" aria-label="' + esc(r.caption) + ' 크게 보기"><img src="' + famUrl(r.id) + '" alt="" width="' + r.width + '" height="' + r.height + '" loading="lazy"><span>' + esc(r.caption) + "</span></button>").join("") + "</div></section>";
 }
 function foodHTML(id) {
@@ -186,7 +186,7 @@ function choiceHTML(r) {
 function openEvent(id) {
   const e = EV[id], v = eventView(e), c = cover(v.r.id), p = v.p, flight = p.noMap && /plane|airport/.test(p.icon);
   const cardText = p.adult && !v.r.choiceKey && place(e.place).adult !== v.desc ? (state.kid && p.child ? p.child : p.adult) : "";
-  const html = (c ? '<button type="button" class="detail-photo" data-act="photo" data-id="' + esc(p.albums.join(",") + "#0") + '" aria-label="사진 크게 보기"' + (c.fam ? "" : " disabled") + '><img src="' + esc(c.src) + '" alt="' + esc(c.caption) + '"></button>' : '<div class="detail-icon" aria-hidden="true">' + ICON[p.icon] + "</div>") +
+  const html = (c ? '<button type="button" class="detail-photo" data-act="photo" data-id="' + esc(p.albums.join(",") + "#0") + '" aria-label="사진 크게 보기"' + (p.albums.length && famRows(p.albums).length ? "" : " disabled") + '><img src="' + esc(c.src) + '" alt="' + esc(c.caption) + '"></button>' : '<div class="detail-icon" aria-hidden="true">' + ICON[p.icon] + "</div>") +
     '<div class="pad"><p class="when">' + esc(whenText(e)) + (v.note ? " · " + esc(v.note) : "") + "</p><h2 id=\"sheetTitle\">" + esc(v.title) + "</h2>" + creditHTML(c) +
     '<p class="lead" id="sheetDesc">' + esc(v.desc) + "</p>" + (cardText && cardText !== v.desc ? '<p class="more">' + esc(cardText) + "</p>" : "") +
     choiceHTML(v.r) +
@@ -198,7 +198,7 @@ function openEvent(id) {
 function openPlace(id) {
   const p = place(id), c = cover(id);
   const isChoice = Object.values(D.choices).find(ch => ch.options && ch.options.includes(id));
-  const html = (c ? '<button type="button" class="detail-photo" data-act="photo" data-id="' + esc(p.albums.join(",") + "#0") + '" aria-label="사진 크게 보기"' + (c.fam ? "" : " disabled") + '><img src="' + esc(c.src) + '" alt="' + esc(c.caption) + '"></button>' : '<div class="detail-icon" aria-hidden="true">' + ICON[p.icon] + "</div>") +
+  const html = (c ? '<button type="button" class="detail-photo" data-act="photo" data-id="' + esc(p.albums.join(",") + "#0") + '" aria-label="사진 크게 보기"' + (p.albums.length && famRows(p.albums).length ? "" : " disabled") + '><img src="' + esc(c.src) + '" alt="' + esc(c.caption) + '"></button>' : '<div class="detail-icon" aria-hidden="true">' + ICON[p.icon] + "</div>") +
     '<div class="pad"><p class="when">' + esc(p.category) + "</p><h2 id=\"sheetTitle\">" + esc(p.title) + "</h2>" + creditHTML(c) + '<p class="lead" id="sheetDesc">' + esc(state.kid && p.child ? p.child : p.adult) + "</p>" +
     (isChoice ? choiceHTML({ choiceKey: "x", picker: Object.keys(D.choices).find(k => D.choices[k] === isChoice) }) : "") + placeBody(id) + "</div>";
   openSheet("장소 안내", html, "place:" + id);
@@ -220,7 +220,7 @@ function openPhoto(id) {
   const [key, idx] = String(id).split("#"), rows = famRows(key.split(","));
   if (!rows.length) return;
   let i = Math.min(Number(idx) || 0, rows.length - 1);
-  const draw = () => { const r = rows[i]; $("#sheetBody").innerHTML = '<div class="viewer"><div class="viewer-scroll" id="viewerScroll"><img id="viewerImg" src="' + famUrl(r.id) + '" alt="' + esc(r.caption) + '" width="' + r.width + '" height="' + r.height + '"></div><p class="viewer-cap"><b>' + esc(r.caption) + "</b> 가족이 가져온 여행책 사진이에요.</p><div class=\"viewer-row\">" +
+  const draw = () => { const r = rows[i]; $("#sheetBody").innerHTML = '<div class="viewer"><div class="viewer-scroll" id="viewerScroll"><img id="viewerImg" src="' + famUrl(r.id) + '" alt="' + esc(r.caption) + '" width="' + r.width + '" height="' + r.height + '"></div><p class="viewer-cap"><b>' + esc(r.caption) + "</b> 여행책에서 본 사진이에요.</p><div class=\"viewer-row\">" +
     btn("photoGo", -1, "◀ 이전", "btn", rows.length > 1 ? "" : " disabled") + '<b aria-live="polite">' + (i + 1) + " / " + rows.length + "</b>" + btn("photoGo", 1, "다음 ▶", "btn", rows.length > 1 ? "" : " disabled") + btn("photoZoom", "", "크게 · 작게", "btn") + "</div></div>"; };
   sheetStack.push(["사진", ""]); $("#sheetKind").textContent = "사진"; draw();
   openPhoto.go = d => { i = (i + d + rows.length) % rows.length; draw(); };
@@ -280,9 +280,8 @@ function renderSettings() {
     '<section class="set"><h2>보기</h2><div class="acts">' + btn("big", "", (state.big ? "✓ 큰 글씨 켜짐" : "큰 글씨 켜기"), "btn" + (state.big ? " on" : ""), ' aria-pressed="' + state.big + '"') + btn("kid", "", (state.kid ? "✓ 아이 보기 켜짐" : "아이 보기 켜기"), "btn" + (state.kid ? " on" : ""), ' aria-pressed="' + state.kid + '"') + '</div><p class="hint">기본·큰 글씨·아이 보기는 모두 같은 일정을 읽어요.</p></section>' +
     '<section class="set"><h2>가족이 고른 곳</h2><ul class="lines"><li>2/27 온실: <b id="setDome">' + (dome ? esc(place(dome).title) : "아직 고르지 않았어요 (두 곳 중 한 곳)") + "</b></li><li>3/1 공원: <b id=\"setPark\">" + (park ? esc(place(park).title) + " · 점심 " + esc(place(D.choices["@meal"].map[park]).title) : "아직 고르지 않았어요 (두 곳 중 한 곳)") + '</b></li></ul><div class="acts">' + btn("event", "d2-07", "온실 고르기") + btn("event", "d4-02", "공원 고르기") + "</div></section>" +
     '<section class="set" id="setOffline"><h2>오프라인 준비</h2><div id="setOfflineBox">' + offlinePanel() + "</div></section>" +
-    '<section class="set" id="setFam"><h2>가족 책 사진</h2><p id="famCount"><b>' + (famBlobs.size ? "이 휴대폰에 가져온 가족 책 사진 " + famBlobs.size + "장" : "이 휴대폰에 가져온 가족 책 사진이 없어요.") + '</b></p><div class="acts"><label class="btn primary filebtn' + (famBusy ? " busy" : "") + '">가족 책 사진 가져오기<input type="file" id="famFile" accept="application/json,.json"' + (famBusy ? " disabled" : "") + '></label></div><p class="rule" id="famStatus"' + (famStatus ? "" : " hidden") + ">" + esc(famStatus) + '</p><p class="hint">가족이 받은 ‘singapore-family-photos.json’ 파일을 한 번 고르면 사진 78장이 이 휴대폰에만 저장돼요. 앱 파일(오프라인 준비)의 개수에는 들어가지 않아요.</p></section>' +
-    '<section class="set"><h2>이 휴대폰에만 보관하는 것</h2><ul class="lines"><li>바우처 파일 ' + files.length + "개와 예약 메모</li><li>가족 책 사진 " + famBlobs.size + "장</li><li>온실·공원 선택, 다녀온 곳·이동 확인 표시, 색칠, 글씨 크기</li></ul><p class=\"hint\">위치는 추적하지 않아요. 길찾기를 누를 때만 구글 지도가 현재 위치를 써요. 구글 지도 길찾기에는 인터넷이 필요해요.</p></section>" +
-    '<section class="set"><h2>사진 출처</h2>' + Object.values(D.web).map(w => '<p class="credit">' + esc(w.caption) + ' · <a href="' + esc(w.page) + '" target="_blank" rel="noopener">' + esc(w.credit) + '</a> · <a href="' + esc(w.licenseUrl) + '" target="_blank" rel="noopener">' + esc(w.license) + "</a> · 크기 조정</p>").join("") + '<p class="hint">그 밖의 장소 사진은 가족 책 사진을 가져오면 보여요. 사진이 없는 곳은 선 아이콘으로 보여요.</p></section>' +
+    '<section class="set"><h2>이 휴대폰에만 보관하는 것</h2><ul class="lines"><li>바우처 파일 ' + files.length + "개와 예약 메모</li><li>온실·공원 선택, 다녀온 곳·이동 확인 표시, 색칠, 글씨 크기</li></ul><p class=\"hint\">위치는 추적하지 않아요. 길찾기를 누를 때만 구글 지도가 현재 위치를 써요. 구글 지도 길찾기에는 인터넷이 필요해요.</p></section>" +
+    '<section class="set"><h2>사진 출처</h2>' + Object.values(D.web).map(w => '<p class="credit">' + esc(w.caption) + ' · <a href="' + esc(w.page) + '" target="_blank" rel="noopener">' + esc(w.credit) + "</a>" + (w.license ? ' · <a href="' + esc(w.licenseUrl) + '" target="_blank" rel="noopener">' + esc(w.license) + "</a>" : "") + " · 크기 조정</p>").join("") + '<p class="hint">그 밖의 장소 사진은 가족이 찍어 둔 여행책 사진 " + D.fam.length + "장이에요. 모두 앱에 들어 있어 따로 가져올 필요가 없어요.</p></section>' +
     '<section class="set"><h2>공식 안내 링크</h2><p class="hint">운영 시간·공연·가격은 여행 직전에 운영기관 안내로 다시 확인해요.</p><ul class="links">' + D.officialLinks.map(([n, u]) => "<li>" + ext(u, esc(n) + " ↗", "textlink") + "</li>").join("") + "</ul></section>" +
     '<section class="set"><h2>앱 정보</h2><p class="hint">싱가포르 가족 여행수첩 · 2027. 2. 26.~3. 1. · 디자인 1A 폴라로이드 산책<br>앱 식별자 ' + esc(D.trip) + "</p></section>";
 }
@@ -350,11 +349,6 @@ document.addEventListener("input", e => {
 });
 document.addEventListener("change", async e => {
   const t = e.target;
-  if (t.id === "famFile") {
-    const f = t.files[0]; t.value = ""; if (!f) return;
-    famBusy = true; famStatus = "사진을 확인하고 있어요…"; renderSettings();
-    await famImportFile(f); famBusy = false; render();
-  }
   if (t.id === "voucherFile") {
     const slot = t.dataset.slot, list = [...t.files]; t.value = ""; if (!list.length) return;
     try {
@@ -372,5 +366,5 @@ setInterval(tick, 15000);
 
 /* ───────── 시작 ───────── */
 render();
-Promise.all([famLoad(), readFiles()]).then(() => { if (!$("#sheet").open) { const y = window.scrollY; render(); window.scrollTo(0, y); } });
+readFiles().then(() => { if (!$("#sheet").open) { const y = window.scrollY; render(); window.scrollTo(0, y); } });
 startOffline();

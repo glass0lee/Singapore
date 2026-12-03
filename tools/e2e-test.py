@@ -239,7 +239,7 @@ async def main():
         man = await pg.evaluate("fetch(document.querySelector('link[rel=manifest]').href).then(r => r.json())")
         icons = await pg.evaluate("""async () => { const m = await (await fetch('manifest.webmanifest')).json(); const out = [];
           for (const i of m.icons) { const b = await (await fetch(i.src)).blob(); const bm = await createImageBitmap(b); out.push(i.src + ' ' + bm.width + 'x' + bm.height + ' ' + i.purpose); } return out; }""")
-        check("설치와 보관", "매니페스트: 싱가포르 전용 ID·시작 경로·범위, 머라이언 192/512 아이콘", man["id"] == "singapore-family-2027-02-26" and man["start_url"] == "./index.html" and man["scope"] == "./" and man["display"] == "standalone" and icons == ["icons/merlion-192.png 192x192 any", "icons/merlion-512.png 512x512 any", "icons/merlion-512.png 512x512 maskable"], icons)
+        check("설치와 보관", "매니페스트: 싱가포르 전용 ID·시작 경로·범위, 머라이언 192/512 아이콘", man["id"] == "singapore-family-2027-02-26" and man["start_url"] == "./index.html" and man["scope"] == "./" and man["display"] == "standalone" and icons == ["icons/merlion-v2-any-192.png 192x192 any", "icons/merlion-v2-any-512.png 512x512 any", "icons/merlion-v2-maskable-192.png 192x192 maskable", "icons/merlion-v2-maskable-512.png 512x512 maskable"], icons)
         await pg.click("#nav button[data-id=settings]")
         await pg.wait_for_function("document.querySelector('#offlineState') && document.querySelector('#offlineState').dataset.state==='ready'", timeout=30000)
         cnt = await pg.inner_text("#offlineCount"); caches = await pg.evaluate("caches.keys()")
@@ -266,7 +266,35 @@ async def main():
         check("설치와 보관", "오프라인·다시 실행 뒤 바우처 파일 2개와 메모 유지, 저장한 이미지 열림", nfile == 2 and memo == "TEST-MEMO" and shown and ok_img == 300, (nfile, memo, ok_img))
         await pg.click("#sheetClose")
         dbs = await pg.evaluate("indexedDB.databases().then(d => d.map(x => x.name).sort())"); keys = await pg.evaluate("Object.keys(localStorage)")
-        check("설치와 보관", "저장소 이름이 싱가포르 전용(상하이 앱과 분리)", dbs == sorted(["SingaporeTrip2027_v1", "sgTrip2027FamilyPhotos"]) and all(k.startswith("sgTrip2027.") for k in keys), (dbs, keys))
+        check("설치와 보관", "저장소 이름이 싱가포르 전용(상하이 앱과 분리)", dbs == ["SingaporeTrip2027_v1"] and all(k.startswith("sgTrip2027.") for k in keys), (dbs, keys))
+        await ctx.close()
+
+        # ───────── 7. 아무 파일도 가져오지 않은 새 브라우저의 기본 사진 ─────────
+        ctx, pg = await ctx_page()
+        await pg.goto(BASE); await pg.wait_for_selector("#hero"); await pg.wait_for_timeout(600)
+        h = await hero(pg)
+        check("기본 사진", "새 브라우저 홈 ‘다음 일정’에 실제 사진(첫 일정 = 싱가포르항공)", h["img"].endswith("photos/web/plane.webp") and await pg.evaluate("document.querySelector('.hero-img').naturalWidth > 0"), h["img"])
+        await pg.screenshot(path=str(SHOTS / "fresh-home-360.png"))
+        want = {"d1-01": "web/plane", "d1-02": "web/plane", "d1-03": "web/changi", "d1-04": "web/changi", "d1-05": "web/changi", "d4-08": "web/plane", "d4-09": "web/plane"}
+        total = 0; missing = []; srcs = {}
+        for d in range(4):
+            await pg.click(f".daytabs button[data-id='{d}']"); await pg.wait_for_timeout(500)
+            rows = await pg.evaluate(f"[...document.querySelectorAll('#day-{d+1} .stop')].map(e => {{ const i = e.querySelector('.instant-photo img'); return [e.dataset.id, i ? i.getAttribute('src') : '', !!(i && i.complete && i.naturalWidth > 0)]; }})")
+            for sid, src, ok in rows:
+                srcs[sid] = src; total += ok
+                if not ok: missing.append(sid)
+            await pg.evaluate(NAV_OFF); await pg.locator(f"#day-{d+1}").screenshot(path=str(SHOTS / f"fresh-day{d+1}-360.png")); await pg.evaluate(NAV_ON)
+        check("기본 사진", f"1~4일차 41개 일정 중 {total}개에 실제 사진(미선택 ‘공원 안에서 점심’만 아이콘)", total == 40 and missing == ["d4-03"], missing)
+        check("기본 사진", "부산·인천 출발과 귀국편 = 싱가포르항공, 도착·합류 = 창이공항", all(v in srcs[k] for k, v in want.items()), {k: srcs[k] for k in want})
+        await pg.click(".stop[data-id='d4-02']"); await pg.click("button[data-id='park:river']"); await pg.wait_for_function("document.querySelector('#sheetTitle').textContent==='리버 원더스'"); await pg.click("#sheetClose"); await pg.wait_for_timeout(400)
+        ok = await pg.evaluate("(() => { const i = document.querySelector('#ev-d4-03 .instant-photo img'); return !!(i && i.naturalWidth > 0 && i.getAttribute('src').includes('riverLunch')); })()")
+        check("기본 사진", "공원을 고르면 점심에도 사진(마마 판다 키친)", ok)
+        await pg.click(".daytabs button[data-id='1']"); await pg.click(".stop[data-id='d2-01']"); n = await pg.locator("#sheet .album .thumb").count(); await pg.click("#sheet .album .thumb >> nth=0"); big = await pg.evaluate("document.querySelector('#viewerImg').naturalWidth"); await pg.click("#sheetClose")
+        check("기본 사진", f"장소 상세에서 책 사진 추가 보기(야쿤 {n}장)와 크게 보기", n == 4 and big > 0, (n, big))
+        await pg.click("#nav button[data-id=settings]"); await pg.wait_for_function("document.querySelector('#offlineState') && document.querySelector('#offlineState').dataset.state==='ready'", timeout=60000); await pg.click("#nav button[data-id=home]")
+        await ctx.set_offline(True); await pg.reload(); await pg.wait_for_selector("#hero"); await pg.click("button[data-act='allDays']"); await pg.wait_for_timeout(1500)
+        off = await pg.evaluate("[...document.querySelectorAll('.instant-photo img')].filter(i => i.complete && i.naturalWidth > 0).length")
+        check("기본 사진", f"오프라인에서도 사진 {off}장 표시(앱 파일로 저장)", off == 41, off)
         await ctx.close()
 
         # 상하이 콘텐츠가 섞이지 않았는지(실행 파일 전체)

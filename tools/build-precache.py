@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """오프라인에 필요한 앱 파일 목록(offline-files.js)을 SHA-256과 함께 만들어요. 상하이 tools/build-precache.py와 같은 형식이에요.
-가족 책 사진·예약서는 넣지 않아요(각자 휴대폰에만 보관). 사용: python3 tools/build-precache.py"""
+예약서·예약번호는 넣지 않아요(각자 휴대폰에만 보관). 웹 사진 19장과 책 사진 78장은 앱 파일에 들어 있어요. 사용: python3 tools/build-precache.py"""
 import hashlib, json, pathlib
 root = pathlib.Path(__file__).resolve().parent.parent
 paths = ["index.html", "manifest.webmanifest", "css/app.css"]
-paths += sorted(str(p.relative_to(root)) for d in ("js", "icons", "photos/web") for p in (root / d).glob("*") if p.is_file())
+paths += sorted(str(p.relative_to(root)) for d in ("js", "icons", "photos/web", "photos/book") for p in (root / d).glob("*") if p.is_file())
 files = []
 for rel in paths:
     b = (root / rel).read_bytes()

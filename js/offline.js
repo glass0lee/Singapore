@@ -22,7 +22,7 @@ function offlinePanel() {
   const o = offline, a = o.active, p = o.pending, st = offlineState();
   const shown = (st === "downloading" || st === "failed") && p ? p : (a || p || { done: 0, total: 0 });
   const lead = ({
-    ready: "일정, 장소·식당 안내, 주소, 주문문, 색칠 그림을 이 휴대폰에 모두 저장하고 내용까지 확인했어요. 연결이 끊겨도 열 수 있어요.",
+    ready: "일정, 장소·식당 안내, 사진, 주소, 주문문, 색칠 그림을 이 휴대폰에 모두 저장하고 내용까지 확인했어요. 연결이 끊겨도 열 수 있어요.",
     "ready-reload": "새 버전을 모두 받았어요. ‘새 버전으로 다시 열기’를 누르면 적용돼요.",
     "ready-updating": "지금 쓰는 버전은 오프라인에서 열 수 있어요. 새 버전을 받는 중이에요.",
     "ready-update-failed": "새 버전을 받다가 멈췄어요. 지금 쓰는 버전은 그대로 오프라인에서 열 수 있어요.",
@@ -38,7 +38,7 @@ function offlinePanel() {
     '<p class="hint">저장을 확인한 앱 파일 <b id="offlineCount">' + shown.done + " / " + shown.total + '</b> · 사용 중인 버전 <b id="offlineActive">' + esc(a ? a.version : "없음") + "</b></p>" +
     (bad.length ? '<ul class="lines" id="offlineBad">' + bad.map(x => "<li>" + esc(x) + "</li>").join("") + "</ul>" : "") + (o.error ? '<p class="rule">' + esc(o.error) + "</p>" : "") + (o.updateError ? '<p class="hint">' + esc(o.updateError) + "</p>" : "") +
     '<div class="acts">' + (st === "ready" || st === "ready-reload" ? b("offlineCheck", "다시 확인") : st === "unsupported" ? "" : b("offlineGet", o.busy ? "받는 중…" : "자료 내려받기", "btn primary")) + (o.updated ? b("reload", "새 버전으로 다시 열기", "btn primary") : "") + "</div>" +
-    '<ol class="lines"><li>크롬 메뉴(⋮) → ‘앱 설치’ 또는 ‘홈 화면에 추가’를 눌러요.</li><li>이 화면에 ‘오프라인 준비 완료’가 보이는지 확인해요.</li><li>비행기 모드로 바꾸고 앱을 완전히 닫았다가 다시 열어 봐요.</li><li>바우처와 가족 책 사진은 각자 자기 휴대폰에서 넣어요.</li></ol>' +
+    '<ol class="lines"><li>크롬 메뉴(⋮) → ‘앱 설치’ 또는 ‘홈 화면에 추가’를 눌러요.</li><li>이 화면에 ‘오프라인 준비 완료’가 보이는지 확인해요.</li><li>비행기 모드로 바꾸고 앱을 완전히 닫았다가 다시 열어 봐요.</li><li>바우처는 각자 자기 휴대폰에서 넣어요.</li></ol>' +
     (o.persistNote ? '<p class="hint">' + esc(o.persistNote) + "</p>" : "");
 }
 function offlineUI() { const box = document.querySelector("#setOfflineBox"); if (box) box.innerHTML = offlinePanel(); }
@@ -84,7 +84,7 @@ async function startOffline() {
     if (o.active) o.updateError = "새 버전이 있는지는 확인하지 못했어요. 인터넷에 연결된 상태로 다시 열면 확인해요."; else o.error = "오프라인 저장을 시작하지 못했어요. 연결을 확인해 주세요.";
     o.checking = false; offlineUI();
   }
-  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().then(p => { o.persistNote = p ? "이 휴대폰의 바우처와 사진은 브라우저가 자동으로 지우지 않도록 보호돼요." : "저장 공간이 부족하면 브라우저가 자료를 지울 수 있어요. 앱으로 설치하면 더 안전하게 보관돼요."; offlineUI(); }).catch(() => {});
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().then(p => { o.persistNote = p ? "이 휴대폰의 바우처는 브라우저가 자동으로 지우지 않도록 보호돼요." : "저장 공간이 부족하면 브라우저가 자료를 지울 수 있어요. 앱으로 설치하면 더 안전하게 보관돼요."; offlineUI(); }).catch(() => {});
 }
 async function retryOffline() {
   const o = offline;

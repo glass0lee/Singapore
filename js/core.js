@@ -52,55 +52,21 @@ function eventView(e) {
 }
 function setChoice(stateKey, id) { state.choice = { ...state.choice, [stateKey]: id }; store.set("choice", state.choice); }
 
-/* ───────── 가족 책 사진(기기에만 보관) — 상하이 v2.8의 famOpen·famLoad·famImportFile 구조를 그대로 옮겼어요 ───────── */
-const FAM_DB = "sgTrip2027FamilyPhotos";
-const famBlobs = new Map(), famUrlCache = new Map();
-let famStatus = "", famBusy = false;
-function famOpen() { return new Promise((ok, no) => { const r = indexedDB.open(FAM_DB, 1); r.onupgradeneeded = () => r.result.createObjectStore("photos"); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); }); }
-async function famLoad() {
-  try {
-    const db = await famOpen();
-    await new Promise((ok, no) => { const st = db.transaction("photos").objectStore("photos"), k = st.getAllKeys(), v = st.getAll(); v.onsuccess = () => { famBlobs.clear(); k.result.forEach((id, i) => { if (v.result[i] instanceof Blob) famBlobs.set(id, v.result[i]); }); ok(); }; v.onerror = () => no(v.error); });
-    db.close();
-  } catch { /* 저장소를 열 수 없으면 사진 없이 계속해요 */ }
-  for (const u of famUrlCache.values()) URL.revokeObjectURL(u);
-  famUrlCache.clear();
-}
-function famUrl(id) { if (!famUrlCache.has(id)) famUrlCache.set(id, URL.createObjectURL(famBlobs.get(id))); return famUrlCache.get(id); }
+/* ───────── 책 사진 78장: 앱 파일(photos/book)에 들어 있어요. 가져오기 없이 새 휴대폰에서도 바로 보여요. ───────── */
 const FAM = Object.fromEntries(D.fam.map(r => [r.id, r]));
+const famUrl = id => "photos/book/" + id + ".webp";
 /* targets: "stop:카드ID" 또는 "id=사진ID" */
 function famRows(targets) {
   const seen = new Set();
-  return D.fam.filter(r => famBlobs.has(r.id) && (targets.includes("id=" + r.id) || r.targets.some(t => targets.includes(t))) && !seen.has(r.id) && seen.add(r.id));
-}
-async function sha256Hex(blob) { const d = new Uint8Array(await crypto.subtle.digest("SHA-256", await blob.arrayBuffer())); let s = ""; for (const b of d) s += b.toString(16).padStart(2, "0"); return s; }
-async function famImportFile(file) {
-  const fail = msg => { famStatus = msg + " 전에 저장한 사진은 그대로예요."; return false; };
-  let d; try { d = JSON.parse(await file.text()); } catch { return fail("가족 책 사진 파일을 읽지 못했어요(JSON 형식이 아니에요)."); }
-  if (!d || d.kind !== "family-book-photos" || d.format !== 1 || !Array.isArray(d.entries)) return fail("가족 책 사진 파일 형식이 아니에요.");
-  if (d.trip !== D.trip) return fail("다른 여행의 사진 파일이에요.");
-  const ids = d.entries.map(e => e && e.id), want = D.fam.map(r => r.id);
-  if (new Set(ids).size !== ids.length) return fail("같은 사진 ID가 두 번 들어 있어요.");
-  if (ids.some(id => !want.includes(id))) return fail("이 묶음에 없는 사진 ID가 들어 있어요.");
-  if (ids.length !== want.length) return fail("사진 " + want.length + "장이 모두 들어 있어야 해요(파일에는 " + ids.length + "장).");
-  const blobs = [];
-  for (const row of D.fam) {
-    const e = d.entries.find(x => x.id === row.id); let blob;
-    try { const bin = atob(String(e.bytesBase64 || "")), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); blob = new Blob([u], { type: "image/webp" }); } catch { return fail("사진 ‘" + row.id + "’을 읽지 못했어요."); }
-    if (await sha256Hex(blob) !== row.sha256) return fail("사진 ‘" + row.id + "’이 원본과 달라요(손상됐거나 다른 파일이에요).");
-    try { const bm = await createImageBitmap(blob); const ok = bm.width === row.width && bm.height === row.height; bm.close(); if (!ok) return fail("사진 ‘" + row.id + "’의 크기가 연결표와 달라요."); } catch { return fail("사진 ‘" + row.id + "’을 열 수 없어요."); }
-    blobs.push([row.id, blob]);
-  }
-  try { const db = await famOpen(); await new Promise((ok, no) => { const tx = db.transaction("photos", "readwrite"), st = tx.objectStore("photos"); for (const [id, b] of blobs) st.put(b, id); tx.oncomplete = ok; tx.onerror = () => no(tx.error); tx.onabort = () => no(tx.error); }); db.close(); } catch { return fail("저장하지 못했어요. 휴대폰 저장 공간을 확인해 주세요."); }
-  await famLoad(); famStatus = "가족 책 사진 " + famBlobs.size + "장을 이 휴대폰에 저장했어요."; return true;
+  return D.fam.filter(r => (targets.includes("id=" + r.id) || r.targets.some(t => targets.includes(t))) && !seen.has(r.id) && seen.add(r.id));
 }
 
-/* 대표 사진: ① 기기에 가져온 가족 책 사진 ② 이용 조건이 확인된 웹 사진 ③ 없으면 선 아이콘(다른 장소 사진으로 채우지 않아요) */
+/* 대표 사진: ① 웹 사진(출발편=싱가포르항공, 도착·합류=창이공항 등) ② 책 사진 ③ 없으면 선 아이콘 */
 function cover(placeId) {
-  const p = place(placeId);
-  for (const id of (D.places[placeId] && D.places[placeId].cover ? p.cover : p.imageIds)) if (famBlobs.has(id)) return { src: famUrl(id), caption: FAM[id].caption, fam: id };
-  const w = D.web[placeId];
+  const p = place(placeId), m = D.places[placeId] || {}, w = D.web[m.web || placeId];
   if (w) return { src: w.file, caption: w.caption, web: w };
+  const id = (m.cover ? p.cover : p.imageIds)[0];
+  if (id) return { src: famUrl(id), caption: FAM[id].caption, fam: id };
   return null;
 }
 

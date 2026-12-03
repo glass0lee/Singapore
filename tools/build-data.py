@@ -6,9 +6,9 @@ import json, pathlib, sys
 root = pathlib.Path(__file__).resolve().parent.parent
 J = lambda n: json.loads((root / "data" / n).read_text(encoding="utf-8"))
 
-# 이용 조건(라이선스)이 출처 파일에 적혀 있는 웹 사진만 앱에 넣어요.
-# 나머지는 조건을 확인하지 못해 싣지 않았어요. 가족이 사용 허락을 확인하면 ID를 여기에 추가하고 photos/web/에 파일을 넣으세요.
-WEB_OK = ["fire", "flower"]
+# 웹 사진 19장을 모두 기본 대표 사진으로 넣어요(가족 결정, 2026-12-03). 출처·크레디트는 화면에 함께 보여요.
+# 라이선스가 적힌 것은 fire·flower 2장뿐이고 나머지는 이용 조건이 확인되지 않았어요. 빼려면 여기서 ID를 지우면 아이콘/책 사진으로 돌아가요.
+WEB_OK = sorted(json.loads((root / "data" / "web-photo-sources.json").read_text(encoding="utf-8")))
 
 plan, cards, fam = J("singapore-plan.json"), J("book-cards.json"), J("family-photo-links.json")
 places, copy, food, web = J("places.json"), J("stop-copy.json"), J("food.json"), J("web-photo-sources.json")
@@ -38,8 +38,12 @@ for pid, p in places["places"].items():
 for c in cards:
     for i in c.get("imageIds", []):
         if i not in fam_ids: errors.append(f"카드 {c['id']}: 사진 {i}가 연결표에 없어요")
+for r in fam:
+    if not (root / "photos" / "book" / f"{r['id']}.webp").exists(): errors.append(f"책 사진 {r['id']}: 파일이 없어요")
+for pid, p in places["places"].items():
+    if p.get("web") and p["web"] not in WEB_OK: errors.append(f"{pid}: 웹 사진 {p['web']}가 없어요")
 for w in WEB_OK:
-    if w not in web or not web[w].get("license"): errors.append(f"웹 사진 {w}: 라이선스 표기가 없어요")
+    if w not in web or not web[w].get("credit"): errors.append(f"웹 사진 {w}: 출처 표기가 없어요")
     if not (root / "photos" / "web" / f"{w}.webp").exists(): errors.append(f"웹 사진 {w}: 파일이 없어요")
 if errors:
     print("\n".join(errors)); sys.exit(1)
@@ -52,7 +56,7 @@ data = {
     "trip": "singapore-family-2027-02-26",
     "plan": plan,
     "cards": [{k: v for k, v in c.items() if k != "sourceFiles"} for c in cards],
-    "fam": [{k: r[k] for k in ("id", "targets", "caption", "width", "height", "sha256")} for r in fam],
+    "fam": [{k: r[k] for k in ("id", "targets", "caption", "width", "height")} for r in fam],
     "web": {k: {**web[k], "file": f"photos/web/{k}.webp"} for k in WEB_OK},
     "copy": copy, "food": food, "art": art, **places,
 }
