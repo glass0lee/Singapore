@@ -1,0 +1,18 @@
+{
+  "id": "singapore-family-2027-02-26",
+  "name": "싱가포르 가족 여행수첩",
+  "short_name": "싱가포르 여행",
+  "description": "2027년 2월 26일~3월 1일 싱가포르 7인 가족 환갑 여행 일정·길찾기·식당·바우처",
+  "lang": "ko",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f9efda",
+  "theme_color": "#203db0",
+  "icons": [
+    { "src": "icons/merlion-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/merlion-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/merlion-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

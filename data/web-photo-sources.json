@@ -1,0 +1,139 @@
+{
+  "marinamalls": {
+    "caption": "마리나 스퀘어",
+    "page": "https://www.dpa.com.sg/projects/marina-square/",
+    "original": "https://www.dpa.com.sg/sites/dpa/img/DPA%20Singapore%20Projects/Marina%20Square%20Transformation/DPA_MarinaSquare_Carousel3_new_20180515041642.jpg",
+    "credit": "DP Architects",
+    "file": "web-photos/marinamalls.webp"
+  },
+  "arab": {
+    "caption": "술탄 모스크",
+    "page": "https://elpais.com/elviajero/2026-01-14/que-hacer-24-horas-en-singapur-la-ciudad-futurista-de-las-buenas-costumbres.html",
+    "original": "https://cloudfront-eu-central-1.images.arcpublishing.com/prisa/6YPFQ4GAMVHRBLI6W4TFI3K74A.jpg",
+    "credit": "EL PAÍS",
+    "file": "web-photos/arab.webp"
+  },
+  "jurassic": {
+    "caption": "쥬라식 네스트 푸드홀",
+    "page": "https://eatbook.sg/jurassic-nest/",
+    "original": "https://eatbook.sg/wp-content/uploads/2022/11/jurassic-nest-t-rex.jpg",
+    "credit": "Eatbook Singapore",
+    "file": "web-photos/jurassic.webp"
+  },
+  "vivo": {
+    "caption": "비보시티",
+    "page": "https://global-geography.org/af/Geography/Asia/Singapore/Pictures/Sentosa/Vivo_City_Mall",
+    "original": "https://global-geography.org/attach/Geography/Asia/Singapore/Pictures/Sentosa/Vivo_City_Mall/SB0789_Vivo_City_Sentosajpg.jpg",
+    "credit": "Global-Geography",
+    "file": "web-photos/vivo.webp"
+  },
+  "plane": {
+    "caption": "싱가포르항공 여객기",
+    "page": "https://unsplash.com/photos/singapore-airlines-airplane-taking-off-into-the-sky-G6yPxqGsHak",
+    "original": "https://images.unsplash.com/photo-1775795731139-fd31384181bc?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000",
+    "credit": "Unsplash",
+    "file": "web-photos/plane.webp"
+  },
+  "changi": {
+    "caption": "창이공항 제3터미널 전경",
+    "page": "https://www.changiairport.com/en/corporate/our-media-hub/newsroom/press-releases.changi-airport-to-invest-3-billion-over-next-six-years-to-strengthen-singapore-position-as-a-global-air-hub.2024.all.html",
+    "original": "https://changiairport.scene7.com/is/image/changiairport/passengers-in-changi-airport-terminal-3-departure-hall%3A1by1?hei=1080&qlt=85%2C0&resMode=sharp2&wid=1080",
+    "credit": "Changi Airport Group",
+    "file": "web-photos/changi.webp"
+  },
+  "waterfront": {
+    "caption": "마리나베이 수변 전경",
+    "page": "https://www.marcatour.com/hong-kong-singapur-bali-turu-7-gece-kurban-bayrami-ozel",
+    "original": "https://www.marcatour.com/images/tour/2213_b.jpg",
+    "credit": "Marcatour",
+    "file": "web-photos/waterfront.webp"
+  },
+  "embu": {
+    "caption": "엠부 뷔페",
+    "page": "https://www.mattwhitephotography.org/projects/embu-mandarin-oriental-singapore/",
+    "original": "https://www.mattwhitephotography.org/files/images/embu_009.jpg",
+    "credit": "Matt White Photography",
+    "file": "web-photos/embu.webp"
+  },
+  "gallery": {
+    "caption": "지속가능 싱가포르 갤러리",
+    "page": "https://www.pub.gov.sg/Public/Places-of-Interest/Marina-Barrage/SSG",
+    "original": "https://www.pub.gov.sg/-/media/Images/Feature/Content-Pages/Public/Place-of-Interest/MB_SSG_05.jpg?h=400&hash=99DB10026AFD98A206CD222846E64D02&la=en&w=600",
+    "credit": "PUB Singapore",
+    "file": "web-photos/gallery.webp"
+  },
+  "fire": {
+    "caption": "센트럴 소방서",
+    "page": "https://commons.wikimedia.org/wiki/File%3ASingapore_Central-Fire-Station-01.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Singapore_Central-Fire-Station-01.jpg",
+    "credit": "CEphoto, Uwe Aranas",
+    "file": "web-photos/fire.webp",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "suntec": {
+    "caption": "선텍시티 · 부의 분수",
+    "page": "https://www.top10asia.org/rankings/asias-most-celebrated-human-crafted-fountains-the-top-10/",
+    "original": "https://www.top10asia.org/wp-content/uploads/2025/10/6121.jpg",
+    "credit": "Top 10 of Asia",
+    "file": "web-photos/suntec.webp"
+  },
+  "mustafa": {
+    "caption": "무스타파 센터",
+    "page": "https://www.wwhotels.com/hotel-81/destinations/central-area/",
+    "original": "https://wwhotels.eme-devops.com/sites/15/2023/01/mustafa-centre.jpg?auto=format&crop=center&fit=crop&h=850&w=850",
+    "credit": "Worldwide Hotels",
+    "file": "web-photos/mustafa.webp"
+  },
+  "flower": {
+    "caption": "플라워 돔",
+    "page": "https://commons.wikimedia.org/wiki/File%3AFlower_Dome%2C_Gardens_by_the_Bay%2C_Singapore_-_20120617-04.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Flower_Dome%2C_Gardens_by_the_Bay%2C_Singapore_-_20120617-04.jpg",
+    "credit": "Allie Caulfield",
+    "file": "web-photos/flower.webp",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "riverLunch": {
+    "caption": "마마 판다 키친 · 판다 찐빵",
+    "page": "https://www.mandai.com/en/plan-your-visit/itinerary/river-wonders-too-wild-to-miss.html",
+    "original": "https://www.mandai.com/content/dam/mandai/destination/itinerary/river-wonders-itinerary/panda-bao-900x600.jpg",
+    "credit": "Mandai Wildlife Reserve",
+    "file": "web-photos/riverLunch.webp"
+  },
+  "zooLunch": {
+    "caption": "아멩 레스토랑",
+    "page": "https://my.trip.com/moments/detail/singapore-53-14911651?locale=en-MY",
+    "original": "https://ak-d.tripcdn.com/images/1i65n2224sg9bw5cg269C.jpg?proc=source%2Ftrip",
+    "credit": "Trip.com",
+    "file": "web-photos/zooLunch.webp"
+  },
+  "pets": {
+    "caption": "부기스 정션 펫 러버스 센터",
+    "page": "https://www.capitaland.com/sg/malls/bugisjunction/en/stores/pet-lovers-centre.html",
+    "original": "https://www.capitaland.com/content/dam/capitaland-tenants/imported/en/-/media/cma-malls/websites/logos_560/p/pet%20lovers%20centre_pet%20lover%20center%20new%20iamge_c809d488-4008-4c71-ace2-0afe49aa816e_560x462.jpg.transform/cap-midres/image.jpg",
+    "credit": "CapitaLand · Bugis Junction",
+    "file": "web-photos/pets.webp"
+  },
+  "mandai": {
+    "caption": "만다이 와일드라이프 리저브",
+    "page": "https://www.mandai.com/en/plan-your-visit/maps.html",
+    "original": "https://www.mandai.com/content/dam/mandai/misc/immersive-wayfinding-experience/immersive-wayfinding-experience-pangolin-en-900x600.jpg.transform/compress/resize1200/img.jpg",
+    "credit": "Mandai Wildlife Reserve",
+    "file": "web-photos/mandai.webp"
+  },
+  "massage": {
+    "caption": "네이처랜드 차임스점",
+    "page": "https://www.tripadvisor.com.au/Attraction_Review-g294265-d14097015-Reviews-Natureland_Chijmes-Singapore.html",
+    "original": "https://media-cdn.tripadvisor.com/media/photo-s/13/07/3b/80/chijmes-natureland.jpg",
+    "credit": "Natureland Chijmes · Tripadvisor",
+    "file": "web-photos/massage.webp"
+  },
+  "cruise": {
+    "caption": "클락키 리버크루즈 · 워터비",
+    "page": "https://www.headout.com/singapore-river-cruises/singapore-river-cruise-waterb-e-31203/",
+    "original": "https://cdn-imgix.headout.com/media/images/39acf5806ef899f92dee6fa96fcbb0a8-31203-singapore-singapore-river-cruise-by-waterb-06.jpg?auto=compress%2Cformat&crop=faces&fit=min&h=813.75&w=1302",
+    "credit": "WaterB · Headout",
+    "file": "web-photos/cruise.webp"
+  }
+}

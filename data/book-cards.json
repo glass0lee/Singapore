@@ -1,0 +1,826 @@
+[
+  {
+    "id": "funan",
+    "days": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "category": "숙소",
+    "title": "리프 푸난 · 푸난 몰",
+    "english": "lyf Funan Singapore",
+    "adult": "푸난 몰 4층에 우리 숙소 로비가 있어요. 지하 2층에는 식당가와 빵집이 있어요.",
+    "child": "알록달록한 건물에서 우리 숙소를 찾아볼까요?",
+    "sourceFiles": [
+      "20260707_231416.jpg",
+      "20260707_231823.jpg"
+    ],
+    "imageIds": [
+      "b30-funan",
+      "b38-bakery"
+    ]
+  },
+  {
+    "id": "jumbo",
+    "days": [
+      1
+    ],
+    "category": "저녁",
+    "title": "점보 시푸드 리버사이드 포인트",
+    "english": "JUMBO Seafood Riverside Point",
+    "adult": "클락키에서 칠리크랩을 먹어요. 튀긴 빵을 소스에 찍어 먹거나 계란볶음밥을 곁들여요.",
+    "child": "접시에 담긴 게의 집게를 세어 볼까요?",
+    "sourceFiles": [
+      "20260707_231755.jpg"
+    ],
+    "imageIds": [
+      "b37-jumbosign",
+      "b37-crab",
+      "b37-shrimp"
+    ]
+  },
+  {
+    "id": "cruise",
+    "days": [
+      1
+    ],
+    "category": "탈것",
+    "title": "포트캐닝 선착장 · 리버크루즈",
+    "english": "WaterB Fort Canning Jetty",
+    "adult": "클락키에서 배를 타고 머라이언과 마리나베이 야경을 봐요. 워터비를 이용하면 포트캐닝 선착장에서 타요.",
+    "child": "배를 타고 물을 뿜는 머라이언을 찾아봐요.",
+    "sourceFiles": [
+      "20260707_231534.jpg",
+      "20260707_231558.jpg",
+      "20260707_231620.jpg",
+      "20260707_231636.jpg",
+      "20260707_231903.jpg",
+      "20260707_232341.jpg"
+    ],
+    "imageIds": [
+      "b31-mbs",
+      "b32-lotus",
+      "b34-baynight",
+      "b36-esplanade",
+      "b44-merlion"
+    ]
+  },
+  {
+    "id": "market",
+    "days": [
+      1,
+      3
+    ],
+    "category": "쇼핑",
+    "title": "페어프라이스 · 현지 마트",
+    "english": "FairPrice Finest Clarke Quay / FairPrice Xtra VivoCity",
+    "adult": "페어프라이스에서 과일과 생수, 카야잼을 살 수 있어요. 클락키와 비보시티에도 매장이 있어요.",
+    "child": "카야잼 병에는 어떤 그림이 있을까요?",
+    "sourceFiles": [
+      "20260707_231033.jpg",
+      "20260707_231903.jpg"
+    ],
+    "imageIds": [
+      "b40-market",
+      "b40-fresh"
+    ]
+  },
+  {
+    "id": "bak",
+    "days": [
+      1,
+      4
+    ],
+    "category": "식당 후보",
+    "title": "송파 바쿠테",
+    "english": "Song Fa Bak Kut Teh",
+    "adult": "후추 향이 나는 돼지갈비 국물에 밥을 곁들여요. 아이가 먹기 전에 국물 맛을 먼저 봐요.",
+    "child": "그릇에 담긴 갈비를 찾아볼까요?",
+    "sourceFiles": [
+      "20260707_231755.jpg"
+    ],
+    "imageIds": [
+      "b37-bak"
+    ]
+  },
+  {
+    "id": "yakun",
+    "days": [
+      2
+    ],
+    "category": "조식",
+    "title": "야쿤 카야 토스트",
+    "english": "Ya Kun Kaya Toast Funan",
+    "adult": "카야잼과 버터를 바른 토스트에 달걀을 곁들여요. 커피는 코피, 차는 테라고 불러요. 아이용 달걀은 완숙으로 요청해요.",
+    "child": "바삭한 토스트 안에 어떤 색 잼이 들어 있을까요?",
+    "sourceFiles": [
+      "20260707_230701.jpg",
+      "20260707_230707.jpg",
+      "20260707_230902.jpg",
+      "20260707_232410.jpg"
+    ],
+    "imageIds": [
+      "b21-kopi",
+      "b22-yakunstore",
+      "b24-kaya",
+      "b46-kayatoast"
+    ]
+  },
+  {
+    "id": "fire",
+    "days": [
+      2
+    ],
+    "category": "가족 선택",
+    "title": "센트럴 소방서",
+    "english": "Central Fire Station Singapore",
+    "adult": "푸난 건너편에 있는 붉은 소방서예요. 오픈하우스에 참여하려면 회차와 신청 여부를 확인해요.",
+    "child": "소방차의 사다리와 호스를 찾아봐요.",
+    "sourceFiles": [],
+    "imageIds": []
+  },
+  {
+    "id": "marinamalls",
+    "days": [
+      2
+    ],
+    "category": "쇼핑",
+    "title": "마리나 스퀘어",
+    "english": "Marina Square",
+    "adult": "마리나베이 산책을 마치고 시원한 쇼핑몰을 둘러봐요. 2층 아일랜드숍에서 옷을 구경한 뒤 엠부로 걸어가요.",
+    "child": "어떤 색 옷이 제일 마음에 드세요?",
+    "sourceFiles": [
+      "20260323_131538.jpg"
+    ],
+    "imageIds": []
+  },
+  {
+    "id": "embu",
+    "days": [
+      2
+    ],
+    "category": "점심",
+    "title": "엠부 뷔페",
+    "english": "embu Mandarin Oriental Singapore",
+    "adult": "만다린 오리엔탈 호텔 뷔페에서 온 가족이 환갑기념 점심을 함께해요.",
+    "child": "만다린 오리엔탈 호텔 뷔페에서 온 가족이 환갑기념 점심을 함께해요.",
+    "sourceFiles": [
+      "20260323_131538.jpg"
+    ],
+    "imageIds": [
+      "b17-mandarin"
+    ]
+  },
+  {
+    "id": "gallery",
+    "days": [
+      2
+    ],
+    "category": "전시",
+    "title": "마리나 배리지 · 지속가능 싱가포르 갤러리",
+    "english": "Marina Barrage / Sustainable Singapore Gallery",
+    "adult": "싱가포르가 빗물을 모아 쓰고 홍수를 막는 방법을 살펴봐요. 전시실 밖에는 마리나 배리지의 잔디 지붕이 있어요.",
+    "child": "비가 많이 오면 물은 어디로 흘러갈까요?",
+    "sourceFiles": [
+      "20260707_231625.jpg"
+    ],
+    "imageIds": [
+      "b35-barrage"
+    ]
+  },
+  {
+    "id": "domes",
+    "days": [
+      2
+    ],
+    "category": "가족 선택",
+    "title": "가든스 바이 더 베이 · 온실 선택",
+    "english": "Gardens by the Bay Conservatories",
+    "adult": "가족이 고른 온실 한 곳을 둘러봐요. 클라우드 포레스트에는 실내 폭포가, 플라워 돔에는 꽃 정원이 있어요.",
+    "child": "둥근 유리 지붕 안에는 어떤 식물이 있을까요?",
+    "sourceFiles": [
+      "20260707_231558.jpg",
+      "20260707_231625.jpg"
+    ],
+    "imageIds": [
+      "b35-conservatory",
+      "b35-gardenindoor"
+    ]
+  },
+  {
+    "id": "cloud",
+    "days": [
+      2
+    ],
+    "category": "온실 후보",
+    "title": "클라우드 포레스트",
+    "english": "Cloud Forest",
+    "adult": "실내 폭포와 안개 속 산지 식물을 만나요. 입구에서 폭포를 보고 위쪽 산책로로 올라가요.",
+    "child": "폭포 아래에서 작은 물방울을 찾아봐요.",
+    "sourceFiles": [
+      "20260707_231625.jpg"
+    ],
+    "imageIds": [
+      "b35-cloudfalls"
+    ],
+    "relatedCardIds": [
+      "domes"
+    ]
+  },
+  {
+    "id": "flower",
+    "days": [
+      2
+    ],
+    "category": "온실 후보",
+    "title": "플라워 돔",
+    "english": "Flower Dome",
+    "adult": "유리 온실을 걸으며 여러 지역의 꽃과 나무를 만나요. 계절마다 꽃 전시가 달라져요.",
+    "child": "서로 다른 색의 꽃 세 송이를 찾아봐요.",
+    "sourceFiles": [
+      "20260707_231625.jpg"
+    ],
+    "imageIds": [],
+    "relatedCardIds": [
+      "domes"
+    ]
+  },
+  {
+    "id": "jurassic",
+    "days": [
+      2
+    ],
+    "category": "저녁",
+    "title": "쥬라식 네스트 푸드홀",
+    "english": "Jurassic Nest Food Hall",
+    "adult": "슈퍼트리 근처 푸드홀에서 밥과 면을 나눠 먹어요. 국물과 소스는 따로 부탁할 수 있어요.",
+    "child": "푸드홀에서 어떤 공룡을 만날까요?",
+    "sourceFiles": [],
+    "imageIds": []
+  },
+  {
+    "id": "supertree",
+    "days": [
+      2
+    ],
+    "category": "공연",
+    "title": "슈퍼트리 그로브 · 가든 랩소디",
+    "english": "Supertree Grove / Garden Rhapsody",
+    "adult": "음악에 맞춰 슈퍼트리의 불빛이 바뀌는 야외 공연을 봐요.",
+    "child": "음악이 바뀌면 나무는 어떤 색으로 빛날까요?",
+    "sourceFiles": [
+      "20260707_231620.jpg",
+      "20260707_231625.jpg"
+    ],
+    "imageIds": [
+      "b35-supertreeday",
+      "b35-supertreenight"
+    ]
+  },
+  {
+    "id": "satay",
+    "days": [
+      2
+    ],
+    "category": "야식",
+    "title": "라우파삿 · 사테 스트리트",
+    "english": "Lau Pa Sat Satay Street, Boon Tat Street",
+    "adult": "숙소로 돌아가는 길에 사테 꼬치를 나눠 먹어요. 라우파삿 바깥 분탓 스트리트에서 주문해요. 땅콩소스는 따로 받을 수 있어요.",
+    "child": "불판 위에서 꼬치를 굽는 모습을 봐요.",
+    "sourceFiles": [
+      "20260707_230554.jpg",
+      "20260707_232410.jpg"
+    ],
+    "imageIds": [
+      "b46-lps",
+      "b46-sataygrill"
+    ]
+  },
+  {
+    "id": "tekka",
+    "days": [
+      3
+    ],
+    "category": "조식",
+    "title": "테카센터",
+    "english": "Tekka Centre",
+    "adult": "리틀인디아 시장에서 달걀 프라타로 아침을 먹어요. 커리는 따로 받아요. 2층에는 인도 전통 옷 가게가 있어요.",
+    "child": "시장에는 어떤 색의 과일과 옷이 있을까요?",
+    "sourceFiles": [
+      "20260707_231033.jpg",
+      "20260707_232632.jpg"
+    ],
+    "imageIds": [
+      "b26-tekmarket",
+      "b53-tekkahall",
+      "b53-tekkasign"
+    ]
+  },
+  {
+    "id": "arab",
+    "days": [
+      3
+    ],
+    "category": "거리",
+    "title": "술탄 모스크 · 아랍 스트리트",
+    "english": "Sultan Mosque / Arab Street",
+    "adult": "금빛 돔의 술탄 모스크를 보고 아랍 스트리트를 걸어요. 테카센터에서 바로 가면 가족 걸음으로 약 20~25분이에요.",
+    "child": "금빛 지붕과 알록달록한 유리등을 찾아봐요.",
+    "sourceFiles": [
+      "20260707_232524.jpg",
+      "20260707_232546.jpg"
+    ],
+    "imageIds": [
+      "b23-tarikhouse",
+      "b48-lantern",
+      "b48-carpet",
+      "b50-mural"
+    ]
+  },
+  {
+    "id": "haji",
+    "days": [
+      3
+    ],
+    "category": "거리",
+    "title": "하지 레인",
+    "english": "Haji Lane",
+    "adult": "벽화 골목을 걷고 타릭에서 밀크티를 맛봐요. 골목에는 옷과 소품을 파는 작은 가게도 있어요.",
+    "child": "벽화에서 가장 좋아하는 색을 찾아봐요.",
+    "sourceFiles": [
+      "20260707_232524.jpg"
+    ],
+    "imageIds": [
+      "b48-haji",
+      "b48-hajishade"
+    ]
+  },
+  {
+    "id": "tarik",
+    "days": [
+      3
+    ],
+    "category": "음료",
+    "title": "타릭 · 캄퐁글람 벽화",
+    "english": "Tarik, Arab Street",
+    "adult": "높이서 따라 거품을 낸 밀크티를 테 타릭이라고 해요. 가게 앞 벽화도 함께 구경해요.",
+    "child": "밀크티 위에는 어떤 거품이 생길까요?",
+    "sourceFiles": [
+      "20260707_230727.jpg",
+      "20260707_232546.jpg"
+    ],
+    "imageIds": [
+      "b23-teh",
+      "b23-tarikhouse",
+      "b50-mural"
+    ]
+  },
+  {
+    "id": "bugis",
+    "days": [
+      3
+    ],
+    "category": "쇼핑",
+    "title": "부기스 스트리트 · 부기스 정션",
+    "english": "Bugis Street / Bugis Junction",
+    "adult": "부기스 스트리트에서 기념품과 간식을 구경해요. 더우면 부기스 정션에서 쇼핑을 이어가요.",
+    "child": "시장 벽화 속 사람들은 무엇을 들고 있을까요?",
+    "sourceFiles": [
+      "20260707_230947.jpg",
+      "20260707_232605.jpg"
+    ],
+    "imageIds": [
+      "b52-bugismarket",
+      "b52-bugismural"
+    ]
+  },
+  {
+    "id": "pets",
+    "days": [
+      2,
+      3
+    ],
+    "category": "쇼핑",
+    "title": "토끼용품점 · 선텍·부기스·비보시티",
+    "english": "Pet Lovers Centre Suntec City / Pet Lovers Centre Bugis Junction / The Pet Safari VivoCity",
+    "adult": "선텍시티 타워 4의 2층 #02-722에서 토끼용품을 찾아봐요. 부기스 정션 지하 1층 #B1-27과 비보시티 3층 #03-03에도 매장이 있어요.",
+    "child": "우리 토끼에게 어울리는 장난감을 골라 볼까요?",
+    "sourceFiles": [],
+    "imageIds": []
+  },
+  {
+    "id": "albert",
+    "days": [
+      3
+    ],
+    "category": "점심",
+    "title": "앨버트 센터 · 부기스 정션 식당가",
+    "english": "Albert Centre Market & Food Centre / Bugis Junction",
+    "adult": "앨버트 센터에서 맑은 국물의 용타우푸와 볶음면을 나눠 먹어요. 더우면 부기스 정션 식당가에서 쉬어 가요.",
+    "child": "두부와 어묵 중 어떤 걸 먹어 볼까요?",
+    "sourceFiles": [
+      "20260707_230511.jpg"
+    ],
+    "imageIds": [
+      "b19-yong",
+      "b19-carrot"
+    ]
+  },
+  {
+    "id": "blanco",
+    "days": [
+      3
+    ],
+    "category": "식당 후보",
+    "title": "블랑코 코트 프론 미",
+    "english": "Blanco Court Prawn Mee",
+    "adult": "하지 레인 근처에서 따뜻한 새우국수를 나눠 먹어요. 매운 양념은 따로 부탁해요.",
+    "child": "국수에 든 새우를 세어 볼까요?",
+    "sourceFiles": [
+      "20260707_232538.jpg"
+    ],
+    "imageIds": [
+      "b49-blanco",
+      "b49-blancosign"
+    ]
+  },
+  {
+    "id": "zam",
+    "days": [
+      3
+    ],
+    "category": "간식 후보",
+    "title": "잠잠 · 무르타박",
+    "english": "Singapore Zam Zam",
+    "adult": "속을 넣고 접어 구운 무르타박을 나눠 먹어요. 고기와 양파, 향신료가 들어갈 수 있어요.",
+    "child": "반죽 속에 무엇이 들어 있을까요?",
+    "sourceFiles": [
+      "20260707_232538.jpg"
+    ],
+    "imageIds": [
+      "b49-murtabak"
+    ]
+  },
+  {
+    "id": "dessert",
+    "days": [
+      3
+    ],
+    "category": "디저트",
+    "title": "아츄 디저트",
+    "english": "Ah Chew Desserts Liang Seah Street",
+    "adult": "망고와 포멜로가 든 시원한 디저트나 푸딩을 나눠 먹어요.",
+    "child": "디저트 속 동그란 사고 알갱이를 찾아봐요.",
+    "sourceFiles": [
+      "20260707_232554.jpg"
+    ],
+    "imageIds": [
+      "b51-ahchew"
+    ]
+  },
+  {
+    "id": "library",
+    "days": [
+      3
+    ],
+    "category": "실내 쉼터",
+    "title": "부기스 국립도서관",
+    "english": "Central Public Library Singapore",
+    "adult": "부기스에서 비가 오면 국립도서관에서 쉬어 가요. 지하 어린이 공간은 바다를 주제로 꾸며져 있어요.",
+    "child": "도서관 안에 숨은 바다를 찾아볼까요?",
+    "sourceFiles": [
+      "20260707_231344.jpg"
+    ],
+    "imageIds": [
+      "b29-librarytree"
+    ]
+  },
+  {
+    "id": "vivo",
+    "days": [
+      3
+    ],
+    "category": "환승·쇼핑",
+    "title": "비보시티",
+    "english": "VivoCity",
+    "adult": "센토사행 모노레일을 타러 비보시티로 가요. 승강장은 3층 로비 L에 있어요. 식당가 푸드 리퍼블릭도 같은 쇼핑몰에 있어요.",
+    "child": "센토사로 가는 열차 승강장을 찾아봐요.",
+    "sourceFiles": [
+      "20260707_232713.jpg"
+    ],
+    "imageIds": [
+      "b56-train",
+      "b56-railmap"
+    ]
+  },
+  {
+    "id": "express",
+    "days": [
+      3
+    ],
+    "category": "탈것",
+    "title": "센토사 익스프레스 · 비치역",
+    "english": "Sentosa Express VivoCity Station / Beach Station",
+    "adult": "비보시티 3층에서 모노레일을 타고 센토사 비치역으로 가요. 돌아올 때도 비치역에서 모노레일을 타요.",
+    "child": "열차 창밖으로 바다가 보이는지 찾아봐요.",
+    "sourceFiles": [
+      "20260707_232713.jpg",
+      "20260707_232723.jpg"
+    ],
+    "imageIds": [
+      "b56-train",
+      "b56-railmap"
+    ]
+  },
+  {
+    "id": "siloso",
+    "days": [
+      3
+    ],
+    "category": "해변",
+    "title": "실로소 비치",
+    "english": "Siloso Beach",
+    "adult": "해변의 알록달록한 실로소 글자 앞에서 바다를 봐요. 공연은 비치역 쪽에서 봐요.",
+    "child": "모래밭 앞의 SILOSO 글자는 무슨 색일까요?",
+    "sourceFiles": [
+      "20260707_232804.jpg"
+    ],
+    "imageIds": [
+      "b59-siloso",
+      "b59-silososun"
+    ]
+  },
+  {
+    "id": "trapizza",
+    "days": [
+      3
+    ],
+    "category": "저녁",
+    "title": "트라피자",
+    "english": "Trapizza Sentosa",
+    "adult": "해변에서 얇은 화덕 피자를 나눠 먹어요. 식사 후에는 비치역 쪽 공연장으로 돌아가요.",
+    "child": "동그란 피자를 몇 조각으로 나눠 볼까요?",
+    "sourceFiles": [
+      "20260707_232842.jpg"
+    ],
+    "imageIds": [
+      "b60-trapizza",
+      "b60-trapizzafront"
+    ]
+  },
+  {
+    "id": "wings",
+    "days": [
+      3
+    ],
+    "category": "공연",
+    "title": "윙즈 오브 타임",
+    "english": "Wings of Time Fireworks Symphony",
+    "adult": "바닷가에서 물줄기와 빛, 불꽃이 어우러지는 공연을 봐요. 큰 소리가 날 수 있어요.",
+    "child": "물줄기 위에 어떤 그림이 나타날까요?",
+    "sourceFiles": [
+      "20260707_232804.jpg"
+    ],
+    "imageIds": [
+      "b59-wings",
+      "b59-firework"
+    ]
+  },
+  {
+    "id": "mandai",
+    "days": [
+      4
+    ],
+    "category": "공원 선택",
+    "title": "만다이 동부",
+    "english": "Mandai Wildlife EAST",
+    "adult": "만다이 동부에 동물원과 리버 원더스가 있어요. 가족이 고른 공원의 입구를 확인해요.",
+    "child": "어떤 동물을 만나러 갈까요?",
+    "sourceFiles": [
+      "20260707_232940.jpg",
+      "20260707_232949.jpg"
+    ],
+    "imageIds": [
+      "b62-mandaimap"
+    ]
+  },
+  {
+    "id": "zoo",
+    "days": [
+      4
+    ],
+    "category": "동물 공원",
+    "title": "싱가포르 동물원",
+    "english": "Singapore Zoo",
+    "adult": "동물원에서 코뿔소와 여러 동물을 보고 트램도 타요. 점심은 아멩 레스토랑에서 먹어요.",
+    "child": "코뿔소의 뿔과 새의 부리를 살펴봐요.",
+    "sourceFiles": [
+      "20260707_232949.jpg",
+      "20260707_233014.jpg"
+    ],
+    "imageIds": [
+      "b62-mandaimap",
+      "b64-zooentrance",
+      "b64-rhino",
+      "b64-tiger",
+      "b64-birds"
+    ]
+  },
+  {
+    "id": "river",
+    "days": [
+      4
+    ],
+    "category": "동물 공원",
+    "title": "리버 원더스",
+    "english": "River Wonders",
+    "adult": "강을 따라 이어지는 전시에서 판다와 매너티를 만나요. 마마 판다 키친에서는 밥과 면, 판다 모양 찐빵을 먹을 수 있어요.",
+    "child": "물속을 천천히 헤엄치는 매너티를 찾아봐요.",
+    "sourceFiles": [
+      "20260707_232940.jpg",
+      "20260707_232949.jpg",
+      "20260707_233022.jpg"
+    ],
+    "imageIds": [
+      "b61-panda",
+      "b62-mandaimap",
+      "b65-manatee",
+      "b65-pandarest"
+    ]
+  },
+  {
+    "id": "jewel",
+    "days": [
+      4
+    ],
+    "category": "공항",
+    "title": "주얼 창이 · 레인 볼텍스",
+    "english": "Jewel Changi Airport / Rain Vortex",
+    "adult": "실내 정원의 폭포를 보고 저녁을 먹어요. 짐을 먼저 맡길 수 있는지는 항공사 카운터에서 확인해요.",
+    "child": "실내 폭포의 물은 어디에서 떨어질까요?",
+    "sourceFiles": [
+      "20260707_230902.jpg",
+      "20260707_231154.jpg"
+    ],
+    "imageIds": [
+      "b24-twg",
+      "b24-bacha",
+      "b24-bengawan",
+      "b27-rain",
+      "b27-rainlight"
+    ]
+  },
+  {
+    "id": "hawker",
+    "days": [
+      2,
+      3,
+      4
+    ],
+    "category": "음식 도감",
+    "title": "호커 메뉴 사진으로 고르기",
+    "english": "Hokkien Mee / Char Kway Teow / Yong Tau Foo / Carrot Cake",
+    "adult": "호키엔 미는 해산물 볶음면이고, 차 퀘이 테오는 넓은 쌀국수 볶음이에요. 용타우푸는 두부와 어묵을 골라 먹어요. 캐럿 케이크는 무떡 볶음이에요.",
+    "child": "사진을 보고 먹고 싶은 음식을 골라 봐요.",
+    "sourceFiles": [
+      "20260707_230511.jpg",
+      "20260707_230554.jpg"
+    ],
+    "imageIds": [
+      "b19-hokkien",
+      "b19-kway",
+      "b19-yong",
+      "b19-carrot",
+      "b20-hawkerroom"
+    ]
+  },
+  {
+    "id": "drinks",
+    "days": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "category": "음료 도감",
+    "title": "코피 · 테 · 자스민 밀크티",
+    "english": "Kopi / Teh / Teh Tarik / CHAGEE / KOI Thé / Mr. Coconut",
+    "adult": "코피는 커피, 테는 차예요. 덜 달게는 ‘시우 다이’, 설탕 없이 주문할 때는 ‘코송’이라고 해요. 우유 없이 주문하려면 ‘오’, 무가당 연유를 넣으려면 ‘시’를 붙여요.",
+    "child": "컵 위에 거품이나 얼음이 보이나요?",
+    "sourceFiles": [
+      "20260318_124532.jpg",
+      "20260707_230701.jpg",
+      "20260707_230707.jpg",
+      "20260707_230727.jpg",
+      "20260707_231823.jpg",
+      "20260707_231828.jpg",
+      "20260707_231946.jpg"
+    ],
+    "imageIds": [
+      "b21-kopi",
+      "b23-teh",
+      "b23-milo",
+      "b23-chageecup",
+      "b23-heyteacup",
+      "b24-owl",
+      "b41-chageesign"
+    ]
+  },
+  {
+    "id": "snacks",
+    "days": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "category": "간식",
+    "title": "빵·젤라토·공항 간식",
+    "english": "Tiong Bahru Bakery / Birds of Paradise / Lady M",
+    "adult": "푸난에서는 크루아상을, 주얼에서는 젤라토나 밀크레페를 맛봐요.",
+    "child": "케이크를 자르면 몇 겹이 보일까요?",
+    "sourceFiles": [
+      "20260707_231823.jpg"
+    ],
+    "imageIds": [
+      "b38-bakery"
+    ]
+  },
+  {
+    "id": "gifts",
+    "days": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "category": "쇼핑 도감",
+    "title": "싱가포르 선물 사진 목록",
+    "english": "Singapore gifts",
+    "adult": "카야잼, 판단 케이크, TWG 차, 바샤 커피와 솔티드 에그 칩을 골라 봐요. 칠리크랩 소스와 싱가포르 그림 머그도 선물하기 좋아요.",
+    "child": "포장에서 꽃이나 게 그림을 찾아봐요.",
+    "sourceFiles": [
+      "20260321_111818.jpg",
+      "20260321_111838.jpg",
+      "20260707_230902.jpg",
+      "20260707_230947.jpg",
+      "20260707_231033.jpg",
+      "20260707_231903.jpg"
+    ],
+    "imageIds": [
+      "b09-mug",
+      "b10-candy",
+      "b24-twg",
+      "b24-bacha",
+      "b24-crabpaste",
+      "b24-kaya",
+      "b24-bengawan",
+      "b24-irvins",
+      "b24-owl",
+      "b40-market"
+    ]
+  },
+  {
+    "id": "massage",
+    "days": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "category": "편의 안내",
+    "title": "동선 주변 마사지 매장",
+    "english": "Natureland / Kenko Wellness",
+    "adult": "마리나 스퀘어에서는 켄코, 클락키·차임스·주얼에서는 네이처랜드의 위치를 확인해요.",
+    "child": "",
+    "sourceFiles": [],
+    "imageIds": []
+  },
+  {
+    "id": "suntec",
+    "title": "선텍시티",
+    "english": "Suntec City",
+    "days": [
+      2
+    ],
+    "category": "쇼핑",
+    "sourceFiles": [],
+    "imageIds": [],
+    "adult": "마리나 스퀘어 옆 대형 쇼핑몰에서 상점과 분수 주변을 둘러봐요.",
+    "child": "쇼핑몰에서 커다란 분수를 찾아볼까요?"
+  },
+  {
+    "id": "mustafa",
+    "title": "무스타파 센터",
+    "english": "Mustafa Centre",
+    "days": [
+      3
+    ],
+    "category": "쇼핑",
+    "sourceFiles": [],
+    "imageIds": [],
+    "adult": "리틀인디아의 대형 매장에서 과자와 차, 생활용품을 구경해요. 쇼핑할 날에는 테카센터에서 아침을 먹고 들러요.",
+    "child": "선물하고 싶은 간식 한 가지를 골라 볼까요?"
+  }
+]

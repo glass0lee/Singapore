@@ -1,0 +1,26 @@
+{
+  "_comment": "식당 상세의 대표 메뉴·먹기 쉬운 음식·영어 주문문. 가족 인수인계서 4절 ‘현장 주문과 쇼핑’ 표에서 가져왔어요. 표에 없는 식당은 공통 주문문만 보여요.",
+  "common": {
+    "title": "어디서나 쓰는 주문문",
+    "say": ["Can we order a small portion to share?", "No chilli or coriander, please.", "Could we have the sauce on the side?", "Does this contain peanuts?"],
+    "tip": "호커센터에서는 먼저 일곱 자리를 잡고 테이블 번호를 확인한 뒤 조금씩 나눠 주문해요. 휴지와 소액 현금을 챙겨요."
+  },
+  "jumbo": {"menu": [["칠리크랩", "Chilli Crab"], ["튀긴 만토우 빵", "Fried Mantou"], ["시리얼 새우", "Cereal Prawns"], ["계란볶음밥", "Egg Fried Rice"]], "easy": "계란볶음밥과 새우 한 접시를 먼저 받아요. 칠리크랩 소스를 덜어 낸 것으로 아이 식사를 대신하지 않아요.", "say": ["Could we have the fried rice first, please?"]},
+  "yakun": {"menu": [["카야 토스트", "Kaya Toast"], ["달걀", "Eggs"], ["커피", "Kopi"], ["차", "Teh"]], "easy": "아이용 달걀은 완숙으로 요청해요.", "say": ["Less sugar, please."]},
+  "embu": {"menu": [["주말 브런치 뷔페", "Weekend Brunch Buffet"]], "easy": "7인 좌석과 유아 의자를 요청하고 아이들부터 먹여요.", "say": ["Could we have a high chair, please?"]},
+  "tekka": {"menu": [["플레인 프라타", "Plain Prata"], ["달걀 프라타", "Egg Prata"], ["치킨라이스", "Chicken Rice"]], "easy": "플레인·달걀 프라타와 과일을 먹고 커리는 따로 받아요.", "say": ["No chilli or coriander, please.", "Could we have the sauce on the side?"]},
+  "albert": {"menu": [["용타우푸", "Yong Tau Foo"], ["피시볼 국수", "Fishball Noodle Soup"], ["치킨라이스", "Chicken Rice"]], "easy": "순한 국물과 흰밥을 먼저 찾아요. 익힌 재료를 골라요.", "say": ["No chilli or coriander, please.", "Can we order a small portion to share?"]},
+  "jurassic": {"menu": [["치킨라이스", "Chicken Rice"], ["피시볼 국수", "Fishball Noodle Soup"], ["사테", "Satay"]], "easy": "부모님과 아이가 먹을 밥·면부터 주문하고 사테는 나중에 조금만 시켜요.", "say": ["Could we have the sauce on the side?", "No chilli or coriander, please."]},
+  "satay": {"menu": [["닭고기 사테", "Chicken Satay"], ["새우 꼬치", "Prawn Skewers"], ["사탕수수 주스", "Sugar Cane Juice"]], "easy": "닭·새우 사테를 나눠 먹고 땅콩소스는 따로 받아요.", "say": ["What is the minimum order?", "Peanut sauce on the side, please."]},
+  "trapizza": {"menu": [["화덕 피자", "Wood-fired Pizza"]], "easy": "피자를 여러 조각으로 나눠 먹어요. 저녁이 밀리면 비치역 Good Old Days의 치킨라이스나 피시앤칩스로 바꿔요.", "say": ["Can we order a small portion to share?"]},
+  "zooLunch": {"menu": [["밥 메뉴", "Rice dishes"], ["면 메뉴", "Noodle dishes"]], "easy": "가족이 함께 앉을 자리를 먼저 잡고 순한 밥·면을 골라요.", "say": ["No chilli or coriander, please."]},
+  "riverLunch": {"menu": [["밥 메뉴", "Rice dishes"], ["면 메뉴", "Noodle dishes"], ["판다 모양 찐빵", "Panda Bao"]], "easy": "밥이나 면을 나눠 먹고 판다 모양 찐빵을 곁들여요.", "say": ["No chilli or coriander, please."]},
+  "bak": {"menu": [["돼지갈비 국물", "Bak Kut Teh"], ["흰밥", "Steamed Rice"]], "easy": "아이가 먹기 전에 국물의 후추 맛을 먼저 봐요.", "say": ["No chilli or coriander, please."]},
+  "blanco": {"menu": [["새우국수", "Prawn Mee"]], "easy": "매운 양념은 따로 부탁해요.", "say": ["Could we have the sauce on the side?"]},
+  "zam": {"menu": [["무르타박", "Murtabak"]], "easy": "고기와 양파, 향신료가 들어갈 수 있어요.", "say": ["Can we order a small portion to share?"]},
+  "dessert": {"menu": [["망고 사고", "Mango Sago"], ["푸딩", "Pudding"]], "easy": "시원한 디저트를 나눠 먹어요.", "say": ["Less sugar and less ice, please."]},
+  "tarik": {"menu": [["테 타릭", "Teh Tarik"]], "easy": "거품을 낸 밀크티를 나눠 마셔요.", "say": ["Less sugar, please."]},
+  "drinks": {"menu": [["코피 · 커피", "Kopi"], ["테 · 차", "Teh"], ["자스민 그린 밀크티", "BO·YA Jasmine Green Milk Tea"], ["골든 버블 밀크티", "Golden Bubble Milk Tea"], ["코코넛 셰이크", "Coconut Shake"]], "easy": "어린아이는 통 펄 대신 컵을 따로 받아 나눠 마셔요. 덜 달게는 ‘시우 다이’, 설탕 없이는 ‘코송’이에요.", "say": ["Less sugar and less ice, please."]},
+  "hawker": {"menu": [["호키엔 미 · 해산물 볶음면", "Hokkien Mee"], ["차 퀘이 테오 · 넓은 쌀국수 볶음", "Char Kway Teow"], ["용타우푸", "Yong Tau Foo"], ["캐럿 케이크 · 무떡 볶음", "Carrot Cake"]], "easy": "가게에서 익힌 재료와 흰밥을 먼저 찾아요.", "say": ["Can we order a small portion to share?", "Does this contain peanuts?"]},
+  "snacks": {"menu": [["크루아상", "Croissant"], ["젤라토", "Gelato"], ["밀크레페", "Mille Crêpe"]], "easy": "푸난에서는 크루아상, 주얼에서는 젤라토나 밀크레페를 맛봐요.", "say": []}
+}
