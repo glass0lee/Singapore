@@ -56,7 +56,7 @@ data = {
     "trip": "singapore-family-2027-02-26",
     "plan": plan,
     "cards": [{k: v for k, v in c.items() if k != "sourceFiles"} for c in cards],
-    "fam": [{k: r[k] for k in ("id", "targets", "caption", "width", "height")} for r in fam],
+    "fam": [{k: r[k] for k in ("id", "targets", "caption", "width", "height", "attribution") if k in r} for r in fam],
     "web": {k: {**web[k], "file": f"photos/web/{k}.webp"} for k in WEB_OK},
     "copy": copy, "food": food, "art": art, **places,
 }

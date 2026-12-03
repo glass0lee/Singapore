@@ -130,10 +130,12 @@
     "file": "web-photos/massage.webp"
   },
   "cruise": {
-    "caption": "클락키 리버크루즈 · 워터비",
-    "page": "https://www.headout.com/singapore-river-cruises/singapore-river-cruise-waterb-e-31203/",
-    "original": "https://cdn-imgix.headout.com/media/images/39acf5806ef899f92dee6fa96fcbb0a8-31203-singapore-singapore-river-cruise-by-waterb-06.jpg?auto=compress%2Cformat&crop=faces&fit=min&h=813.75&w=1302",
-    "credit": "WaterB · Headout",
-    "file": "web-photos/cruise.webp"
+    "caption": "클락키 강변의 범보트 · 선박 예시",
+    "page": "https://commons.wikimedia.org/wiki/File:Bumboat_at_Clarke_Quay,_Singapore.jpg",
+    "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Bumboat%20at%20Clarke%20Quay%2C%20Singapore.jpg",
+    "credit": "PipeDr3am2000",
+    "file": "web-photos/cruise.webp",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
   }
 }

@@ -1,1 +1,1009 @@
-[{"id":"b09-mug","targets":["stop:gifts"],"caption":"싱가포르 그림이 들어간 머그잔","type":"image/webp","width":900,"height":307,"sha256":"72168ddc9b498b89aa44c4a8eb2edba5fb6bdf02fe42d3c40ca2a37a22a2c161"},{"id":"b10-candy","targets":["stop:gifts"],"caption":"허브 캔디 선물 통","type":"image/webp","width":900,"height":692,"sha256":"b40eb04a9b32b35c230a3c25c64f417e81274b13c802d76b8ae7a2ea6535db33"},{"id":"b17-mandarin","targets":["stop:embu"],"caption":"엠부가 있는 만다린 오리엔탈 풍경","type":"image/webp","width":810,"height":820,"sha256":"17ba21566966fbc8f5f4b3bc306ae3af203d198326c7cdda725b6c24f53309a2"},{"id":"b19-hokkien","targets":["stop:hawker"],"caption":"호키엔 미 · 새우와 오징어가 들어간 볶음면","type":"image/webp","width":873,"height":700,"sha256":"4e2647788403def4a7f6b4b6f9f7a2c9440bfb117f9f797db75b6572449f9fe5"},{"id":"b19-kway","targets":["stop:hawker"],"caption":"차 퀘이 테오 · 진한 소스에 볶은 넓적한 면","type":"image/webp","width":900,"height":686,"sha256":"0ea7ad44cce7ea57ab3c7594eadc8e70640f3811db002d358b0439c8e5ac35be"},{"id":"b19-yong","targets":["stop:hawker","stop:albert"],"caption":"용타우푸 · 두부와 어묵을 고르는 국물 메뉴","type":"image/webp","width":900,"height":803,"sha256":"53ce0020c4499aa41bb01a00c624072c47ec85f71bfb36d8b176a95df3d83471"},{"id":"b19-carrot","targets":["stop:hawker","stop:albert"],"caption":"캐럿 케이크 · 무떡을 볶아 만든 호커 음식","type":"image/webp","width":896,"height":820,"sha256":"4a9df6ff8430e4752b2216045ce62cc8f70aff470a6fc0f887a7e466a60a5d3e"},{"id":"b20-hawkerroom","targets":["stop:hawker"],"caption":"호커센터의 공용 좌석과 가게 배치 예시","type":"image/webp","width":900,"height":677,"sha256":"4d491fff178f7231e2db8de5de7eec7d54ee64e86fdfe6d852cff9989b9cacf2"},{"id":"b21-kopi","targets":["stop:yakun","stop:drinks"],"caption":"코피 주문표 · 우유와 설탕 조합","type":"image/webp","width":900,"height":707,"sha256":"2130ce5f2af1d787672970937234eb7275338a9ce5fc9dfd842e959ddda9a644"},{"id":"b22-yakunstore","targets":["stop:yakun"],"caption":"책에 실린 야쿤 매장 표지 · 브랜드 찾기","type":"image/webp","width":900,"height":603,"sha256":"4bd8b1f6aeadd0ac05907eaa72bf56b9cd63a5da8986e6b2775dc7ce01ec1549"},{"id":"b23-teh","targets":["stop:tarik","stop:drinks"],"caption":"테와 거품을 낸 테 타릭","type":"image/webp","width":742,"height":820,"sha256":"7d7fbddc7fb162f7cbf6291fb1b09b8086b484fca93484e2937830e4446377c2"},{"id":"b23-milo","targets":["stop:drinks"],"caption":"아이와 나눠 마실 수 있는 마일로","type":"image/webp","width":270,"height":455,"sha256":"bd1a970cf0211a218fd4bb668137cd6397484ec266f17bbb0e13d7d7bb4f46e2"},{"id":"b23-tarikhouse","targets":["stop:tarik","stop:arab"],"caption":"타릭 가게와 골목 벽화","type":"image/webp","width":700,"height":480,"sha256":"540d45d156e1533e15066eaab05f8902f83564b35538ee13d91041acc19f8c61"},{"id":"b23-chageecup","targets":["stop:drinks"],"caption":"차지 밀크티 컵","type":"image/webp","width":710,"height":540,"sha256":"70552c6de086032b9707572fc682ed3391547583d0a2937ab547b0e71fe107bf"},{"id":"b23-heyteacup","targets":["stop:drinks"],"caption":"헤이티 과일 음료 예시","type":"image/webp","width":525,"height":545,"sha256":"d2ee5bd5cf4b2e69a69a0d90fcb0a0d0d5b4e5d7bff090e39c850a6129088945"},{"id":"b24-twg","targets":["stop:gifts","stop:jewel"],"caption":"TWG 티 포장","type":"image/webp","width":770,"height":485,"sha256":"6a6aa6c0d0b2aa76ce86a4900343e807318f254690e9d3ee7c0c6e6ee56dd5f7"},{"id":"b24-bacha","targets":["stop:gifts","stop:jewel"],"caption":"바샤 커피 선물 포장","type":"image/webp","width":700,"height":510,"sha256":"7221778763f24fcbad953cdde8ee66b3637a42c2c4b588cb37a96772d953eed1"},{"id":"b24-crabpaste","targets":["stop:gifts"],"caption":"칠리크랩 소스 포장","type":"image/webp","width":725,"height":435,"sha256":"728a85886a831be81ccdb7e14d0dbf3bc360c56a8659e3918fc4965b38ed7f60"},{"id":"b24-kaya","targets":["stop:gifts","stop:yakun"],"caption":"마트에서 찾아볼 카야잼 병","type":"image/webp","width":565,"height":395,"sha256":"cd0b4082aa8e0a1e20ab2044b232a8d1c1cfe2cd2d7e29ebe3fea22f415d2c70"},{"id":"b24-bengawan","targets":["stop:gifts","stop:jewel"],"caption":"벵가완 솔로의 알록달록한 선물 상자","type":"image/webp","width":815,"height":555,"sha256":"50732bf35cd8d39e1ccc42d768d7265b438da408567b65a42b748091ca6adb3a"},{"id":"b24-irvins","targets":["stop:gifts"],"caption":"솔티드 에그 맛 생선껍질칩과 감자칩","type":"image/webp","width":765,"height":480,"sha256":"e471df9b34aeee33c0c965b9807c346dcd0de407d73387b0d54aa10c53c94771"},{"id":"b24-owl","targets":["stop:gifts","stop:drinks"],"caption":"OWL 커피믹스 봉지","type":"image/webp","width":615,"height":470,"sha256":"fd2b13f6234ec7027bbbdda0c61383ff764ce0a9f2d5427c9033961a5f690f89"},{"id":"b26-tekmarket","targets":["stop:tekka"],"caption":"테카센터 재래시장 매대","type":"image/webp","width":900,"height":587,"sha256":"af3a894898dfd48171f5ee386d235c180e2b825840356dbf4089a0c93d53f889"},{"id":"b27-rain","targets":["stop:jewel"],"caption":"주얼 실내 정원과 레인 볼텍스","type":"image/webp","width":900,"height":497,"sha256":"81fdbdf8614ab9695fb82d40c17102c03ccb9880237c25024b3885f96ec7e0aa"},{"id":"b27-rainlight","targets":["stop:jewel"],"caption":"조명을 받은 실내 폭포","type":"image/webp","width":820,"height":640,"sha256":"04baffbcbccdc53b568227e693f2ac8121bc1ae431b75915831a6ac140ed8f94"},{"id":"b29-librarytree","targets":["stop:library"],"caption":"부기스에서 쉴 수 있는 어린이 도서관 내부","type":"image/webp","width":900,"height":673,"sha256":"f4fa207c355bfcb8f36f0bcbc1c74669939e2949748e4e8692b1dcd24060656f"},{"id":"b30-funan","targets":["stop:funan"],"caption":"숙소가 있는 푸난 몰 외관","type":"image/webp","width":900,"height":699,"sha256":"eb1e658603ab421e53ab12835fbe3cad3ddec828157bdc5280baec0d41988fe3"},{"id":"b31-mbs","targets":["stop:cruise"],"caption":"세 동 위에 배 모양이 얹힌 마리나 베이 샌즈","type":"image/webp","width":900,"height":464,"sha256":"15810d83e70b3261cb0e86c3d3ee927a29201daa0c4a06d47e4bf86ee7622abc"},{"id":"b32-lotus","targets":["stop:cruise"],"caption":"물가의 연꽃 모양 아트사이언스 뮤지엄","type":"image/webp","width":752,"height":576,"sha256":"c3fbc9cd5537705355e4548311b891166ae12ca10d3291eadcd3e04afb7c4911"},{"id":"b34-baynight","targets":["stop:cruise"],"caption":"밤에 불을 밝힌 만의 스카이라인","type":"image/webp","width":873,"height":660,"sha256":"10e091174eb744bf4287788934105780c78a13ddf54b81c767c45ad05dc4cfb0"},{"id":"b35-supertreeday","targets":["stop:supertree"],"caption":"해 지기 전 슈퍼트리의 가지","type":"image/webp","width":610,"height":515,"sha256":"78bd82e05749ecede97ba3c2fccf630c37cd0cad7e99b3486e856a377b2f41e0"},{"id":"b35-supertreenight","targets":["stop:supertree"],"caption":"음악에 맞춰 빛나는 슈퍼트리","type":"image/webp","width":373,"height":820,"sha256":"961d356febc5e5e406df7a615be30b591ffbb15ab1b43ab48bff0c2bb2c8a622"},{"id":"b35-cloudfalls","targets":["stop:cloud"],"caption":"클라우드 포레스트의 실내 폭포","type":"image/webp","width":460,"height":820,"sha256":"0944192ac7c35c6254c1eb1d142d18b86501f8c5fa71f08af2676403398f74ee"},{"id":"b35-conservatory","targets":["stop:domes"],"caption":"물에 비친 온실의 유리 지붕","type":"image/webp","width":635,"height":445,"sha256":"7b6d0069c054e90e70ddfbe4f2235ca22139dc075e8300d64b20fc060eacd5df"},{"id":"b35-gardenindoor","targets":["stop:domes"],"caption":"가든스 온실의 식물 전시 풍경","type":"image/webp","width":736,"height":820,"sha256":"a5d617218cbbfa615d6f86450e466b111cff92351d4ab13626e61e0a301fc6aa"},{"id":"b35-barrage","targets":["stop:gallery"],"caption":"굽은 잔디 지붕이 보이는 마리나 배리지","type":"image/webp","width":620,"height":470,"sha256":"548f3e12fa40df4b13e6bfd94a6938e1b662421827f681b513ffbb44bca1b646"},{"id":"b36-esplanade","targets":["stop:cruise"],"caption":"강변에서 찾는 에스플러네이드 극장","type":"image/webp","width":730,"height":820,"sha256":"d5538d6b05b933950c34f8df05fafa6011315f10d69eb508dea5719e194796f7"},{"id":"b37-jumbosign","targets":["stop:jumbo"],"caption":"리버사이드 포인트 점보 시푸드 간판","type":"image/webp","width":900,"height":279,"sha256":"675b83ee4423ebeed3a1b868053a8fd916cb0e365cbec4553fdcd655db34f9ce"},{"id":"b37-crab","targets":["stop:jumbo"],"caption":"점보 시푸드의 게 요리","type":"image/webp","width":620,"height":510,"sha256":"e01deb48966c97a8b8c3950b9829750530e9fc47d6f4e3f6ac2c5fc5414d1b6d"},{"id":"b37-shrimp","targets":["stop:jumbo"],"caption":"점보 시푸드의 새우 요리","type":"image/webp","width":635,"height":530,"sha256":"2b006788660837490919ad9df1187f81fb72f069e332bbd779060f9d4f4473fd"},{"id":"b37-bak","targets":["stop:bak"],"caption":"송파의 돼지갈비 국물과 밥","type":"image/webp","width":515,"height":435,"sha256":"059c8c994c1c10732b34d7cf3c4dc0abb64e4af5b19c28b6d8c8cbf4c7086a74"},{"id":"b38-bakery","targets":["stop:funan","stop:snacks"],"caption":"티옹바루 베이커리의 빵과 음료 예시","type":"image/webp","width":900,"height":613,"sha256":"52547d68f2dc243dba66e07b659f6e9b7cfe639a35cde375b36a1b5688998645"},{"id":"b40-market","targets":["stop:market","stop:gifts"],"caption":"클락키 페어프라이스 파이니스트 입구","type":"image/webp","width":900,"height":538,"sha256":"768a8519098400b632bd0a950a065f41a2be4fa96dae49f61011445a4c52ca61"},{"id":"b40-fresh","targets":["stop:market"],"caption":"마트에서 찾는 과일 매대","type":"image/webp","width":900,"height":714,"sha256":"33ef0adef47845386f83d39028c1b8b029c15c0847bacac8c7c35454bd9d43cc"},{"id":"b41-chageesign","targets":["stop:drinks"],"caption":"차지 매장 간판","type":"image/webp","width":860,"height":580,"sha256":"7132cca70eb9f3e408f423717848020bb849d7824b61dbb7c5730a09d065d9ec"},{"id":"b44-merlion","targets":["stop:cruise"],"caption":"머라이언과 마리나 베이 샌즈를 함께 담은 풍경","type":"image/webp","width":900,"height":515,"sha256":"063013fc09b5256c4dc8913dc5a7ecbb23027c7fe9affbeeda2451a8589a3cdd"},{"id":"b46-lps","targets":["stop:satay"],"caption":"사테 거리에서 바라본 라우파삿 야경","type":"image/webp","width":900,"height":684,"sha256":"5aa00c7d8c7d41db4d89949e5ad907734132f8bcfe6bb245981fee888225bdc0"},{"id":"b46-sataygrill","targets":["stop:satay"],"caption":"불판에 구워지는 사테 꼬치","type":"image/webp","width":395,"height":350,"sha256":"c1b1fd0f2465d51063afd355ef844f024f43acaf53f5fafa4eeef7e8315729be"},{"id":"b46-kayatoast","targets":["stop:yakun"],"caption":"카야 토스트와 따뜻한 음료","type":"image/webp","width":770,"height":640,"sha256":"1692bc1cc615ed6e881c7292c9a1ed2e5b8b12ef28c31102ce66f833186c9272"},{"id":"b48-lantern","targets":["stop:arab"],"caption":"아랍 스트리트 상점의 색유리 조명","type":"image/webp","width":780,"height":490,"sha256":"9eb63bf233956b27e1654e71187a7d4a8ad104e9dd07727c0a4b00838840abcb"},{"id":"b48-carpet","targets":["stop:arab"],"caption":"전통 문양의 직물과 카펫","type":"image/webp","width":810,"height":510,"sha256":"f7ae6a838b3d5b89aa094560e913f3c3d33c4939ee85da910d346dfe0f327171"},{"id":"b48-haji","targets":["stop:haji"],"caption":"하지 레인의 벽화와 상점 골목","type":"image/webp","width":880,"height":600,"sha256":"2ec943e4b3be61fa36d05ab9b904341d1d5b3c4ac6517dbc28829d93d94b7af7"},{"id":"b48-hajishade","targets":["stop:haji"],"caption":"색색의 차양 아래 걷는 하지 레인","type":"image/webp","width":770,"height":580,"sha256":"789d21c18bc6295a68ccb209891086bea1ac9d4eca62f3e32331182b4681b4d4"},{"id":"b49-blanco","targets":["stop:blanco"],"caption":"블랑코 코트 프론 미의 새우 국수","type":"image/webp","width":670,"height":650,"sha256":"56f8e397f9dc32c48e64c064decbe0c99572d00c962a7f6f3d7eb217a4cd6af6"},{"id":"b49-blancosign","targets":["stop:blanco"],"caption":"새우국수 노점 간판","type":"image/webp","width":460,"height":375,"sha256":"6d6a3984ae9cd2759e2f65914b42c42d8ec86306422fd0da021a7864f39d30e8"},{"id":"b49-murtabak","targets":["stop:zam"],"caption":"잠잠의 속을 채운 무르타박","type":"image/webp","width":545,"height":485,"sha256":"27ba159244ce7064d26303742e10a97a23194433ac77c9ced0aeae7564dea8e1"},{"id":"b50-mural","targets":["stop:tarik","stop:arab"],"caption":"타릭 앞 옛 거리를 담은 벽화","type":"image/webp","width":900,"height":759,"sha256":"a3fc9830d417885e515ce713738c4157f44976efc18f374300899e82b3815c46"},{"id":"b51-ahchew","targets":["stop:dessert"],"caption":"아츄 디저트 가게와 그릇에 담긴 디저트","type":"image/webp","width":817,"height":820,"sha256":"62bd29fb827c581b3fa5cc7e07ae7c5447e5110806548c0307c5b295cbdc2dee"},{"id":"b52-bugismarket","targets":["stop:bugis"],"caption":"부기스 스트리트 시장 입구","type":"image/webp","width":900,"height":573,"sha256":"b46de3849f9c8946011102c4422160cae3e78cf75e5d00981ec54be69e47ce01"},{"id":"b52-bugismural","targets":["stop:bugis"],"caption":"부기스 스트리트의 시장 풍경 벽화","type":"image/webp","width":900,"height":607,"sha256":"0b82097a2d1da01709e8be7a03cf201c5843c399742091e46a11e1815b83c851"},{"id":"b53-tekkahall","targets":["stop:tekka"],"caption":"위에서 내려다본 테카센터 내부","type":"image/webp","width":900,"height":515,"sha256":"d73032683bdc9074022500a14738557e10656039925cb479d20796a5e73e8c3e"},{"id":"b53-tekkasign","targets":["stop:tekka"],"caption":"테카센터 입구","type":"image/webp","width":520,"height":360,"sha256":"38e59f43dbf34c64b6572f07cdd152c22f4e84e2d5b850f8fc48c5931aa4d29a"},{"id":"b56-train","targets":["stop:express","stop:vivo"],"caption":"센토사 익스프레스 모노레일","type":"image/webp","width":540,"height":365,"sha256":"8737f3bf1e2424c38efaaae35652c4b2c92afdeae4d4a1989b6cf1a4cbfa93f0"},{"id":"b56-railmap","targets":["stop:express","stop:vivo"],"caption":"비보시티에서 비치역까지 모노레일 정거장","type":"image/webp","width":900,"height":140,"sha256":"a2315cb68a74db28e1df482c492c394fe707002aba047f9d824fc40da76a0e85"},{"id":"b59-siloso","targets":["stop:siloso"],"caption":"해변의 알록달록한 SILOSO 글자","type":"image/webp","width":765,"height":380,"sha256":"bcb3ea1f285a216a96cda522900c582db2062117f0332f1f86c40a62cf536270"},{"id":"b59-silososun","targets":["stop:siloso"],"caption":"노을 무렵 바닷가","type":"image/webp","width":765,"height":475,"sha256":"2195b65eb014c9411811679deb5236baa91be05a9c179a30ce30cc762fac99b1"},{"id":"b59-wings","targets":["stop:wings"],"caption":"해변 공연장 분수와 조명","type":"image/webp","width":900,"height":433,"sha256":"0ab043da45f11a4b2e15cb7164bf30feb780e05c4d828598d68355da90a1e807"},{"id":"b59-firework","targets":["stop:wings"],"caption":"윙즈 오브 타임 불꽃 장면","type":"image/webp","width":385,"height":285,"sha256":"6114fced36b3c3dc72449ea8430fdeded0e81c09a0b016af8915bd59d3f26958"},{"id":"b60-trapizza","targets":["stop:trapizza"],"caption":"트라피자의 화덕 피자","type":"image/webp","width":900,"height":574,"sha256":"5022643e062d20eb3323bc0383c8ea9f0dbb447cf979b0c430ea95d6986e3ef1"},{"id":"b60-trapizzafront","targets":["stop:trapizza"],"caption":"야자수가 보이는 트라피자 입구","type":"image/webp","width":900,"height":526,"sha256":"0b8ac7f5d32987ccaf00933d303c0daa666b277590229a3b411f7c3b45bbab7d"},{"id":"b61-panda","targets":["stop:river"],"caption":"리버 원더스에서 찾아볼 자이언트판다","type":"image/webp","width":900,"height":647,"sha256":"514d6604e46dc45377760b90245dd78fbf7e05c60cfd2c75691c95ca4aabf29c"},{"id":"b62-mandaimap","targets":["stop:mandai","stop:zoo","stop:river"],"caption":"만다이 구역 지도 · 방문할 공원 위치 찾기","type":"image/webp","width":884,"height":820,"sha256":"74e1c5ea1b7b34fd3a3893b7ef8a09bbc50e110ec3808197fcaf74d96d241340"},{"id":"b64-zooentrance","targets":["stop:zoo"],"caption":"싱가포르 동물원 입구","type":"image/webp","width":595,"height":320,"sha256":"dce7b63fd2e0bf19c21d85874afc968ace970dbe0540c651dd9166c100b129b6"},{"id":"b64-rhino","targets":["stop:zoo"],"caption":"가까이에서 관찰하는 코뿔소","type":"image/webp","width":695,"height":475,"sha256":"77c0990801dfc6651c687448caee7dcfe2c1b5f2744d93461e5b4fe19f3c5bcf"},{"id":"b64-tiger","targets":["stop:zoo"],"caption":"동물원 책 사진에서 찾는 흰 호랑이","type":"image/webp","width":605,"height":345,"sha256":"194e80b7ae72185053e5365310e60a51b3baa18beb9747dd3124d37186c3e05f"},{"id":"b64-birds","targets":["stop:zoo"],"caption":"물가에 모인 새들","type":"image/webp","width":575,"height":575,"sha256":"de424f1f9a221be4498a89339cab1f360fd29fd239f61128c51fae11490ef515"},{"id":"b65-manatee","targets":["stop:river"],"caption":"매너티가 헤엄치는 아마존 침수림 수조","type":"image/webp","width":900,"height":521,"sha256":"7144b8c74f4ee9bba7f909b30671c7934cabca53d757d404a55efed24f70969d"},{"id":"b65-pandarest","targets":["stop:river"],"caption":"대나무숲 옆에서 쉬는 판다","type":"image/webp","width":420,"height":360,"sha256":"6f033c30947f15e489fec2758e549aab44a65110a54344ecbf5d019bd435e96d"}]
+[
+  {
+    "id": "b09-mug",
+    "targets": [
+      "stop:gifts"
+    ],
+    "caption": "싱가포르 그림이 들어간 머그잔",
+    "type": "image/webp",
+    "width": 900,
+    "height": 307,
+    "sha256": "72168ddc9b498b89aa44c4a8eb2edba5fb6bdf02fe42d3c40ca2a37a22a2c161"
+  },
+  {
+    "id": "b10-candy",
+    "targets": [
+      "stop:gifts"
+    ],
+    "caption": "허브 캔디 선물 통",
+    "type": "image/webp",
+    "width": 900,
+    "height": 692,
+    "sha256": "b40eb04a9b32b35c230a3c25c64f417e81274b13c802d76b8ae7a2ea6535db33"
+  },
+  {
+    "id": "b17-mandarin",
+    "targets": [
+      "stop:embu"
+    ],
+    "caption": "엠부가 있는 만다린 오리엔탈 풍경",
+    "type": "image/webp",
+    "width": 810,
+    "height": 820,
+    "sha256": "17ba21566966fbc8f5f4b3bc306ae3af203d198326c7cdda725b6c24f53309a2"
+  },
+  {
+    "id": "b19-hokkien",
+    "targets": [
+      "stop:hawker"
+    ],
+    "caption": "호키엔 미 · 새우와 오징어가 들어간 볶음면",
+    "type": "image/webp",
+    "width": 873,
+    "height": 700,
+    "sha256": "4e2647788403def4a7f6b4b6f9f7a2c9440bfb117f9f797db75b6572449f9fe5"
+  },
+  {
+    "id": "b19-kway",
+    "targets": [
+      "stop:hawker"
+    ],
+    "caption": "차 퀘이 테오 · 진한 소스에 볶은 넓적한 면",
+    "type": "image/webp",
+    "width": 900,
+    "height": 686,
+    "sha256": "0ea7ad44cce7ea57ab3c7594eadc8e70640f3811db002d358b0439c8e5ac35be"
+  },
+  {
+    "id": "b19-yong",
+    "targets": [
+      "stop:hawker",
+      "stop:albert"
+    ],
+    "caption": "용타우푸 · 두부와 어묵을 고르는 국물 메뉴",
+    "type": "image/webp",
+    "width": 900,
+    "height": 803,
+    "sha256": "53ce0020c4499aa41bb01a00c624072c47ec85f71bfb36d8b176a95df3d83471"
+  },
+  {
+    "id": "b19-carrot",
+    "targets": [
+      "stop:hawker",
+      "stop:albert"
+    ],
+    "caption": "캐럿 케이크 · 무떡을 볶아 만든 호커 음식",
+    "type": "image/webp",
+    "width": 896,
+    "height": 820,
+    "sha256": "4a9df6ff8430e4752b2216045ce62cc8f70aff470a6fc0f887a7e466a60a5d3e"
+  },
+  {
+    "id": "b20-hawkerroom",
+    "targets": [
+      "stop:hawker"
+    ],
+    "caption": "호커센터의 공용 좌석과 가게 배치 예시",
+    "type": "image/webp",
+    "width": 900,
+    "height": 677,
+    "sha256": "4d491fff178f7231e2db8de5de7eec7d54ee64e86fdfe6d852cff9989b9cacf2"
+  },
+  {
+    "id": "b21-kopi",
+    "targets": [
+      "stop:yakun",
+      "stop:drinks"
+    ],
+    "caption": "코피 주문표 · 우유와 설탕 조합",
+    "type": "image/webp",
+    "width": 900,
+    "height": 707,
+    "sha256": "2130ce5f2af1d787672970937234eb7275338a9ce5fc9dfd842e959ddda9a644"
+  },
+  {
+    "id": "b22-yakunstore",
+    "targets": [
+      "stop:yakun"
+    ],
+    "caption": "책에 실린 야쿤 매장 표지 · 브랜드 찾기",
+    "type": "image/webp",
+    "width": 900,
+    "height": 603,
+    "sha256": "4bd8b1f6aeadd0ac05907eaa72bf56b9cd63a5da8986e6b2775dc7ce01ec1549"
+  },
+  {
+    "id": "b23-teh",
+    "targets": [
+      "stop:tarik",
+      "stop:drinks"
+    ],
+    "caption": "테와 거품을 낸 테 타릭",
+    "type": "image/webp",
+    "width": 742,
+    "height": 820,
+    "sha256": "7d7fbddc7fb162f7cbf6291fb1b09b8086b484fca93484e2937830e4446377c2"
+  },
+  {
+    "id": "b23-milo",
+    "targets": [
+      "stop:drinks"
+    ],
+    "caption": "아이와 나눠 마실 수 있는 마일로",
+    "type": "image/webp",
+    "width": 270,
+    "height": 455,
+    "sha256": "bd1a970cf0211a218fd4bb668137cd6397484ec266f17bbb0e13d7d7bb4f46e2"
+  },
+  {
+    "id": "b23-tarikhouse",
+    "targets": [
+      "stop:tarik",
+      "stop:arab"
+    ],
+    "caption": "타릭 가게와 골목 벽화",
+    "type": "image/webp",
+    "width": 700,
+    "height": 480,
+    "sha256": "540d45d156e1533e15066eaab05f8902f83564b35538ee13d91041acc19f8c61"
+  },
+  {
+    "id": "b23-chageecup",
+    "targets": [
+      "stop:drinks"
+    ],
+    "caption": "차지 밀크티 컵",
+    "type": "image/webp",
+    "width": 710,
+    "height": 540,
+    "sha256": "70552c6de086032b9707572fc682ed3391547583d0a2937ab547b0e71fe107bf"
+  },
+  {
+    "id": "b23-heyteacup",
+    "targets": [
+      "stop:drinks"
+    ],
+    "caption": "헤이티 과일 음료 예시",
+    "type": "image/webp",
+    "width": 525,
+    "height": 545,
+    "sha256": "d2ee5bd5cf4b2e69a69a0d90fcb0a0d0d5b4e5d7bff090e39c850a6129088945"
+  },
+  {
+    "id": "b24-twg",
+    "targets": [
+      "stop:gifts",
+      "stop:jewel"
+    ],
+    "caption": "TWG 티 포장",
+    "type": "image/webp",
+    "width": 770,
+    "height": 485,
+    "sha256": "6a6aa6c0d0b2aa76ce86a4900343e807318f254690e9d3ee7c0c6e6ee56dd5f7"
+  },
+  {
+    "id": "b24-bacha",
+    "targets": [
+      "stop:gifts",
+      "stop:jewel"
+    ],
+    "caption": "바샤 커피 선물 포장",
+    "type": "image/webp",
+    "width": 700,
+    "height": 510,
+    "sha256": "7221778763f24fcbad953cdde8ee66b3637a42c2c4b588cb37a96772d953eed1"
+  },
+  {
+    "id": "b24-crabpaste",
+    "targets": [
+      "stop:gifts"
+    ],
+    "caption": "칠리크랩 소스 포장",
+    "type": "image/webp",
+    "width": 725,
+    "height": 435,
+    "sha256": "728a85886a831be81ccdb7e14d0dbf3bc360c56a8659e3918fc4965b38ed7f60"
+  },
+  {
+    "id": "b24-kaya",
+    "targets": [
+      "stop:gifts",
+      "stop:yakun"
+    ],
+    "caption": "마트에서 찾아볼 카야잼 병",
+    "type": "image/webp",
+    "width": 565,
+    "height": 395,
+    "sha256": "cd0b4082aa8e0a1e20ab2044b232a8d1c1cfe2cd2d7e29ebe3fea22f415d2c70"
+  },
+  {
+    "id": "b24-bengawan",
+    "targets": [
+      "stop:gifts",
+      "stop:jewel"
+    ],
+    "caption": "벵가완 솔로의 알록달록한 선물 상자",
+    "type": "image/webp",
+    "width": 815,
+    "height": 555,
+    "sha256": "50732bf35cd8d39e1ccc42d768d7265b438da408567b65a42b748091ca6adb3a"
+  },
+  {
+    "id": "b24-irvins",
+    "targets": [
+      "stop:gifts"
+    ],
+    "caption": "솔티드 에그 맛 생선껍질칩과 감자칩",
+    "type": "image/webp",
+    "width": 765,
+    "height": 480,
+    "sha256": "e471df9b34aeee33c0c965b9807c346dcd0de407d73387b0d54aa10c53c94771"
+  },
+  {
+    "id": "b24-owl",
+    "targets": [
+      "stop:gifts",
+      "stop:drinks"
+    ],
+    "caption": "OWL 커피믹스 봉지",
+    "type": "image/webp",
+    "width": 615,
+    "height": 470,
+    "sha256": "fd2b13f6234ec7027bbbdda0c61383ff764ce0a9f2d5427c9033961a5f690f89"
+  },
+  {
+    "id": "b26-tekmarket",
+    "targets": [
+      "stop:tekka"
+    ],
+    "caption": "위층에서 본 테카센터 재래시장",
+    "type": "image/webp",
+    "width": 1600,
+    "height": 1200,
+    "sha256": "600a7d72bb4776a8052acf90897a7660b3ab80d8f00b8651bec23bf2c7ce6917",
+    "attribution": {
+      "page": "https://commons.wikimedia.org/wiki/File:Tekka_Centre_wet_market.jpg",
+      "credit": "Kbseah",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  {
+    "id": "b27-rain",
+    "targets": [
+      "stop:jewel"
+    ],
+    "caption": "주얼 창이의 레인 보텍스",
+    "type": "image/webp",
+    "width": 1600,
+    "height": 1050,
+    "sha256": "80245ac7dd686e55b8edc29563bdae0bad45776db139bb01378b851e7fecd527",
+    "attribution": {
+      "page": "https://commons.wikimedia.org/wiki/File:Rain_Vortex_Jewel_Changi_Airport.jpg",
+      "credit": "kallerna",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  {
+    "id": "b27-rainlight",
+    "targets": [
+      "stop:jewel"
+    ],
+    "caption": "조명을 받은 실내 폭포",
+    "type": "image/webp",
+    "width": 820,
+    "height": 640,
+    "sha256": "04baffbcbccdc53b568227e693f2ac8121bc1ae431b75915831a6ac140ed8f94"
+  },
+  {
+    "id": "b29-librarytree",
+    "targets": [
+      "stop:library"
+    ],
+    "caption": "부기스에서 쉴 수 있는 어린이 도서관 내부",
+    "type": "image/webp",
+    "width": 900,
+    "height": 673,
+    "sha256": "f4fa207c355bfcb8f36f0bcbc1c74669939e2949748e4e8692b1dcd24060656f"
+  },
+  {
+    "id": "b30-funan",
+    "targets": [
+      "stop:funan"
+    ],
+    "caption": "리프 푸난 숙소가 있는 푸난 몰 외관",
+    "type": "image/webp",
+    "width": 1600,
+    "height": 1067,
+    "sha256": "680ddb885e163a032da3a2f56ed1d782b3ae104cda0487026f8492aa7e1631f5",
+    "attribution": {
+      "page": "https://commons.wikimedia.org/wiki/File:Funan_shopping_mall.jpg",
+      "credit": "Choo Yut Shing",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "id": "b31-mbs",
+    "targets": [
+      "stop:cruise"
+    ],
+    "caption": "세 동 위에 배 모양이 얹힌 마리나 베이 샌즈",
+    "type": "image/webp",
+    "width": 900,
+    "height": 464,
+    "sha256": "15810d83e70b3261cb0e86c3d3ee927a29201daa0c4a06d47e4bf86ee7622abc"
+  },
+  {
+    "id": "b32-lotus",
+    "targets": [
+      "stop:cruise"
+    ],
+    "caption": "물가의 연꽃 모양 아트사이언스 뮤지엄",
+    "type": "image/webp",
+    "width": 752,
+    "height": 576,
+    "sha256": "c3fbc9cd5537705355e4548311b891166ae12ca10d3291eadcd3e04afb7c4911"
+  },
+  {
+    "id": "b34-baynight",
+    "targets": [
+      "stop:cruise"
+    ],
+    "caption": "밤의 마리나베이 샌즈",
+    "type": "image/webp",
+    "width": 1136,
+    "height": 639,
+    "sha256": "5d6238ad528ac64d3f150ad93b0ab06a347a4cb4d917cca1d79f6d2cc8d07c33",
+    "attribution": {
+      "page": "https://commons.wikimedia.org/wiki/File:Marina_Bay_Sands_at_Night,_Singapore.jpg",
+      "credit": "Devender Goyal",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  {
+    "id": "b35-supertreeday",
+    "targets": [
+      "stop:supertree"
+    ],
+    "caption": "해 지기 전 슈퍼트리의 가지",
+    "type": "image/webp",
+    "width": 610,
+    "height": 515,
+    "sha256": "78bd82e05749ecede97ba3c2fccf630c37cd0cad7e99b3486e856a377b2f41e0"
+  },
+  {
+    "id": "b35-supertreenight",
+    "targets": [
+      "stop:supertree"
+    ],
+    "caption": "불을 밝힌 슈퍼트리 그로브",
+    "type": "image/webp",
+    "width": 1600,
+    "height": 901,
+    "sha256": "8364ca3363a58469b786a726da51840e25c0272364bc62a7321ce85f9db9582d",
+    "attribution": {
+      "page": "https://commons.wikimedia.org/wiki/File:Supertree_Grove_at_night.jpg",
+      "credit": "Kanzcech",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  {
+    "id": "b35-cloudfalls",
+    "targets": [
+      "stop:cloud"
+    ],
+    "caption": "클라우드 포레스트 실내 폭포",
+    "type": "image/webp",
+    "width": 1200,
+    "height": 1600,
+    "sha256": "a23b456e0d19599707065d313b0416fdbc0918cc2e27883af624ff6459b52fa5",
+    "attribution": {
+      "page": "https://commons.wikimedia.org/wiki/File:Waterfall_in_Cloud_Forest,_Singapore.jpg",
+      "credit": "Reema Jalihal",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  {
+    "id": "b35-conservatory",
+    "targets": [
+      "stop:domes"
+    ],
+    "caption": "가든스 바이 더 베이의 두 온실 외관",
+    "type": "image/webp",
+    "width": 1600,
+    "height": 1067,
+    "sha256": "cb43fcd7a6da32d061f5432d4fdb93be37ec4a595fe9eeb08504751d06ce0b71",
+    "attribution": {
+      "page": "https://commons.wikimedia.org/wiki/File:Singapore_Flower-Dome-and-Cloud-Forest-in-The-Gardens-01.jpg",
+      "credit": "CEphoto, Uwe Aranas",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  {
+    "id": "b35-gardenindoor",
+    "targets": [
+      "stop:domes"
+    ],
+    "caption": "가든스 온실의 식물 전시 풍경",
+    "type": "image/webp",
+    "width": 736,
+    "height": 820,
+    "sha256": "a5d617218cbbfa615d6f86450e466b111cff92351d4ab13626e61e0a301fc6aa"
+  },
+  {
+    "id": "b35-barrage",
+    "targets": [
+      "stop:gallery"
+    ],
+    "caption": "굽은 잔디 지붕이 보이는 마리나 배리지",
+    "type": "image/webp",
+    "width": 620,
+    "height": 470,
+    "sha256": "548f3e12fa40df4b13e6bfd94a6938e1b662421827f681b513ffbb44bca1b646"
+  },
+  {
+    "id": "b36-esplanade",
+    "targets": [
+      "stop:cruise"
+    ],
+    "caption": "마리나베이의 에스플러네이드 극장",
+    "type": "image/webp",
+    "width": 1600,
+    "height": 900,
+    "sha256": "02fb56816396884bf45d6fb08f6e39a19c5f927e49ebd92e15c56d6300934edd",
+    "attribution": {
+      "page": "https://commons.wikimedia.org/wiki/File:Esplanade_at_Singapore.jpg",
+      "credit": "ProjectManhattan",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  {
+    "id": "b37-jumbosign",
+    "targets": [
+      "stop:jumbo"
+    ],
+    "caption": "리버사이드 포인트 점보 시푸드 간판",
+    "type": "image/webp",
+    "width": 900,
+    "height": 279,
+    "sha256": "675b83ee4423ebeed3a1b868053a8fd916cb0e365cbec4553fdcd655db34f9ce"
+  },
+  {
+    "id": "b37-crab",
+    "targets": [
+      "stop:jumbo"
+    ],
+    "caption": "싱가포르식 칠리크랩 · 메뉴 예시",
+    "type": "image/webp",
+    "width": 1600,
+    "height": 1200,
+    "sha256": "45c51469578363759a9bb7486a080e3f1a0decb81c83c93f4874daf6249d854b",
+    "attribution": {
+      "page": "https://commons.wikimedia.org/wiki/File:Singaporean_chili_crab_(made_with_mud_crab).jpg",
+      "credit": "Zheng Zhou",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  {
+    "id": "b37-shrimp",
+    "targets": [
+      "stop:jumbo"
+    ],
+    "caption": "점보 시푸드의 새우 요리",
+    "type": "image/webp",
+    "width": 635,
+    "height": 530,
+    "sha256": "2b006788660837490919ad9df1187f81fb72f069e332bbd779060f9d4f4473fd"
+  },
+  {
+    "id": "b37-bak",
+    "targets": [
+      "stop:bak"
+    ],
+    "caption": "송파의 돼지갈비 국물과 밥",
+    "type": "image/webp",
+    "width": 515,
+    "height": 435,
+    "sha256": "059c8c994c1c10732b34d7cf3c4dc0abb64e4af5b19c28b6d8c8cbf4c7086a74"
+  },
+  {
+    "id": "b38-bakery",
+    "targets": [
+      "stop:funan",
+      "stop:snacks"
+    ],
+    "caption": "티옹바루 베이커리의 빵과 음료 예시",
+    "type": "image/webp",
+    "width": 900,
+    "height": 613,
+    "sha256": "52547d68f2dc243dba66e07b659f6e9b7cfe639a35cde375b36a1b5688998645"
+  },
+  {
+    "id": "b40-market",
+    "targets": [
+      "stop:market",
+      "stop:gifts"
+    ],
+    "caption": "클락키 페어프라이스 파이니스트 입구",
+    "type": "image/webp",
+    "width": 900,
+    "height": 538,
+    "sha256": "768a8519098400b632bd0a950a065f41a2be4fa96dae49f61011445a4c52ca61"
+  },
+  {
+    "id": "b40-fresh",
+    "targets": [
+      "stop:market"
+    ],
+    "caption": "마트에서 찾는 과일 매대",
+    "type": "image/webp",
+    "width": 900,
+    "height": 714,
+    "sha256": "33ef0adef47845386f83d39028c1b8b029c15c0847bacac8c7c35454bd9d43cc"
+  },
+  {
+    "id": "b41-chageesign",
+    "targets": [
+      "stop:drinks"
+    ],
+    "caption": "차지 매장 간판",
+    "type": "image/webp",
+    "width": 860,
+    "height": 580,
+    "sha256": "7132cca70eb9f3e408f423717848020bb849d7824b61dbb7c5730a09d065d9ec"
+  },
+  {
+    "id": "b44-merlion",
+    "targets": [
+      "stop:cruise"
+    ],
+    "caption": "머라이언 파크 분수",
+    "type": "image/webp",
+    "width": 1600,
+    "height": 1200,
+    "sha256": "9b1d633eb985fa180d598957f0a4d8dd49566420bcfbe9c240641e6a6a1d373e",
+    "attribution": {
+      "page": "https://commons.wikimedia.org/wiki/File:Merlion_fountain_Singapore.jpg",
+      "credit": "Andrew McMillan",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+  },
+  {
+    "id": "b46-lps",
+    "targets": [
+      "stop:satay"
+    ],
+    "caption": "라우파삿 사테 거리",
+    "type": "image/webp",
+    "width": 1600,
+    "height": 1067,
+    "sha256": "be05d19773c5c07a937721af704457b0fc060da0171dff9a0ac91bb327d3ef52",
+    "attribution": {
+      "page": "https://commons.wikimedia.org/wiki/File:Satay_Street_Lau_Pa_Sat_Singapore.jpg",
+      "credit": "kallerna",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  {
+    "id": "b46-sataygrill",
+    "targets": [
+      "stop:satay"
+    ],
+    "caption": "불판에서 사테 꼬치를 굽는 모습",
+    "type": "image/webp",
+    "width": 1067,
+    "height": 1600,
+    "sha256": "efd48a37b97441e8b97c8a98f6c6ca9611c32db2facc950505d39d552655f185",
+    "attribution": {
+      "page": "https://commons.wikimedia.org/wiki/File:Hot_Satay_(6198843578).jpg",
+      "credit": "Michael Elleray",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "id": "b46-kayatoast",
+    "targets": [
+      "stop:yakun"
+    ],
+    "caption": "야쿤의 카야 토스트 · 메뉴 예시",
+    "type": "image/webp",
+    "width": 1600,
+    "height": 1200,
+    "sha256": "cf7a2eea3c62f1e2cbb83be811f7cd0e2c5c85b35cbe91e94e151d67482ed350",
+    "attribution": {
+      "page": "https://commons.wikimedia.org/wiki/File:Kaya_toast_from_Ya_Kun_Kaya_Toast,_Singapore_-_20160813.jpg",
+      "credit": "Jacklee",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  {
+    "id": "b48-lantern",
+    "targets": [
+      "stop:arab"
+    ],
+    "caption": "아랍 스트리트 상점의 색유리 조명",
+    "type": "image/webp",
+    "width": 780,
+    "height": 490,
+    "sha256": "9eb63bf233956b27e1654e71187a7d4a8ad104e9dd07727c0a4b00838840abcb"
+  },
+  {
+    "id": "b48-carpet",
+    "targets": [
+      "stop:arab"
+    ],
+    "caption": "전통 문양의 직물과 카펫",
+    "type": "image/webp",
+    "width": 810,
+    "height": 510,
+    "sha256": "f7ae6a838b3d5b89aa094560e913f3c3d33c4939ee85da910d346dfe0f327171"
+  },
+  {
+    "id": "b48-haji",
+    "targets": [
+      "stop:haji"
+    ],
+    "caption": "하지 레인의 벽화",
+    "type": "image/webp",
+    "width": 1600,
+    "height": 1200,
+    "sha256": "a22be13e3acbd7e50ee6286ef594eb8ac28639c81b981199d79aa18c5d58c094",
+    "attribution": {
+      "page": "https://commons.wikimedia.org/wiki/File:Haji_Lane.jpg",
+      "credit": "Visvis02",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  {
+    "id": "b48-hajishade",
+    "targets": [
+      "stop:haji"
+    ],
+    "caption": "하지 레인의 상점과 골목",
+    "type": "image/webp",
+    "width": 1600,
+    "height": 1554,
+    "sha256": "b6f22353b178f54f2810cd6cbfcd584194793787fb38d44f418663d77b28ccf5",
+    "attribution": {
+      "page": "https://commons.wikimedia.org/wiki/File:A_Walk_in_Haji_Lane_01.jpg",
+      "credit": "NyonyaLee888",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  {
+    "id": "b49-blanco",
+    "targets": [
+      "stop:blanco"
+    ],
+    "caption": "블랑코 코트 프론 미의 새우 국수",
+    "type": "image/webp",
+    "width": 670,
+    "height": 650,
+    "sha256": "56f8e397f9dc32c48e64c064decbe0c99572d00c962a7f6f3d7eb217a4cd6af6"
+  },
+  {
+    "id": "b49-blancosign",
+    "targets": [
+      "stop:blanco"
+    ],
+    "caption": "새우국수 노점 간판",
+    "type": "image/webp",
+    "width": 460,
+    "height": 375,
+    "sha256": "6d6a3984ae9cd2759e2f65914b42c42d8ec86306422fd0da021a7864f39d30e8"
+  },
+  {
+    "id": "b49-murtabak",
+    "targets": [
+      "stop:zam"
+    ],
+    "caption": "잠잠의 속을 채운 무르타박",
+    "type": "image/webp",
+    "width": 545,
+    "height": 485,
+    "sha256": "27ba159244ce7064d26303742e10a97a23194433ac77c9ced0aeae7564dea8e1"
+  },
+  {
+    "id": "b50-mural",
+    "targets": [
+      "stop:tarik",
+      "stop:arab"
+    ],
+    "caption": "타릭 앞 옛 거리를 담은 벽화",
+    "type": "image/webp",
+    "width": 900,
+    "height": 759,
+    "sha256": "a3fc9830d417885e515ce713738c4157f44976efc18f374300899e82b3815c46"
+  },
+  {
+    "id": "b51-ahchew",
+    "targets": [
+      "stop:dessert"
+    ],
+    "caption": "아츄 디저트 가게와 그릇에 담긴 디저트",
+    "type": "image/webp",
+    "width": 817,
+    "height": 820,
+    "sha256": "62bd29fb827c581b3fa5cc7e07ae7c5447e5110806548c0307c5b295cbdc2dee"
+  },
+  {
+    "id": "b52-bugismarket",
+    "targets": [
+      "stop:bugis"
+    ],
+    "caption": "퀸 스트리트 쪽에서 본 부기스 스트리트 입구",
+    "type": "image/webp",
+    "width": 1600,
+    "height": 1062,
+    "sha256": "35acc1d26a698912147090c88ffc805b6206ce06aa39782d8a1981b5ff770d96",
+    "attribution": {
+      "page": "https://commons.wikimedia.org/wiki/File:New_Bugis_Street,_Singapore,_2014_(01).JPG",
+      "credit": "Bahnfrend",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  {
+    "id": "b52-bugismural",
+    "targets": [
+      "stop:bugis"
+    ],
+    "caption": "부기스 스트리트의 시장 풍경 벽화",
+    "type": "image/webp",
+    "width": 900,
+    "height": 607,
+    "sha256": "0b82097a2d1da01709e8be7a03cf201c5843c399742091e46a11e1815b83c851"
+  },
+  {
+    "id": "b53-tekkahall",
+    "targets": [
+      "stop:tekka"
+    ],
+    "caption": "테카센터 호커 식당가",
+    "type": "image/webp",
+    "width": 1600,
+    "height": 1200,
+    "sha256": "726fcbcfa1aadab3e5eb7c5550f0d1523f5fa22d7bbef391b3398cde50c67d8c",
+    "attribution": {
+      "page": "https://commons.wikimedia.org/wiki/File:Tekka_Centre,_dining_area.jpg",
+      "credit": "Kbseah",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  {
+    "id": "b53-tekkasign",
+    "targets": [
+      "stop:tekka"
+    ],
+    "caption": "테카센터 입구",
+    "type": "image/webp",
+    "width": 520,
+    "height": 360,
+    "sha256": "38e59f43dbf34c64b6572f07cdd152c22f4e84e2d5b850f8fc48c5931aa4d29a"
+  },
+  {
+    "id": "b56-train",
+    "targets": [
+      "stop:express",
+      "stop:vivo"
+    ],
+    "caption": "센토사 익스프레스 모노레일",
+    "type": "image/webp",
+    "width": 1600,
+    "height": 1149,
+    "sha256": "654a71599030e855e8e385139c6e4dd05452e9ae9a28fff9d316b0b515d8621c",
+    "attribution": {
+      "page": "https://commons.wikimedia.org/wiki/File:Sentosa_Express_monorail,_Singapore_%F0%9F%87%B8%F0%9F%87%AC.jpg",
+      "credit": "Sharon Hahn Darlin",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "id": "b56-railmap",
+    "targets": [
+      "stop:express",
+      "stop:vivo"
+    ],
+    "caption": "비보시티에서 비치역까지 모노레일 정거장",
+    "type": "image/webp",
+    "width": 900,
+    "height": 140,
+    "sha256": "a2315cb68a74db28e1df482c492c394fe707002aba047f9d824fc40da76a0e85"
+  },
+  {
+    "id": "b59-siloso",
+    "targets": [
+      "stop:siloso"
+    ],
+    "caption": "센토사 실로소 비치",
+    "type": "image/webp",
+    "width": 1600,
+    "height": 1200,
+    "sha256": "ad4f3fb02254c459d57567dfd6dbab8034ba47d22831f63c88506229a124815b",
+    "attribution": {
+      "page": "https://commons.wikimedia.org/wiki/File:Siloso_Beach_at_Sentosa.jpg",
+      "credit": "Mokkie",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  {
+    "id": "b59-silososun",
+    "targets": [
+      "stop:siloso"
+    ],
+    "caption": "노을 무렵 바닷가",
+    "type": "image/webp",
+    "width": 765,
+    "height": 475,
+    "sha256": "2195b65eb014c9411811679deb5236baa91be05a9c179a30ce30cc762fac99b1"
+  },
+  {
+    "id": "b59-wings",
+    "targets": [
+      "stop:wings"
+    ],
+    "caption": "해변 공연장 분수와 조명",
+    "type": "image/webp",
+    "width": 900,
+    "height": 433,
+    "sha256": "0ab043da45f11a4b2e15cb7164bf30feb780e05c4d828598d68355da90a1e807"
+  },
+  {
+    "id": "b59-firework",
+    "targets": [
+      "stop:wings"
+    ],
+    "caption": "윙즈 오브 타임 불꽃 장면",
+    "type": "image/webp",
+    "width": 385,
+    "height": 285,
+    "sha256": "6114fced36b3c3dc72449ea8430fdeded0e81c09a0b016af8915bd59d3f26958"
+  },
+  {
+    "id": "b60-trapizza",
+    "targets": [
+      "stop:trapizza"
+    ],
+    "caption": "트라피자의 화덕 피자",
+    "type": "image/webp",
+    "width": 900,
+    "height": 574,
+    "sha256": "5022643e062d20eb3323bc0383c8ea9f0dbb447cf979b0c430ea95d6986e3ef1"
+  },
+  {
+    "id": "b60-trapizzafront",
+    "targets": [
+      "stop:trapizza"
+    ],
+    "caption": "야자수가 보이는 트라피자 입구",
+    "type": "image/webp",
+    "width": 900,
+    "height": 526,
+    "sha256": "0b8ac7f5d32987ccaf00933d303c0daa666b277590229a3b411f7c3b45bbab7d"
+  },
+  {
+    "id": "b61-panda",
+    "targets": [
+      "stop:river"
+    ],
+    "caption": "리버 원더스의 자이언트판다 카이카이",
+    "type": "image/webp",
+    "width": 1600,
+    "height": 1200,
+    "sha256": "24923d8ac2b2b147bfc7923653c9b948c3868361e068365428f3c566a6e25f88",
+    "attribution": {
+      "page": "https://commons.wikimedia.org/wiki/File:Giant_panda_Kai_Kai.jpg",
+      "credit": "Actuall7",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  {
+    "id": "b62-mandaimap",
+    "targets": [
+      "stop:mandai",
+      "stop:zoo",
+      "stop:river"
+    ],
+    "caption": "만다이 구역 지도 · 방문할 공원 위치 찾기",
+    "type": "image/webp",
+    "width": 884,
+    "height": 820,
+    "sha256": "74e1c5ea1b7b34fd3a3893b7ef8a09bbc50e110ec3808197fcaf74d96d241340"
+  },
+  {
+    "id": "b64-zooentrance",
+    "targets": [
+      "stop:zoo"
+    ],
+    "caption": "싱가포르 동물원 입구",
+    "type": "image/webp",
+    "width": 595,
+    "height": 320,
+    "sha256": "dce7b63fd2e0bf19c21d85874afc968ace970dbe0540c651dd9166c100b129b6"
+  },
+  {
+    "id": "b64-rhino",
+    "targets": [
+      "stop:zoo"
+    ],
+    "caption": "가까이에서 관찰하는 코뿔소",
+    "type": "image/webp",
+    "width": 695,
+    "height": 475,
+    "sha256": "77c0990801dfc6651c687448caee7dcfe2c1b5f2744d93461e5b4fe19f3c5bcf"
+  },
+  {
+    "id": "b64-tiger",
+    "targets": [
+      "stop:zoo"
+    ],
+    "caption": "싱가포르 동물원의 흰 호랑이",
+    "type": "image/webp",
+    "width": 1600,
+    "height": 1068,
+    "sha256": "3eb71ed5499bee79f3a18fb4b689df14cb5b64d9ab0ddbf342c2450c993fa7b9",
+    "attribution": {
+      "page": "https://commons.wikimedia.org/wiki/File:White_tiger_at_Singapore_Zoo,_20240206_0831_6135.jpg",
+      "credit": "Jakub Hałun",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  {
+    "id": "b64-birds",
+    "targets": [
+      "stop:zoo"
+    ],
+    "caption": "물가에 모인 새들",
+    "type": "image/webp",
+    "width": 575,
+    "height": 575,
+    "sha256": "de424f1f9a221be4498a89339cab1f360fd29fd239f61128c51fae11490ef515"
+  },
+  {
+    "id": "b65-manatee",
+    "targets": [
+      "stop:river"
+    ],
+    "caption": "리버 원더스의 아마존 침수림 수조",
+    "type": "image/webp",
+    "width": 1600,
+    "height": 900,
+    "sha256": "7786bce9960f813d391802c8bb4efb2ba26cfe8fb347dbada7e8560fdbd80e5b",
+    "attribution": {
+      "page": "https://commons.wikimedia.org/wiki/File:River_Safari_Singapore_Amazon_Flooded_Forest.JPG",
+      "credit": "ProjectManhattan",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  {
+    "id": "b65-pandarest",
+    "targets": [
+      "stop:river"
+    ],
+    "caption": "대나무숲 옆에서 쉬는 판다",
+    "type": "image/webp",
+    "width": 420,
+    "height": 360,
+    "sha256": "6f033c30947f15e489fec2758e549aab44a65110a54344ecbf5d019bd435e96d"
+  }
+]

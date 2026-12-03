@@ -64,8 +64,8 @@ function famRows(targets) {
 /* 대표 사진: ① 웹 사진(출발편=싱가포르항공, 도착·합류=창이공항 등) ② 책 사진 ③ 없으면 선 아이콘 */
 function cover(placeId) {
   const p = place(placeId), m = D.places[placeId] || {}, w = D.web[m.web || placeId];
-  if (w) return { src: w.file, caption: w.caption, web: w };
   const id = (m.cover ? p.cover : p.imageIds)[0];
+  if (w && !(m.preferBook && id)) return { src: w.file, caption: w.caption, web: w };
   if (id) return { src: famUrl(id), caption: FAM[id].caption, fam: id };
   return null;
 }

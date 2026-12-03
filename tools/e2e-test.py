@@ -297,6 +297,50 @@ async def main():
         check("기본 사진", f"오프라인에서도 사진 {off}장 표시(앱 파일로 저장)", off == 41, off)
         await ctx.close()
 
+        # ───────── 8. 새 사진 24장과 일정 스티커 13곳 ─────────
+        ctx, pg = await ctx_page()
+        await pg.goto(at("2027-02-28T07:40:00+08:00")); await pg.wait_for_selector("#hero"); await pg.wait_for_timeout(900)
+        await pg.click("button[data-act='allDays']"); await pg.wait_for_timeout(1200)
+        st = await pg.evaluate("Object.fromEntries([...document.querySelectorAll('button.stop[data-journal-sticker]')].map(b => [b.dataset.id, [b.dataset.journalSticker, getComputedStyle(b.querySelector('.temp')).backgroundImage.startsWith('url('), Math.round(b.querySelector('.temp').getBoundingClientRect().width)]]))")
+        want_st = {"d1-05": "suitcase", "d1-07": "crab", "d1-08": "cruise", "d2-01": "toast", "d2-04": "birthday", "d2-09": "supertree", "d2-10": "satay", "d3-01": "prata", "d3-03": "shophouse", "d3-08": "express", "d3-11": "fireworks", "d4-02": "binoculars", "d4-06": "waterfall"}
+        check("사진·스티커", "일정 13곳에 스티커 표시(나머지 28곳은 기존 선 아이콘)", {k: v[0] for k, v in st.items()} == want_st and all(v[1] and v[2] >= 40 for v in st.values()), st)
+        ph = await pg.evaluate("Object.fromEntries(['d3-01','d3-03','d3-08','d3-05','d2-02','d1-08'].map(id => { const i = document.querySelector('.stop[data-id=\"' + id + '\"] .instant-photo img'); return [id, [i.dataset.journalPhoto || '', i.alt, i.naturalWidth]]; }))")
+        check("사진·스티커", "3일차 테카센터 조식·하지 레인·센토사 모노레일이 preview.html과 같은 새 사진", ph["d3-01"][:2] == ["tekka", "테카센터 호커 식당가"] and ph["d3-03"][:2] == ["haji", "하지 레인의 벽화"] and ph["d3-08"][:2] == ["express", "센토사 익스프레스 모노레일"] and all(v[2] > 0 for v in ph.values()), ph)
+        import hashlib
+        pj = json.loads((pathlib.Path("/home/claude/in/patch/materials/photos.json")).read_text(encoding="utf-8")) if pathlib.Path("/home/claude/in/patch/materials/photos.json").exists() else {}
+        same = [k for k, m in pj.items() if m["bookId"] and hashlib.sha256((HERE.parent / "photos" / "book" / (m["bookId"] + ".webp")).read_bytes()).hexdigest() == m["sha256"]]
+        check("사진·스티커", f"새 사진 24장 반영(책 사진 자리 {len(same)}장 + 리버크루즈 1장 + 앨버트 센터 1장, SHA-256 일치)", len(same) == 22 and ph["d3-05"][0] == "albert" and ph["d1-08"][0] == "cruise" and hashlib.sha256((HERE.parent / "photos/web/cruise.webp").read_bytes()).hexdigest() == pj["cruise"]["sha256"], len(same))
+        h = await hero(pg)
+        check("사진·스티커", "홈 ‘다음 일정’(08:00 테카센터 조식)에도 새 사진", h["name"] == "리틀인디아 · 테카센터 조식" and await pg.evaluate("(() => { const i = document.querySelector('#hero .hero-img'); return i.dataset.journalPhoto === 'tekka' && i.naturalWidth > 0; })()"), h["name"])
+        for sid, title, cap in (("d3-01", "테카센터", "테카센터 호커 식당가"), ("d3-03", "하지 레인", "하지 레인의 벽화"), ("d3-08", "센토사", "센토사 익스프레스 모노레일")):
+            await pg.click(f".stop[data-id='{sid}']"); alt = await pg.get_attribute("#sheet .detail-photo img", "alt"); cr = await pg.inner_text("#sheet .credit"); await pg.click("#sheetClose")
+            check("사진·스티커", f"장소 상세({title})에 같은 새 사진과 촬영자·라이선스", alt == cap and "CC BY" in cr and "사진 ·" in cr, (alt, cr))
+        async def cover_of(sid):
+            await pg.wait_for_timeout(700); return await pg.evaluate("(() => { const b = document.querySelector('.stop[data-id=\"%s\"]'); const i = b.querySelector('.instant-photo img'); return [i ? i.alt : '', b.dataset.journalSticker || '', i ? i.getAttribute('src').slice(0, 40) : '']; })()" % sid)
+        d0 = await cover_of("d2-07")
+        await pg.click(".stop[data-id='d2-07']"); await pg.click("button[data-id='dome:cloud']"); await pg.click("#sheetClose"); d1 = await cover_of("d2-07")
+        await pg.click(".stop[data-id='d2-07']"); await pg.click("button[data-id='dome:flower']"); await pg.click("#sheetClose"); d2 = await cover_of("d2-07")
+        check("사진·스티커", "2일차 온실 선택에 맞는 사진(미선택 두 온실 외관 → 클라우드 포레스트 폭포 → 플라워 돔)", d0[0] == "가든스 바이 더 베이의 두 온실 외관" and d1[0] == "클라우드 포레스트 실내 폭포" and "flower.webp" in d2[2], (d0, d1, d2))
+        p0 = await cover_of("d4-02")
+        await pg.click(".stop[data-id='d4-02']"); await pg.click("button[data-id='park:zoo']"); await pg.click("#sheetClose"); p1 = await cover_of("d4-02")
+        await pg.click(".stop[data-id='d4-02']"); await pg.click("button[data-id='park:river']"); await pg.click("#sheetClose"); p2 = await cover_of("d4-02")
+        check("사진·스티커", "4일차 공원 선택에 맞는 사진·스티커(쌍안경 → 동물원 흰 호랑이·코뿔소 → 리버 원더스 판다)", p0[1] == "binoculars" and p1[:2] == ["싱가포르 동물원의 흰 호랑이", "rhino"] and p2[:2] == ["리버 원더스의 자이언트판다 카이카이", "panda"], (p0, p1, p2))
+        await pg.click("button[data-act='allDays']"); await pg.click(".daytabs button[data-id='2']"); await pg.wait_for_timeout(900)
+        m = await pg.evaluate(MEASURE); vis = await pg.evaluate("[...document.querySelectorAll('#day-3 .via')].every(e => { const r = e.getBoundingClientRect(); return r.width >= 44 && r.height >= 43.5 && r.left >= 0 && r.right <= document.documentElement.clientWidth; })")
+        check("사진·스티커", "360px 기본: 3일차 시간·장소명·길찾기 버튼이 잘리지 않음", not m["bad"] and m["overflow"] <= 0 and vis and not m["small"], m)
+        await pg.evaluate(NAV_OFF); await pg.locator("#day-3").screenshot(path=str(SHOTS / "day3-basic-360.png")); await pg.evaluate(NAV_ON)
+        await pg.click("#bigBtn"); await pg.wait_for_timeout(900); m = await pg.evaluate(MEASURE); vis = await pg.evaluate("[...document.querySelectorAll('#day-3 .via')].every(e => { const r = e.getBoundingClientRect(); return r.width >= 44 && r.height >= 43.5 && r.left >= 0 && r.right <= document.documentElement.clientWidth; })")
+        check("사진·스티커", f"360px 큰 글씨: 3일차 시간 {m['time']:.0f}px·장소명 {m['name']:.0f}px, 길찾기 버튼이 잘리지 않음", not m["bad"] and m["overflow"] <= 0 and vis and not m["small"] and min(m["time"], m["name"]) >= 20, m)
+        await pg.evaluate(NAV_OFF); await pg.locator("#day-3").screenshot(path=str(SHOTS / "day3-big-360.png")); await pg.evaluate(NAV_ON); await pg.click("#bigBtn")
+        await pg.click("#nav button[data-id=settings]"); await pg.wait_for_function("document.querySelector('#offlineState') && document.querySelector('#offlineState').dataset.state==='ready'", timeout=90000)
+        cnt = await pg.inner_text("#offlineCount"); ncred = await pg.locator(".journal-credits li").count()
+        check("사진·스티커", f"오프라인 저장 목록 갱신({cnt}) · 설정의 사진 출처에 새 사진 {ncred}장", cnt.split(" / ")[0] == cnt.split(" / ")[1] and ncred == 24, (cnt, ncred))
+        await ctx.set_offline(True); await pg.reload(); await pg.wait_for_selector("#hero"); await pg.click("button[data-act='allDays']"); await pg.wait_for_timeout(1800)
+        off = await pg.evaluate("[[...document.querySelectorAll('.instant-photo img')].filter(i => i.complete && i.naturalWidth > 0).length, document.querySelectorAll('button.stop[data-journal-sticker]').length, [...document.querySelectorAll('.instant-photo img[data-journal-photo]')].length]")
+        await pg.click(".stop[data-id='d3-03']"); await pg.click("#sheet .album .thumb >> nth=0"); await pg.wait_for_timeout(300); bigw = await pg.evaluate("document.querySelector('#viewerImg').naturalWidth"); await pg.click("#sheetClose")
+        check("사진·스티커", f"네트워크를 끊고 다시 연 뒤 사진 {off[0]}장·스티커 {off[1]}곳 표시, 상세 사진 크게 보기", off[0] == 41 and off[1] == 13 and off[2] >= 20 and bigw > 0, (off, bigw))
+        await ctx.close()
+
         # 상하이 콘텐츠가 섞이지 않았는지(실행 파일 전체)
         text = "".join((HERE.parent / f).read_text(encoding="utf-8") for f in ["index.html", "manifest.webmanifest", "sw.js", "css/app.css", "js/data.js", "js/app.js", "js/core.js", "js/offline.js", "js/pen.js", "js/time.js"])
         code = re.sub(r"/\*.*?\*/", "", text, flags=re.S)

@@ -1,6 +1,6 @@
 /* tools/build-precache.py가 만든 파일이에요. 직접 고치지 마세요. */
 self.PRECACHE = {
- "version": "sg1-76e89c3572",
+ "version": "sg1-830d52375a",
  "files": [
   {
    "path": "index.html",
@@ -14,8 +14,8 @@ self.PRECACHE = {
   },
   {
    "path": "css/app.css",
-   "size": 21869,
-   "sha256": "4686b7a9c2c709468693c0db833dd63330cd162cc2910996d40f14af6bfe8469"
+   "size": 46618,
+   "sha256": "3731d72b39fcc67e22eaf452c2324c3e16d8452c5d0d839174e81133ba8ac15b"
   },
   {
    "path": "icons/merlion-v2-any-192.png",
@@ -39,18 +39,18 @@ self.PRECACHE = {
   },
   {
    "path": "js/app.js",
-   "size": 41270,
-   "sha256": "18132a83ec1706c0e4dff9bdcd91d54ac91fd8bcf5bb2675e9ba46c8387aa5f3"
+   "size": 273271,
+   "sha256": "d397f4e0cbdc555efc899c8dd56477930de94a85db03c022508565998ebeda33"
   },
   {
    "path": "js/core.js",
-   "size": 13419,
-   "sha256": "1d205607e37aa72dc309a7dbddb653b3da7a92d05ccfce73c94fd7c7672d21ad"
+   "size": 13444,
+   "sha256": "a31e17c347591d6daa695c80c450ebfcaa243f8190e9448a2576292287296d51"
   },
   {
    "path": "js/data.js",
-   "size": 88372,
-   "sha256": "2c711a0904ec446197e44820973ac52d2705ff6cbf1df3bccb2e70f6c668f198"
+   "size": 93044,
+   "sha256": "f393f3f15b9354a33f64e88bb32da002a2d795244debac20bf9f182c78af2a89"
   },
   {
    "path": "js/offline.js",
@@ -179,13 +179,13 @@ self.PRECACHE = {
   },
   {
    "path": "photos/book/b26-tekmarket.webp",
-   "size": 143026,
-   "sha256": "af3a894898dfd48171f5ee386d235c180e2b825840356dbf4089a0c93d53f889"
+   "size": 477166,
+   "sha256": "600a7d72bb4776a8052acf90897a7660b3ab80d8f00b8651bec23bf2c7ce6917"
   },
   {
    "path": "photos/book/b27-rain.webp",
-   "size": 94412,
-   "sha256": "81fdbdf8614ab9695fb82d40c17102c03ccb9880237c25024b3885f96ec7e0aa"
+   "size": 546942,
+   "sha256": "80245ac7dd686e55b8edc29563bdae0bad45776db139bb01378b851e7fecd527"
   },
   {
    "path": "photos/book/b27-rainlight.webp",
@@ -199,8 +199,8 @@ self.PRECACHE = {
   },
   {
    "path": "photos/book/b30-funan.webp",
-   "size": 105466,
-   "sha256": "eb1e658603ab421e53ab12835fbe3cad3ddec828157bdc5280baec0d41988fe3"
+   "size": 424914,
+   "sha256": "680ddb885e163a032da3a2f56ed1d782b3ae104cda0487026f8492aa7e1631f5"
   },
   {
    "path": "photos/book/b31-mbs.webp",
@@ -214,8 +214,8 @@ self.PRECACHE = {
   },
   {
    "path": "photos/book/b34-baynight.webp",
-   "size": 63390,
-   "sha256": "10e091174eb744bf4287788934105780c78a13ddf54b81c767c45ad05dc4cfb0"
+   "size": 130862,
+   "sha256": "5d6238ad528ac64d3f150ad93b0ab06a347a4cb4d917cca1d79f6d2cc8d07c33"
   },
   {
    "path": "photos/book/b35-barrage.webp",
@@ -224,13 +224,13 @@ self.PRECACHE = {
   },
   {
    "path": "photos/book/b35-cloudfalls.webp",
-   "size": 116368,
-   "sha256": "0944192ac7c35c6254c1eb1d142d18b86501f8c5fa71f08af2676403398f74ee"
+   "size": 411910,
+   "sha256": "a23b456e0d19599707065d313b0416fdbc0918cc2e27883af624ff6459b52fa5"
   },
   {
    "path": "photos/book/b35-conservatory.webp",
-   "size": 32534,
-   "sha256": "7b6d0069c054e90e70ddfbe4f2235ca22139dc075e8300d64b20fc060eacd5df"
+   "size": 451796,
+   "sha256": "cb43fcd7a6da32d061f5432d4fdb93be37ec4a595fe9eeb08504751d06ce0b71"
   },
   {
    "path": "photos/book/b35-gardenindoor.webp",
@@ -244,13 +244,13 @@ self.PRECACHE = {
   },
   {
    "path": "photos/book/b35-supertreenight.webp",
-   "size": 44276,
-   "sha256": "961d356febc5e5e406df7a615be30b591ffbb15ab1b43ab48bff0c2bb2c8a622"
+   "size": 293420,
+   "sha256": "8364ca3363a58469b786a726da51840e25c0272364bc62a7321ce85f9db9582d"
   },
   {
    "path": "photos/book/b36-esplanade.webp",
-   "size": 103786,
-   "sha256": "d5538d6b05b933950c34f8df05fafa6011315f10d69eb508dea5719e194796f7"
+   "size": 261340,
+   "sha256": "02fb56816396884bf45d6fb08f6e39a19c5f927e49ebd92e15c56d6300934edd"
   },
   {
    "path": "photos/book/b37-bak.webp",
@@ -259,8 +259,8 @@ self.PRECACHE = {
   },
   {
    "path": "photos/book/b37-crab.webp",
-   "size": 42868,
-   "sha256": "e01deb48966c97a8b8c3950b9829750530e9fc47d6f4e3f6ac2c5fc5414d1b6d"
+   "size": 339418,
+   "sha256": "45c51469578363759a9bb7486a080e3f1a0decb81c83c93f4874daf6249d854b"
   },
   {
    "path": "photos/book/b37-jumbosign.webp",
@@ -294,23 +294,23 @@ self.PRECACHE = {
   },
   {
    "path": "photos/book/b44-merlion.webp",
-   "size": 45348,
-   "sha256": "063013fc09b5256c4dc8913dc5a7ecbb23027c7fe9affbeeda2451a8589a3cdd"
+   "size": 407472,
+   "sha256": "9b1d633eb985fa180d598957f0a4d8dd49566420bcfbe9c240641e6a6a1d373e"
   },
   {
    "path": "photos/book/b46-kayatoast.webp",
-   "size": 53148,
-   "sha256": "1692bc1cc615ed6e881c7292c9a1ed2e5b8b12ef28c31102ce66f833186c9272"
+   "size": 196480,
+   "sha256": "cf7a2eea3c62f1e2cbb83be811f7cd0e2c5c85b35cbe91e94e151d67482ed350"
   },
   {
    "path": "photos/book/b46-lps.webp",
-   "size": 129830,
-   "sha256": "5aa00c7d8c7d41db4d89949e5ad907734132f8bcfe6bb245981fee888225bdc0"
+   "size": 273394,
+   "sha256": "be05d19773c5c07a937721af704457b0fc060da0171dff9a0ac91bb327d3ef52"
   },
   {
    "path": "photos/book/b46-sataygrill.webp",
-   "size": 27978,
-   "sha256": "c1b1fd0f2465d51063afd355ef844f024f43acaf53f5fafa4eeef7e8315729be"
+   "size": 203676,
+   "sha256": "efd48a37b97441e8b97c8a98f6c6ca9611c32db2facc950505d39d552655f185"
   },
   {
    "path": "photos/book/b48-carpet.webp",
@@ -319,13 +319,13 @@ self.PRECACHE = {
   },
   {
    "path": "photos/book/b48-haji.webp",
-   "size": 116516,
-   "sha256": "2ec943e4b3be61fa36d05ab9b904341d1d5b3c4ac6517dbc28829d93d94b7af7"
+   "size": 431182,
+   "sha256": "a22be13e3acbd7e50ee6286ef594eb8ac28639c81b981199d79aa18c5d58c094"
   },
   {
    "path": "photos/book/b48-hajishade.webp",
-   "size": 117492,
-   "sha256": "789d21c18bc6295a68ccb209891086bea1ac9d4eca62f3e32331182b4681b4d4"
+   "size": 470530,
+   "sha256": "b6f22353b178f54f2810cd6cbfcd584194793787fb38d44f418663d77b28ccf5"
   },
   {
    "path": "photos/book/b48-lantern.webp",
@@ -359,8 +359,8 @@ self.PRECACHE = {
   },
   {
    "path": "photos/book/b52-bugismarket.webp",
-   "size": 114600,
-   "sha256": "b46de3849f9c8946011102c4422160cae3e78cf75e5d00981ec54be69e47ce01"
+   "size": 325112,
+   "sha256": "35acc1d26a698912147090c88ffc805b6206ce06aa39782d8a1981b5ff770d96"
   },
   {
    "path": "photos/book/b52-bugismural.webp",
@@ -369,8 +369,8 @@ self.PRECACHE = {
   },
   {
    "path": "photos/book/b53-tekkahall.webp",
-   "size": 91184,
-   "sha256": "d73032683bdc9074022500a14738557e10656039925cb479d20796a5e73e8c3e"
+   "size": 258440,
+   "sha256": "726fcbcfa1aadab3e5eb7c5550f0d1523f5fa22d7bbef391b3398cde50c67d8c"
   },
   {
    "path": "photos/book/b53-tekkasign.webp",
@@ -384,8 +384,8 @@ self.PRECACHE = {
   },
   {
    "path": "photos/book/b56-train.webp",
-   "size": 37774,
-   "sha256": "8737f3bf1e2424c38efaaae35652c4b2c92afdeae4d4a1989b6cf1a4cbfa93f0"
+   "size": 252218,
+   "sha256": "654a71599030e855e8e385139c6e4dd05452e9ae9a28fff9d316b0b515d8621c"
   },
   {
    "path": "photos/book/b59-firework.webp",
@@ -394,8 +394,8 @@ self.PRECACHE = {
   },
   {
    "path": "photos/book/b59-siloso.webp",
-   "size": 43456,
-   "sha256": "bcb3ea1f285a216a96cda522900c582db2062117f0332f1f86c40a62cf536270"
+   "size": 251170,
+   "sha256": "ad4f3fb02254c459d57567dfd6dbab8034ba47d22831f63c88506229a124815b"
   },
   {
    "path": "photos/book/b59-silososun.webp",
@@ -419,8 +419,8 @@ self.PRECACHE = {
   },
   {
    "path": "photos/book/b61-panda.webp",
-   "size": 72430,
-   "sha256": "514d6604e46dc45377760b90245dd78fbf7e05c60cfd2c75691c95ca4aabf29c"
+   "size": 427880,
+   "sha256": "24923d8ac2b2b147bfc7923653c9b948c3868361e068365428f3c566a6e25f88"
   },
   {
    "path": "photos/book/b62-mandaimap.webp",
@@ -439,8 +439,8 @@ self.PRECACHE = {
   },
   {
    "path": "photos/book/b64-tiger.webp",
-   "size": 34220,
-   "sha256": "194e80b7ae72185053e5365310e60a51b3baa18beb9747dd3124d37186c3e05f"
+   "size": 526348,
+   "sha256": "3eb71ed5499bee79f3a18fb4b689df14cb5b64d9ab0ddbf342c2450c993fa7b9"
   },
   {
    "path": "photos/book/b64-zooentrance.webp",
@@ -449,8 +449,8 @@ self.PRECACHE = {
   },
   {
    "path": "photos/book/b65-manatee.webp",
-   "size": 68240,
-   "sha256": "7144b8c74f4ee9bba7f909b30671c7934cabca53d757d404a55efed24f70969d"
+   "size": 53640,
+   "sha256": "7786bce9960f813d391802c8bb4efb2ba26cfe8fb347dbada7e8560fdbd80e5b"
   },
   {
    "path": "photos/book/b65-pandarest.webp",
@@ -469,8 +469,8 @@ self.PRECACHE = {
   },
   {
    "path": "photos/web/cruise.webp",
-   "size": 153858,
-   "sha256": "76c9c905c79ffff193df3ec6de921afb5bca7bacc82bace61f98801c4d37cb72"
+   "size": 435354,
+   "sha256": "e172c084d2ac9a3e63aa88911760c152197d3ea4952eacdbc12ff64f017f7582"
   },
   {
    "path": "photos/web/embu.webp",
