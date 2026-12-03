@@ -301,9 +301,15 @@ async def main():
         ctx, pg = await ctx_page()
         await pg.goto(at("2027-02-28T07:40:00+08:00")); await pg.wait_for_selector("#hero"); await pg.wait_for_timeout(900)
         await pg.click("button[data-act='allDays']"); await pg.wait_for_timeout(1200)
-        st = await pg.evaluate("Object.fromEntries([...document.querySelectorAll('button.stop[data-journal-sticker]')].map(b => [b.dataset.id, [b.dataset.journalSticker, getComputedStyle(b.querySelector('.temp')).backgroundImage.startsWith('url('), Math.round(b.querySelector('.temp').getBoundingClientRect().width)]]))")
+        st = await pg.evaluate("Object.fromEntries([...document.querySelectorAll('button.stop[data-journal-sticker]')].map(b => [b.dataset.id, [b.dataset.journalSticker, getComputedStyle(b, '::after').backgroundImage.startsWith('url('), Math.round(parseFloat(getComputedStyle(b, '::after').width))]]))")
         want_st = {"d1-05": "suitcase", "d1-07": "crab", "d1-08": "cruise", "d2-01": "toast", "d2-04": "birthday", "d2-09": "supertree", "d2-10": "satay", "d3-01": "prata", "d3-03": "shophouse", "d3-08": "express", "d3-11": "fireworks", "d4-02": "binoculars", "d4-06": "waterfall"}
         check("사진·스티커", "일정 13곳에 스티커 표시(나머지 28곳은 기존 선 아이콘)", {k: v[0] for k, v in st.items()} == want_st and all(v[1] and v[2] >= 40 for v in st.values()), st)
+        OVERLAP = """() => { const out = []; document.querySelectorAll('button.stop[data-journal-sticker]').forEach(b => { const row = b.closest('.snap-row').getBoundingClientRect(), cs = getComputedStyle(b, '::after'), w = parseFloat(cs.width), h = parseFloat(cs.height);
+          const flip = b.closest('.snap-row').classList.contains('flip'); const x0 = flip ? row.left + parseFloat(cs.left) : row.right - parseFloat(cs.right) - w, y0 = row.bottom - parseFloat(cs.bottom) - h, x1 = x0 + w, y1 = y0 + h;
+          b.closest('.snap-row').querySelectorAll('.album-caption time, .album-caption strong, .album-caption small, .album-caption .temp, .via, .optional, .instant-photo').forEach(e => { const r = e.getBoundingClientRect(); if (r.width && r.left < x1 - 3 && r.right > x0 + 3 && r.top < y1 - 3 && r.bottom > y0 + 3) out.push(b.dataset.id + ' ↔ ' + (e.className || e.tagName) + ' ' + e.textContent.trim().slice(0, 10)); });
+          if (x0 < -1 || x1 > document.documentElement.clientWidth + 1) out.push(b.dataset.id + ' 화면 밖'); }); return out; }"""
+        ov = await pg.evaluate(OVERLAP)
+        check("사진·스티커", "스티커는 일정 바깥 여백에 있고 시각·장소명·사진·이동 버튼과 겹치지 않음(360px 기본)", ov == [], ov)
         ph = await pg.evaluate("Object.fromEntries(['d3-01','d3-03','d3-08','d3-05','d2-02','d1-08'].map(id => { const i = document.querySelector('.stop[data-id=\"' + id + '\"] .instant-photo img'); return [id, [i.dataset.journalPhoto || '', i.alt, i.naturalWidth]]; }))")
         check("사진·스티커", "3일차 테카센터 조식·하지 레인·센토사 모노레일이 preview.html과 같은 새 사진", ph["d3-01"][:2] == ["tekka", "테카센터 호커 식당가"] and ph["d3-03"][:2] == ["haji", "하지 레인의 벽화"] and ph["d3-08"][:2] == ["express", "센토사 익스프레스 모노레일"] and all(v[2] > 0 for v in ph.values()), ph)
         import hashlib
@@ -331,6 +337,8 @@ async def main():
         await pg.evaluate(NAV_OFF); await pg.locator("#day-3").screenshot(path=str(SHOTS / "day3-basic-360.png")); await pg.evaluate(NAV_ON)
         await pg.click("#bigBtn"); await pg.wait_for_timeout(900); m = await pg.evaluate(MEASURE); vis = await pg.evaluate("[...document.querySelectorAll('#day-3 .via')].every(e => { const r = e.getBoundingClientRect(); return r.width >= 44 && r.height >= 43.5 && r.left >= 0 && r.right <= document.documentElement.clientWidth; })")
         check("사진·스티커", f"360px 큰 글씨: 3일차 시간 {m['time']:.0f}px·장소명 {m['name']:.0f}px, 길찾기 버튼이 잘리지 않음", not m["bad"] and m["overflow"] <= 0 and vis and not m["small"] and min(m["time"], m["name"]) >= 20, m)
+        ov = await pg.evaluate(OVERLAP)
+        check("사진·스티커", "큰 글씨에서도 스티커가 글자·사진·이동 버튼과 겹치지 않음", ov == [], ov)
         await pg.evaluate(NAV_OFF); await pg.locator("#day-3").screenshot(path=str(SHOTS / "day3-big-360.png")); await pg.evaluate(NAV_ON); await pg.click("#bigBtn")
         await pg.click("#nav button[data-id=settings]"); await pg.wait_for_function("document.querySelector('#offlineState') && document.querySelector('#offlineState').dataset.state==='ready'", timeout=90000)
         cnt = await pg.inner_text("#offlineCount"); ncred = await pg.locator(".journal-credits li").count()

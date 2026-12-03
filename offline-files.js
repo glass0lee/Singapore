@@ -1,6 +1,6 @@
 /* tools/build-precache.py가 만든 파일이에요. 직접 고치지 마세요. */
 self.PRECACHE = {
- "version": "sg1-830d52375a",
+ "version": "sg1-dd11519618",
  "files": [
   {
    "path": "index.html",
@@ -14,8 +14,8 @@ self.PRECACHE = {
   },
   {
    "path": "css/app.css",
-   "size": 46618,
-   "sha256": "3731d72b39fcc67e22eaf452c2324c3e16d8452c5d0d839174e81133ba8ac15b"
+   "size": 48030,
+   "sha256": "143852a1bcc9614cb4dfdead9e593534020948e0ac1cf678fd9cd72ee0dee4d2"
   },
   {
    "path": "icons/merlion-v2-any-192.png",
