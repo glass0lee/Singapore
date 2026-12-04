@@ -371,17 +371,20 @@ const SLOTS = [
   { id: "cab", title: "맥시캡 · 3/1(월) 푸난 → 주얼 창이", lines: ["7인·짐·유모차"], plan: "예약 예정" }
 ];
 const slotFiles = id => files.filter(f => f.slot === id);
-function slotStatus(s) { const n = slotFiles(s.id).length; return n ? "예약 완료 · 예약서 파일 " + n + "개 보관" : s.basis ? "예약 근거 있음 · 예약서 파일 미등록" : s.plan + " · 예약서 파일 미등록"; }
+/* 예약 상태와 보관 파일 수는 따로예요. 파일을 넣거나 지워도 예약 상태(근거 있음·예약 예정·현장 선택)는 바뀌지 않아요. */
+const reserveState = s => s.basis ? "예약 근거 있음" : s.plan;
+const fileState = s => { const n = slotFiles(s.id).length; return n ? "파일 " + n + "개 보관" : "보관한 파일 없음"; };
+function slotStatus(s) { return reserveState(s) + " · " + fileState(s); }
 function renderWallet() {
   $("#content").innerHTML = '<h1 class="pagetitle">바우처</h1><p class="lead">예약서·QR·탑승권 파일은 이 휴대폰 안에만 보관해요. 한 번 넣으면 인터넷 없이 열 수 있어요. <b>저장한 파일 ' + files.length + "개</b></p>" +
-    SLOTS.map(s => '<button type="button" class="slot" data-act="slot" data-id="' + s.id + '"><b>' + esc(s.title) + '</b><span class="slot-state" data-has="' + (slotFiles(s.id).length ? 1 : 0) + '">' + (slotFiles(s.id).length ? "✓ " : "") + esc(slotStatus(s)) + "</span><i aria-hidden=\"true\">›</i></button>").join("") +
+    SLOTS.map(s => '<button type="button" class="slot" data-act="slot" data-id="' + s.id + '"><b>' + esc(s.title) + '</b><span class="slot-state" data-has="' + (slotFiles(s.id).length ? 1 : 0) + '"><span class="rs" data-basis="' + (s.basis ? 1 : 0) + '">' + esc(reserveState(s)) + '</span> · <span class="fs">' + esc(fileState(s)) + "</span></span><i aria-hidden=\"true\">›</i></button>").join("") +
     '<p class="hint">‘예약 근거 있음’은 가족 인수인계서에 예약이 적혀 있다는 뜻이에요. 예약번호와 예약서 원본은 앱 파일에 들어 있지 않고, 각자 자기 휴대폰에 넣어요.</p>';
 }
 let pendingDelete = "";
 function openSlot(id) {
   const s = SLOTS.find(x => x.id === id), fs = slotFiles(id);
   const html = '<div class="pad"><p class="when">' + esc(slotStatus(s)) + '</p><h2 id="sheetTitle">' + esc(s.title) + "</h2><ul class=\"lines\">" + s.lines.map(l => "<li>" + esc(l) + "</li>").join("") + "</ul>" + (s.tip ? '<p class="rule">' + esc(s.tip) + "</p>" : "") +
-    (s.basis ? '<p class="hint">예약 근거: 가족 인수인계서(2026.12.03 개정). 예약번호는 아래 메모에 직접 적어 두세요.</p>' : '<p class="hint">예약 확인서를 아직 확인하지 못한 일정이에요. 예약서를 넣으면 ‘예약 완료’로 바뀌어요.</p>') +
+    (s.basis ? '<p class="hint">예약 근거: 가족 인수인계서(2026.12.03 개정). 예약번호는 아래 메모에 직접 적어 두세요.</p>' : '<p class="hint">예약 확인서를 아직 확인하지 못한 일정이에요. 예약서·메뉴판·안내문 파일을 넣어도 예약 상태는 바뀌지 않아요.</p>') +
     '<h3>이 휴대폰에 보관한 파일</h3>' + (fs.length ? '<ul class="files">' + fs.map(f => "<li><b>" + esc(f.name) + "</b><span>" + btn("fileOpen", f.id, "열기", "chip") + (pendingDelete === f.id ? btn("fileDelete", f.id, "정말 지우기", "chip danger") : btn("fileAsk", f.id, "지우기", "chip")) + "</span></li>").join("") + "</ul>" : '<p class="empty">아직 넣은 파일이 없어요.</p>') +
     '<div class="acts"><label class="btn primary filebtn">예약서·QR 파일 넣기<input type="file" id="voucherFile" data-slot="' + id + '" accept="application/pdf,image/*" multiple></label></div>' +
     '<h3><label for="memo">메모 (예약번호 등 · 이 휴대폰에만 저장)</label></h3><textarea id="memo" class="copybox" rows="3" data-slot="' + id + '">' + esc(state.memo[id] || "") + "</textarea></div>";

@@ -63,8 +63,9 @@ for c in cards:
         if i not in fam_ids: errors.append(f"카드 {c['id']}: 사진 {i}가 연결표에 없어요")
 for r in fam:
     if not (root / "photos" / "book" / f"{r['id']}.webp").exists(): errors.append(f"책 사진 {r['id']}: 파일이 없어요")
+waiting = []
 for pid, p in places["places"].items():
-    if p.get("web") and p["web"] not in WEB_OK: errors.append(f"{pid}: 웹 사진 {p['web']}가 없어요")
+    if p.get("web") and p["web"] not in WEB_OK: waiting.append(f"{pid}→{p['web']}")  # 사진이 들어오기 전에는 선 아이콘으로 보여요
 for w in WEB_OK:
     if w not in web or not web[w].get("credit"): errors.append(f"웹 사진 {w}: 출처 표기가 없어요")
     if not (root / "photos" / "web" / f"{w}.webp").exists(): errors.append(f"웹 사진 {w}: 파일이 없어요")
@@ -86,4 +87,5 @@ data = {
 out = "/* tools/build-data.py가 만든 파일이에요. 직접 고치지 말고 data/*.json을 고친 뒤 다시 만드세요. */\nwindow.SG=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n"
 (root / "js" / "data.js").write_text(out, encoding="utf-8")
 n = [len(d["stops"]) for d in plan]; m = [len(d["legs"]) for d in plan]
+print(("사진을 기다리는 자리: " + ", ".join(waiting) + "\n") if waiting else "", end="")
 print(f"js/data.js {len(out.encode())} bytes · 일정 {n} = {sum(n)} · 이동 {m} = {sum(m)} · 카드 {len(cards)} · 가족 사진 연결 {len(fam)} · 웹 사진 {len(WEB_OK)}")

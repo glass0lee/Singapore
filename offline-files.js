@@ -1,6 +1,6 @@
 /* tools/build-precache.py가 만든 파일이에요. 직접 고치지 마세요. */
 self.PRECACHE = {
- "version": "sg1-1e64e8c502",
+ "version": "sg1-9056268412",
  "files": [
   {
    "path": "index.html",
@@ -14,8 +14,8 @@ self.PRECACHE = {
   },
   {
    "path": "css/app.css",
-   "size": 51802,
-   "sha256": "898f1ab6136d2bd300233488c884d6530667862f1adb57549ed064b6671d2a1d"
+   "size": 51874,
+   "sha256": "b15be4eb926fe53f2bb1c0f6c761554409970f5418b13db21fb16a82b66eb350"
   },
   {
    "path": "icons/merlion-v2-any-192.png",
@@ -39,8 +39,8 @@ self.PRECACHE = {
   },
   {
    "path": "js/app.js",
-   "size": 286309,
-   "sha256": "0decbd856e289b1027b59c2fe2668504c0c2b4d5ee9190f4d8dc39960cc5ccb8"
+   "size": 286624,
+   "sha256": "0d73e7a72353b799bd01d732165d8e0b2f494d9d0a368549c8dab093fb4bf0ca"
   },
   {
    "path": "js/core.js",
@@ -49,8 +49,8 @@ self.PRECACHE = {
   },
   {
    "path": "js/data.js",
-   "size": 202834,
-   "sha256": "0c10e909da03179d8f88a8f964da08e00ed244e284108e42c9eb4a239ef4d0d4"
+   "size": 202898,
+   "sha256": "2706fea00ab4a9a0922c4ac2fe7db2535ce3de266e60cb720fb0fb4904fdd193"
   },
   {
    "path": "js/offline.js",

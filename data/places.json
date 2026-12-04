@@ -794,7 +794,8 @@
         "Ananda Bhavan",
         "도사",
         "이들리"
-      ]
+      ],
+      "web": "bf-ananda"
     },
     "komala": {
       "title": "코말라 빌라스",
@@ -809,7 +810,8 @@
         "코말라",
         "코말라 빌라스",
         "Komala Vilas"
-      ]
+      ],
+      "web": "bf-komala"
     },
     "bangalore": {
       "title": "방갈로르 카페",
@@ -824,7 +826,8 @@
         "방갈로르",
         "Bangalore Cafe",
         "버터 이들리"
-      ]
+      ],
+      "web": "bf-bangalore"
     },
     "azmi": {
       "title": "아즈미",
@@ -841,7 +844,8 @@
         "차파티",
         "키마"
       ],
-      "ramadan": true
+      "ramadan": true,
+      "web": "bf-azmi"
     },
     "mustafa_cafe": {
       "title": "무스타파 카페",

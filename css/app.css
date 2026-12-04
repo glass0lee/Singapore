@@ -161,7 +161,7 @@ html.kid .instant-photo{aspect-ratio:1.3}
 
 /* 바우처 · 설정 */
 .slot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.1rem .5rem;align-items:center;width:100%;min-height:4rem;padding:.6rem .8rem;margin-bottom:.45rem;background:#fff;border:1.5px solid var(--line);border-radius:12px}
-.slot b{font-size:1.05rem}.slot i{grid-row:1/3;grid-column:2;font-style:normal;font-size:1.4rem;color:var(--cobalt)}.slot-state{font-size:.88rem;color:var(--muted);font-weight:650}.slot-state[data-has="1"]{color:#1d6b3f;font-weight:800}
+.slot b{font-size:1.05rem}.slot i{grid-row:1/3;grid-column:2;font-style:normal;font-size:1.4rem;color:var(--cobalt)}.slot-state{font-size:.88rem;color:var(--muted);font-weight:650}.slot-state .rs[data-basis="1"]{color:#1d6b3f;font-weight:800}.slot-state[data-has="1"] .fs{color:var(--cobalt);font-weight:800}
 .set{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:.8rem .9rem;margin-bottom:.7rem}.set h2{font-size:1.15rem;margin-bottom:.4rem}
 .offstate{font-size:1.05rem;margin-bottom:.3rem}
 
