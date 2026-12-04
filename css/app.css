@@ -273,3 +273,6 @@ button.stop[data-journal-sticker]::after{content:"";position:absolute;right:-.35
 .snap-row.flip button.stop[data-journal-sticker]::after{right:auto;left:-.9rem;transform:rotate(-7deg)}
 .snap-row:has(button.stop[data-journal-sticker]) .album-leg{justify-content:flex-start;padding-right:4.5rem;min-height:3.6rem}
 .snap-row.flip:has(button.stop[data-journal-sticker]) .album-leg{justify-content:flex-end;padding-right:0;padding-left:4rem}
+
+/* 메뉴 예시 표시 (아침 식당 대표사진) */
+.hero-tag{position:absolute;left:.6rem;top:.6rem;z-index:2;background:#fffdf6eb;color:var(--ink);border-radius:999px;padding:.2rem .7rem;font-size:.85rem;font-weight:750;box-shadow:0 1px 4px #0003}

@@ -1,6 +1,6 @@
 /* tools/build-precache.py가 만든 파일이에요. 직접 고치지 마세요. */
 self.PRECACHE = {
- "version": "sg1-9056268412",
+ "version": "sg1-6c28376744",
  "files": [
   {
    "path": "index.html",
@@ -14,8 +14,8 @@ self.PRECACHE = {
   },
   {
    "path": "css/app.css",
-   "size": 51874,
-   "sha256": "b15be4eb926fe53f2bb1c0f6c761554409970f5418b13db21fb16a82b66eb350"
+   "size": 52129,
+   "sha256": "2eac8613daf0549d9eee55cbac40acc1d3499619d49ba373a050e3b5d5cb5c0a"
   },
   {
    "path": "icons/merlion-v2-any-192.png",
@@ -39,8 +39,8 @@ self.PRECACHE = {
   },
   {
    "path": "js/app.js",
-   "size": 286624,
-   "sha256": "0d73e7a72353b799bd01d732165d8e0b2f494d9d0a368549c8dab093fb4bf0ca"
+   "size": 287158,
+   "sha256": "fb472a3f2d0b4e6b6573b30887a071ac65bda3942f23a817fef2891bb38dad03"
   },
   {
    "path": "js/core.js",
@@ -49,8 +49,8 @@ self.PRECACHE = {
   },
   {
    "path": "js/data.js",
-   "size": 202898,
-   "sha256": "2706fea00ab4a9a0922c4ac2fe7db2535ce3de266e60cb720fb0fb4904fdd193"
+   "size": 204449,
+   "sha256": "3e06ab7c17d6a38fe67a04d3db0afd3305a8410741e35e75ce1109c5685ee554"
   },
   {
    "path": "js/offline.js",
@@ -461,6 +461,26 @@ self.PRECACHE = {
    "path": "photos/web/arab.webp",
    "size": 132580,
    "sha256": "115aa0bc41b4bba90b185faba4971b6b0b4e108862b5adf710d10dbc156e8d76"
+  },
+  {
+   "path": "photos/web/bf-ananda.webp",
+   "size": 57340,
+   "sha256": "83847c0cc516f6de9b71e91f13205e542eb06f2401688c5afc25178d07622c6d"
+  },
+  {
+   "path": "photos/web/bf-azmi.webp",
+   "size": 60422,
+   "sha256": "7884918345c179ae33767ce7e02271078250fe82272ed65a69684d2c43dbe072"
+  },
+  {
+   "path": "photos/web/bf-bangalore.webp",
+   "size": 147670,
+   "sha256": "bcc7c571ffc688f90a6ddd877ec21c5b383666c64c728c7638ee8cc9289fb770"
+  },
+  {
+   "path": "photos/web/bf-komala.webp",
+   "size": 96358,
+   "sha256": "fa6e67fd276aaa4f0f94b2d6d2a54527ea6c5b849174c216e9ca4a361a9336bb"
   },
   {
    "path": "photos/web/changi.webp",

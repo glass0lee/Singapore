@@ -22,6 +22,10 @@ function famCredit(r) {
   const a = r && r.attribution;
   return a ? '<a href="' + esc(a.page) + '" target="_blank" rel="noopener">사진 · ' + esc(a.credit) + '</a> · <a href="' + esc(a.licenseUrl) + '" target="_blank" rel="noopener">' + esc(a.license) + "</a> · 크기 조정" : "여행책 사진";
 }
+// 다른 곳에서 찍은 음식 사진은 사진 위에도 ‘도사 · 메뉴 예시’처럼 적어 둬요(수첩 폴라로이드 글씨에도).
+// 지금과 다를 수 있는 옛 사진은 홈 사진 위에만 캡션을 붙여요.
+const exampleTag = c => (c && c.web && /메뉴 예시/.test(c.caption || "") ? c.caption : "");
+const heroTag = c => (c && c.web && /메뉴 예시|예전 모습/.test(c.caption || "") ? c.caption : "");
 function creditHTML(c) {
   if (!c) return "";
   if (c.web) return '<p class="credit">' + esc(c.web.caption) + ' · <a href="' + esc(c.web.page) + '" target="_blank" rel="noopener">사진 · ' + esc(c.web.credit) + "</a>" + (c.web.license ? ' · <a href="' + esc(c.web.licenseUrl) + '" target="_blank" rel="noopener">' + esc(c.web.license) + "</a> · 크기 조정" : "") + "</p>";
@@ -101,7 +105,7 @@ function heroHTML() {
       (route ? '<p class="hero-foot">현재 위치에서 출발해요 · ' + (route.mode ? MODE_KO[route.mode] + " 경로" : "구글 지도에서 이동수단을 골라요") + "</p>" : "") + segmentHTML(segmentItems(st, t));
   return clockLine + '<section class="hero' + (e.flights ? " is-flight" : "") + '" id="hero" data-state="' + st.kind + '" data-next="' + sv.id + '" data-sub="' + esc(e.sub || "") + '" data-place="' + v.r.id + '">' +
     '<div class="hero-head"><span>' + ICON.place + esc(head) + '</span><strong class="eta">' + esc(badge) + "</strong></div>" + restLine +
-    '<button type="button" class="hero-face' + (c ? "" : " plain") + '" data-act="event" data-id="' + sv.id + '" aria-label="' + esc(v.title) + ' 장소 안내 열기">' + photoBox(c, v.p, "hero-img") +
+    '<button type="button" class="hero-face' + (c ? "" : " plain") + '" data-act="event" data-id="' + sv.id + '" aria-label="' + esc(v.title) + ' 장소 안내 열기">' + photoBox(c, v.p, "hero-img") + (heroTag(c) ? '<span class="hero-tag">' + esc(heroTag(c)) + "</span>" : "") +
     '<span class="hero-shade"></span><span class="hero-hint">장소 안내 ›</span></button>' +
     '<div class="hero-sum"><p class="hero-time"><time id="heroTime">' + esc(big) + '</time><span>' + esc(whenText(e)) + (e.flights ? " · " + esc(e.team + " " + e.flight + " " + (e.phase === "dep" ? "출발" : "도착")) : "") + "</span></p>" + body + "</div></section>";
 }
@@ -146,7 +150,7 @@ function dayHTML(di, nextId) {
     const legs = day.legs.filter(l => l.origin === s.id).map(l => legButtonHTML(LEG[l.origin + ">" + l.destination], day.stops, i)).join("");
     return before + '<section class="snap-row' + (i % 2 ? " flip" : "") + (isNext ? " is-next" : "") + (s.time ? "" : " untimed") + '" id="ev-' + s.id + '">' +
       '<button type="button" class="stop" data-act="event" data-id="' + s.id + '" aria-label="' + esc(timeText(e) + " " + v.title + (isNext ? " · 다음 일정" : "") + " · 장소 안내") + '">' +
-      '<span class="instant"><span class="instant-photo">' + photoBox(c, v.p) + '</span><span class="instant-note">' + pen(v.memo, "note") + "</span></span>" +
+      '<span class="instant"><span class="instant-photo">' + photoBox(c, v.p) + '</span><span class="instant-note">' + pen(exampleTag(c) || v.memo, "note") + "</span></span>" +
       '<span class="album-caption">' + (isNext ? '<em class="nextflag">▶ 다음 일정</em>' : "") + '<time class="' + (s.time ? "" : "when") + '">' + esc(timeText(e)) + "</time><strong>" + esc(v.title) + "</strong>" +
       (v.note ? "<small>" + esc(v.note) + "</small>" : "") + (state.kid && v.question ? '<small class="kidq">' + esc(v.question) + "</small>" : "") +
       (state.visited[s.id] ? '<small class="visited">✓ 다녀왔어요</small>' : "") + '<span class="temp" aria-hidden="true">' + ICON[v.p.icon] + "</span></span></button>" +

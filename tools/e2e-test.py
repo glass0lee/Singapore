@@ -139,7 +139,8 @@ async def main():
         BF = {"ananda": ("아난다 바반 · 95번 지점", "Ananda Bhavan Vegetarian, 95 Syed Alwi Road"), "komala": ("코말라 빌라스", "Komala Vilas, 76 Serangoon Road"),
               "bangalore": ("방갈로르 카페", "Bangalore Cafe, 79 Syed Alwi Road"), "azmi": ("아즈미", "Azmi Restaurant, 168 Serangoon Road")}
         async def breakfast_state(pg):
-            h = await hero(pg); await day(pg, 2)
+            h = await hero(pg); htag = await pg.evaluate("(document.querySelector('#hero .hero-tag')||{}).textContent || ''"); await day(pg, 2)
+            note = await pg.evaluate("((document.querySelector('#ev-d3-13 .instant-note svg')||{}).getAttribute||(()=>'')).call(document.querySelector('#ev-d3-13 .instant-note svg'), 'aria-label') || ''")
             row = await row_title(pg, "d3-13"); first, _, ft = await leg_url(pg, "funan>d3-13"); toM, _, _ = await leg_url(pg, "d3-13>d3-14")
             await pg.wait_for_timeout(400)
             ph = await pg.evaluate("(() => { const b = document.querySelector('#ev-d3-13'); const i = b.querySelector('.instant-photo img'); return [i ? i.getAttribute('src') : 'icon', b.innerText.includes('프라타'), !!(i && i.complete && i.naturalWidth > 0), b.dataset ? (b.querySelector('button.stop') || {}).dataset?.journalSticker || '' : '']; })()")
@@ -147,7 +148,7 @@ async def main():
             allph = await pg.evaluate("(() => { const i = document.querySelector('#ev-d3-13 .instant-photo img'); return [i ? i.getAttribute('src') : 'icon', !!(i && i.naturalWidth > 0)]; })()"); await pg.click("button[data-act='allDays']")
             await pg.click(".stop[data-id='d3-13']"); await pg.wait_for_timeout(300); det = (await pg.inner_text("#sheetTitle"), await pg.inner_text("#sheet .choose li.on b"))
             cap = await pg.evaluate("(() => { const i = document.querySelector('#sheet .detail-photo img'); return i ? [i.alt, i.getAttribute('src'), i.naturalWidth > 0, (document.querySelector('#sheet .credit')||{}).innerText || ''] : ['icon', '', false, '']; })()"); await pg.click("#sheetClose")
-            return dict(hero=(h["name"], q(h["href"]).get("destination", ""), q(h["href"]).get("origin")), heroImg=(h["img"], h["imgOk"]), row=row, all=allrow, allph=allph, first=(q(first).get("origin", ""), q(first).get("destination", ""), ft), toM=(q(toM).get("origin", ""), q(toM).get("destination", "")), photo=ph, det=det, cap=cap)
+            return dict(tags=(htag.strip(), note.strip()), hero=(h["name"], q(h["href"]).get("destination", ""), q(h["href"]).get("origin")), heroImg=(h["img"], h["imgOk"]), row=row, all=allrow, allph=allph, first=(q(first).get("origin", ""), q(first).get("destination", ""), ft), toM=(q(toM).get("origin", ""), q(toM).get("destination", "")), photo=ph, det=det, cap=cap)
         ctx, pg = await page_at("2027-02-28T07:40:00+08:00")
         s = await breakfast_state(pg)
         check("6 일요일 아침", "새 기기: 아난다 바반 95번 지점이 기본, 홈 다음 장소와 바로 길찾기", s["hero"][0] == BF["ananda"][0] and s["hero"][1].startswith(BF["ananda"][1]) and s["hero"][2] is None, s)
@@ -161,6 +162,10 @@ async def main():
             pok = (s["heroImg"][0] == want and s["heroImg"][1] and s["photo"][0] == want and s["photo"][2] and s["allph"] == [want, True] and s["cap"][1] == want and s["cap"][2]
                    and "사진 ·" in s["cap"][3] and ("메뉴 예시" in s["cap"][0] or title.split(" ·")[0] in s["cap"][0]) and s["photo"][3] == "prata")
             check("6 일요일 아침", f"{title}: 대표사진이 홈·수첩·전체 보기·상세에서 실제로 열리고 캡션·출처가 맞음, 프라타 스티커 유지", pok, (s["heroImg"], s["photo"], s["allph"], s["cap"]))
+            ex = "메뉴 예시" in s["cap"][0]
+            old = "예전 모습" in s["cap"][0]
+            tok = (s["tags"] == (s["cap"][0], s["cap"][0])) if ex else (s["tags"][0] == (s["cap"][0] if old else "") and "메뉴 예시" not in s["tags"][1] and (not old or "예전" in s["tags"][1]))
+            check("6 일요일 아침", f"{title}: 다른 곳 음식 사진이면 홈 사진과 수첩 폴라로이드에 ‘메뉴 예시’, 옛 지점 사진이면 ‘예전 모습’ 표시", tok, (s["cap"][0], s["tags"]))
         await choose(pg, "@breakfast", "breakfast:bangalore"); await pg.reload(); await pg.wait_for_selector("#hero"); h = await hero(pg)
         check("6 일요일 아침", "새로고침 뒤 마지막 선택(방갈로르 카페) 유지", h["name"] == BF["bangalore"][0], h["name"])
         await ctx.close()

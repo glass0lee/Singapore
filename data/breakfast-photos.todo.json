@@ -1,35 +1,35 @@
 {
   "_comment": "3일차 아침 식당 대표사진 자리예요. 파일을 photos/incoming/에 넣고 아래 칸을 채운 뒤 `python3 tools/add-breakfast-photos.py`를 실행하면 photos/web/bf-*.webp와 data/web-photo-sources.json에 들어가요. 해당 지점 실사진이 없으면 다른 곳 음식 사진을 쓰고 caption 끝에 ‘· 메뉴 예시’를 붙여요. 출처(page)·촬영자(credit)·이용 조건(license, licenseUrl)이 모두 있어야 들어가요.",
   "bf-ananda": {
-    "incoming": "",
-    "caption": "아난다 바반 95번 지점 외관  (대체: 이들리 · 메뉴 예시 / 도사 · 메뉴 예시)",
-    "page": "",
-    "credit": "",
-    "license": "",
-    "licenseUrl": ""
+    "incoming": "ananda.jpg",
+    "caption": "도사 · 메뉴 예시",
+    "page": "https://commons.wikimedia.org/wiki/File:Masala_dosa_01.jpg",
+    "credit": "Marajozkee · Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
   },
   "bf-komala": {
-    "incoming": "",
-    "caption": "코말라 빌라스 76–78번지 외관  (대체: 도사 · 메뉴 예시)",
-    "page": "",
-    "credit": "",
-    "license": "",
-    "licenseUrl": ""
+    "incoming": "komala.jpg",
+    "caption": "코말라 빌라스 세랑군 로드 · 예전 모습",
+    "page": "https://commons.wikimedia.org/wiki/File:Komala_Vilas_Singapore.jpg",
+    "credit": "MikeLynch · Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
   },
   "bf-bangalore": {
-    "incoming": "",
-    "caption": "방갈로르 카페 79번지 외관  (대체: 이들리 · 메뉴 예시)",
-    "page": "",
-    "credit": "",
-    "license": "",
-    "licenseUrl": ""
+    "incoming": "bangalore.jpg",
+    "caption": "이들리 · 메뉴 예시",
+    "page": "https://commons.wikimedia.org/wiki/File:Idli_Sambar-Noida-UP-SP004.jpg",
+    "credit": "Sutapa Pal · Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
   },
   "bf-azmi": {
-    "incoming": "",
-    "caption": "아즈미 168번지 외관  (대체: 차파티 · 메뉴 예시)",
-    "page": "",
-    "credit": "",
-    "license": "",
-    "licenseUrl": ""
+    "incoming": "azmi.jpg",
+    "caption": "차파티 · 메뉴 예시",
+    "page": "https://commons.wikimedia.org/wiki/File:Chapati_with_Chana_Curry.jpg",
+    "credit": "Gaurav Dhwaj Khadka · Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
   }
 }

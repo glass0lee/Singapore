@@ -137,5 +137,41 @@
     "file": "web-photos/cruise.webp",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "bf-ananda": {
+    "caption": "도사 · 메뉴 예시",
+    "page": "https://commons.wikimedia.org/wiki/File:Masala_dosa_01.jpg",
+    "credit": "Marajozkee · Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "file": "web-photos/bf-ananda.webp",
+    "note": "원본을 회전 정보에 맞추고 긴 변 1200px WebP로 줄였어요."
+  },
+  "bf-komala": {
+    "caption": "코말라 빌라스 세랑군 로드 · 예전 모습",
+    "page": "https://commons.wikimedia.org/wiki/File:Komala_Vilas_Singapore.jpg",
+    "credit": "MikeLynch · Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "file": "web-photos/bf-komala.webp",
+    "note": "원본을 회전 정보에 맞추고 긴 변 1200px WebP로 줄였어요."
+  },
+  "bf-bangalore": {
+    "caption": "이들리 · 메뉴 예시",
+    "page": "https://commons.wikimedia.org/wiki/File:Idli_Sambar-Noida-UP-SP004.jpg",
+    "credit": "Sutapa Pal · Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "file": "web-photos/bf-bangalore.webp",
+    "note": "원본을 회전 정보에 맞추고 긴 변 1200px WebP로 줄였어요."
+  },
+  "bf-azmi": {
+    "caption": "차파티 · 메뉴 예시",
+    "page": "https://commons.wikimedia.org/wiki/File:Chapati_with_Chana_Curry.jpg",
+    "credit": "Gaurav Dhwaj Khadka · Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "file": "web-photos/bf-azmi.webp",
+    "note": "원본을 회전 정보에 맞추고 긴 변 1200px WebP로 줄였어요."
   }
 }
