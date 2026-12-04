@@ -131,7 +131,9 @@
       ],
       "noRoute": true,
       "title": "클락키 리버크루즈",
-      "english": "Singapore River Cruise · WaterB / SRC"
+      "english": "Singapore River Cruise · WaterB / SRC",
+      "famCover": "fp-waterb-dusk",
+      "coverTag": "워터비 선박 예시"
     },
     "market": {
       "map": "FairPrice Finest Clarke Quay Singapore",
@@ -347,7 +349,7 @@
     },
     "tekka": {
       "address": "665 Buffalo Road, Singapore 210665",
-      "map": "Tekka Centre Singapore",
+      "map": "Tekka Centre, 665 Buffalo Road, Singapore 210665",
       "icon": "meal",
       "cover": [
         "b53-tekkahall",
@@ -359,7 +361,9 @@
         "Little India",
         "Tekka",
         "프라타"
-      ]
+      ],
+      "title": "테카센터 · 1층 호커센터",
+      "english": "Tekka Centre"
     },
     "mustafa": {
       "address": "145 Syed Alwi Road, Singapore 207704",
@@ -503,7 +507,8 @@
       ],
       "title": "중앙공공도서관 · 해양 어린이 도서관",
       "english": "Central Public Library · Children’s Biodiversity Library (Basement 1)",
-      "address": "100 Victoria Street, National Library Building, Basement 1"
+      "address": "100 Victoria Street, National Library Building, Basement 1",
+      "famCover": "fp-library-marine"
     },
     "vivo": {
       "address": "1 HarbourFront Walk, Singapore 098585",
@@ -725,7 +730,8 @@
         "젤라토",
         "크루아상",
         "티옹바루 베이커리"
-      ]
+      ],
+      "famCover": "fp-bakery-croissants"
     },
     "gifts": {
       "icon": "place",
@@ -873,7 +879,8 @@
       "aliases": [
         "머스타드",
         "Mustard"
-      ]
+      ],
+      "famCover": "fp-mustard-meal"
     },
     "yy_kafei": {
       "title": "YY 카페이 디엔",
@@ -888,7 +895,8 @@
         "YY",
         "카페이 디엔",
         "YY Kafei Dian"
-      ]
+      ],
+      "famCover": "fp-yy-bun"
     },
     "lta": {
       "title": "LTA 모빌리티 갤러리",
@@ -919,7 +927,8 @@
         "어린이 정원",
         "보타닉 가든",
         "Jacob Ballas"
-      ]
+      ],
+      "famCover": "fp-jacob-waterplay"
     },
     "skyhelix": {
       "title": "스카이헬릭스 센토사",
@@ -933,24 +942,8 @@
       "aliases": [
         "스카이헬릭스",
         "SkyHelix"
-      ]
-    },
-    "loka": {
-      "title": "로카메이드",
-      "english": "Loka Made",
-      "address": "46 Haji Lane",
-      "map": "Loka Made, 46 Haji Lane, Singapore",
-      "icon": "place",
-      "category": "소품 쇼핑",
-      "adult": "하지 레인 46번지의 그림 소품 가게예요. 10시대에 먼저 들러요.",
-      "child": "",
-      "cover": [],
-      "albums": [],
-      "aliases": [
-        "로카메이드",
-        "Loka Made",
-        "소품"
-      ]
+      ],
+      "famCover": "fp-skyhelix"
     },
     "yutopia": {
       "title": "유토피아",
@@ -967,7 +960,8 @@
         "유토피아",
         "Yutopia",
         "와펜"
-      ]
+      ],
+      "famCover": "fp-yutopia-front"
     },
     "cruiseWaterB": {
       "title": "워터비(WaterB) · 포트캐닝 선착장",
@@ -977,12 +971,13 @@
       "icon": "boat",
       "hidden": true,
       "albums": [
+        "stop:cruiseWaterB",
         "stop:cruise"
       ],
       "cover": [
         "b34-baynight"
       ],
-      "web": "cruise"
+      "famCover": "fp-waterb-dusk"
     },
     "cruiseSRC": {
       "title": "싱가포르 리버 크루즈(SRC) · 클락키 선착장",
@@ -1011,11 +1006,219 @@
       "cover": [
         "b34-baynight"
       ],
-      "web": "cruise",
       "link": [
         "워터비 선착장 안내 열기",
         "https://waterb.com.sg/our-locations/"
       ]
+    },
+    "mbsShoppes": {
+      "title": "마리나 베이 샌즈 쇼핑몰 ‘더 숍스’",
+      "english": "The Shoppes at Marina Bay Sands",
+      "address": "10 Bayfront Avenue, Singapore 018956",
+      "map": "The Shoppes at Marina Bay Sands, 10 Bayfront Avenue, Singapore 018956",
+      "icon": "place",
+      "category": "쇼핑",
+      "adult": "마리나 베이 샌즈 쇼핑몰 ‘더 숍스’예요. 매장마다 여는 시각이 달라요.",
+      "child": "쇼핑몰 안에서 물길을 찾아볼까요?",
+      "cover": [],
+      "albums": [],
+      "aliases": [
+        "더 숍스",
+        "더숍스",
+        "The Shoppes",
+        "마리나 베이 샌즈 쇼핑몰",
+        "MBS 쇼핑몰",
+        "Marina Bay Sands"
+      ]
+    },
+    "oldHillStreetPolice": {
+      "title": "무지개 경찰서 · 옛 힐 스트리트 경찰서",
+      "english": "Old Hill Street Police Station",
+      "address": "140 Hill Street, Singapore 179369",
+      "map": "Old Hill Street Police Station, 140 Hill Street, Singapore 179369",
+      "icon": "place",
+      "category": "숙소 근처 가볼 곳",
+      "adult": "숙소와 같은 힐 스트리트에 있어요. 1934년에 지은 옛 경찰서에서 무지개색 창문 927개를 만나 보세요.",
+      "child": "창문 색을 몇 가지나 찾을 수 있을까요?",
+      "cover": [],
+      "albums": [],
+      "aliases": [
+        "무지개 경찰서",
+        "무지개경찰서",
+        "경찰서",
+        "힐 스트리트 경찰서",
+        "Old Hill Street Police Station",
+        "MCI",
+        "OHSPS",
+        "179369"
+      ],
+      "famCover": "fp-old-hill-police-day"
+    },
+    "fairFunan": {
+      "title": "페어프라이스 파이니스트 · 푸난 지하 1층",
+      "english": "FairPrice Finest, Funan",
+      "address": "107 North Bridge Road, #B1-10, Singapore 179105",
+      "map": "FairPrice Finest, Funan, 107 North Bridge Road #B1-10, Singapore",
+      "icon": "place",
+      "category": "푸난몰 안 · 장보기",
+      "adult": "10:00~22:00예요. 숙소에 들어가기 전에 물과 과일, 간식을 사기 좋아요.",
+      "child": "",
+      "cover": [],
+      "albums": [],
+      "hidden": true,
+      "aliases": [
+        "페어프라이스 푸난",
+        "FairPrice Funan",
+        "마트"
+      ]
+    },
+    "green": {
+      "title": "더 그린 컬렉티브 · 푸난 2층",
+      "english": "The Green Collective, Funan",
+      "address": "107 North Bridge Road, #02-18, Singapore 179105",
+      "map": "The Green Collective, Funan, 107 North Bridge Road #02-18, Singapore",
+      "icon": "place",
+      "category": "푸난몰 안 · 소품",
+      "adult": "싱가포르의 여러 브랜드가 모인 가게예요. 선물할 생활소품을 한자리에서 골라 보세요.",
+      "child": "",
+      "cover": [],
+      "albums": [],
+      "hidden": true,
+      "aliases": [
+        "그린 컬렉티브",
+        "The Green Collective"
+      ]
+    },
+    "roof": {
+      "title": "푸난 루프 가든 · R층",
+      "english": "Funan Rooftop Garden",
+      "address": "107 North Bridge Road, Singapore 179105",
+      "map": "Funan, 107 North Bridge Road, Singapore 179105",
+      "icon": "walk",
+      "category": "푸난몰 안 · 산책",
+      "adult": "저녁에 바람을 쐬고 싶으면 로비 B에서 올라가세요. 매일 10:00~22:00예요.",
+      "child": "",
+      "cover": [],
+      "albums": [],
+      "hidden": true,
+      "noRoute": true,
+      "aliases": [
+        "루프 가든",
+        "옥상 정원",
+        "Rooftop Garden"
+      ],
+      "famCover": "px-funan-rooftop-view"
+    },
+    "farm": {
+      "title": "푸난 어번 팜 · 7층",
+      "english": "Funan Urban Farm",
+      "address": "107 North Bridge Road, Singapore 179105",
+      "map": "Funan, 107 North Bridge Road, Singapore 179105",
+      "icon": "walk",
+      "category": "푸난몰 안 · 정원",
+      "adult": "옥상 농장을 보려면 로비 A에서 7층으로 올라가세요. 매일 10:00~22:00예요.",
+      "child": "",
+      "cover": [],
+      "albums": [],
+      "hidden": true,
+      "noRoute": true,
+      "aliases": [
+        "어번 팜",
+        "옥상 농장",
+        "Urban Farm"
+      ],
+      "famCover": "px-funan-urban-farm"
+    },
+    "bakery": {
+      "title": "티옹바루 베이커리 · 래플스 시티",
+      "english": "Tiong Bahru Bakery, Raffles City",
+      "address": "252 North Bridge Road, #B1-11, Singapore 179103",
+      "map": "Tiong Bahru Bakery, Raffles City, 252 North Bridge Road #B1-11, Singapore",
+      "icon": "meal",
+      "category": "푸난몰 밖 · 근처 베이커리",
+      "adult": "빵을 사고 싶으면 래플스 시티 지하 1층으로 가세요. 주말은 08:00부터예요.",
+      "child": "",
+      "cover": [],
+      "albums": [],
+      "hidden": true,
+      "aliases": [
+        "티옹바루",
+        "Tiong Bahru Bakery",
+        "크루아상",
+        "베이커리"
+      ]
+    },
+    "spaClarke": {
+      "title": "네이처랜드 클락키",
+      "english": "Natureland Clarke Quay",
+      "address": "3 River Valley Road, Clarke Quay, Block A #02-02, Singapore 179020",
+      "map": "Natureland Clarke Quay, 3 River Valley Road Block A #02-02, Singapore 179020",
+      "phone": "+65 6553 6780",
+      "icon": "place",
+      "category": "마사지",
+      "hidden": true,
+      "cover": [],
+      "albums": [],
+      "aliases": [
+        "네이처랜드 클락키",
+        "Natureland Clarke Quay",
+        "마사지"
+      ],
+      "branch": "clarke"
+    },
+    "spaChijmes": {
+      "title": "네이처랜드 차임스",
+      "english": "Natureland CHIJMES",
+      "address": "30 Victoria Street, CHIJMES #02-01/01A, Singapore 187996",
+      "map": "Natureland CHIJMES, 30 Victoria Street #02-01, Singapore 187996",
+      "phone": "+65 6266 6780",
+      "icon": "place",
+      "category": "마사지",
+      "hidden": true,
+      "cover": [],
+      "albums": [],
+      "aliases": [
+        "네이처랜드 차임스",
+        "Natureland CHIJMES",
+        "마사지"
+      ],
+      "branch": "chijmes"
+    },
+    "spaMarina": {
+      "title": "켄코 마리나 스퀘어",
+      "english": "Kenko Wellness Marina Square",
+      "address": "6 Raffles Boulevard, Marina Square #02-167/168, Singapore 039594",
+      "map": "Kenko Marina Square, 6 Raffles Boulevard #02-167, Singapore 039594",
+      "phone": "+65 6988 3636",
+      "icon": "place",
+      "category": "마사지",
+      "hidden": true,
+      "cover": [],
+      "albums": [],
+      "aliases": [
+        "켄코 마리나 스퀘어",
+        "Kenko Wellness Marina Square",
+        "마사지"
+      ],
+      "branch": "kenko-marina"
+    },
+    "spaJewel": {
+      "title": "네이처랜드 주얼 프리미엄",
+      "english": "Natureland Premium Jewel Changi Airport",
+      "address": "78 Airport Boulevard, Jewel Changi Airport #04-215/217, Singapore 819666",
+      "map": "Natureland Premium Jewel Changi Airport, 78 Airport Boulevard #04-215, Singapore 819666",
+      "phone": "+65 6686 6780",
+      "icon": "place",
+      "category": "마사지",
+      "hidden": true,
+      "cover": [],
+      "albums": [],
+      "aliases": [
+        "네이처랜드 주얼 프리미엄",
+        "Natureland Premium Jewel Changi Airport",
+        "마사지"
+      ],
+      "branch": "jewel"
     }
   },
   "choices": {
@@ -1049,18 +1252,18 @@
       "state": "park"
     },
     "@morning": {
-      "label": "오전 선택 시간 · 한 곳만 골라요",
+      "label": "오전에 들를 곳 · 고르면 더 숍스 다음에 넣어요",
       "options": [
         "marinamalls",
         "library",
         "fire",
         "suntec"
       ],
-      "default": "marinamalls",
       "fallback": "marinamalls",
       "state": "morning",
-      "recommend": "marinamalls",
-      "pickLabel": "오전 장소 바꾸기"
+      "pickLabel": "오전 장소 고르기",
+      "optional": true,
+      "hint": "고르지 않으면 더 숍스에서 바로 엠부로 가요. 장소를 열어 보기만 해서는 일정이 바뀌지 않아요."
     },
     "@breakfast": {
       "label": "아침 식당 고르기",
@@ -1068,7 +1271,8 @@
         "ananda",
         "komala",
         "bangalore",
-        "azmi"
+        "azmi",
+        "tekka"
       ],
       "default": "ananda",
       "fallback": "ananda",
@@ -1090,23 +1294,6 @@
     }
   },
   "optional": {
-    "d2-02": {
-      "label": "쉬거나 일찍 가려면",
-      "links": [
-        [
-          "엠부로 바로 길찾기",
-          "waterfront",
-          "embu",
-          "walking"
-        ]
-      ]
-    },
-    "d3-13": {
-      "label": "리틀인디아의 다른 선택",
-      "places": [
-        "tekka"
-      ]
-    },
     "d3-02": {
       "label": "모스크 옆에서 맛보기",
       "places": [
@@ -1114,16 +1301,9 @@
       ]
     },
     "d3-03": {
-      "label": "소품 가게와 밀크티",
+      "label": "하지 레인 소품과 밀크티",
       "places": [
-        [
-          "loka",
-          "10시대"
-        ],
-        [
-          "yutopia",
-          "11시 이후"
-        ],
+        "yutopia",
         "tarik"
       ]
     },
@@ -1134,6 +1314,17 @@
         "albert",
         "mustard"
       ]
+    },
+    "d2-02": {
+      "label": "더 숍스 다음에 들를 곳 · 고르면 엠부 앞에 넣어요",
+      "choose": "@morning",
+      "places": [
+        "library",
+        "marinamalls",
+        "suntec",
+        "fire"
+      ],
+      "hideWhenChosen": true
     }
   },
   "petShops": [
@@ -1152,20 +1343,20 @@
   ],
   "massageShops": [
     {
-      "label": "클락키 · 네이처랜드 (블록 A 2층)",
-      "map": "Natureland Clarke Quay Singapore"
+      "id": "spaClarke",
+      "branch": "clarke"
     },
     {
-      "label": "마리나 스퀘어 · 켄코 (2층)",
-      "map": "Kenko Wellness Marina Square Singapore"
+      "id": "spaChijmes",
+      "branch": "chijmes"
     },
     {
-      "label": "차임스 · 네이처랜드 (2층)",
-      "map": "Natureland Chijmes Singapore"
+      "id": "spaMarina",
+      "branch": "kenko-marina"
     },
     {
-      "label": "주얼 창이 · 네이처랜드 프리미엄 (4층)",
-      "map": "Natureland Premium Jewel Changi Airport Singapore"
+      "id": "spaJewel",
+      "branch": "jewel"
     }
   ],
   "coloring": {

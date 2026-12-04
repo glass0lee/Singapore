@@ -95,7 +95,7 @@
     "category": "식당 후보",
     "title": "송파 바쿠테",
     "english": "Song Fa Bak Kut Teh",
-    "adult": "후추 향이 나는 돼지갈비 국물에 밥을 곁들여요. 아이가 먹기 전에 국물 맛을 먼저 봐요.",
+    "adult": "후추 향이 나는 돼지갈비 국물에 밥을 곁들여요. 국물은 조금 맛본 뒤 덜어 드세요.",
     "child": "그릇에 담긴 갈비를 찾아볼까요?",
     "sourceFiles": [
       "20260707_231755.jpg"
@@ -112,7 +112,7 @@
     "category": "조식",
     "title": "야쿤 카야 토스트",
     "english": "Ya Kun Kaya Toast Funan",
-    "adult": "카야잼과 버터를 바른 토스트에 달걀을 곁들여요. 커피는 코피, 차는 테라고 불러요. 아이용 달걀은 완숙으로 요청해요.",
+    "adult": "카야잼과 버터를 바른 토스트에 달걀을 곁들여요. 달걀은 완숙으로 요청할 수 있어요. 커피는 코피, 차는 테라고 불러요.",
     "child": "바삭한 토스트 안에 어떤 색 잼이 들어 있을까요?",
     "sourceFiles": [
       "20260707_230701.jpg",
@@ -346,7 +346,7 @@
     "category": "거리",
     "title": "하지 레인",
     "english": "Haji Lane",
-    "adult": "하지 레인에서 그림 소품과 와펜을 골라 봐요. 10시대에는 로카메이드, 11시 이후에는 유토피아를 봐요.",
+    "adult": "하지 레인 골목을 걷고, 문이 열려 있으면 유토피아에서 와펜을 골라 보세요.",
     "child": "벽화에서 가장 좋아하는 색을 찾아봐요.",
     "sourceFiles": [
       "20260707_232524.jpg"
@@ -405,7 +405,7 @@
     "title": "토끼용품점 · 부기스·비보시티",
     "english": "Pet Lovers Centre Suntec City / Pet Lovers Centre Bugis Junction / The Pet Safari VivoCity",
     "adult": "부기스 정션 지하 1층 #B1-27과 비보시티 3층 #03-03에서 토끼용품을 찾아봐요.",
-    "child": "우리 토끼에게 어울리는 장난감을 골라 볼까요?",
+    "child": "토끼가 가지고 노는 장난감을 찾아볼까요?",
     "sourceFiles": [],
     "imageIds": []
   },
@@ -435,7 +435,7 @@
     "category": "식당 후보",
     "title": "블랑코 코트 프론 미",
     "english": "Blanco Court Prawn Mee",
-    "adult": "비치 로드 243번지에서 국물 새우국수와 갈비 국수를 조금씩 나눠 먹어요. 아이 몫은 칠리를 넣기 전에 덜어 둬요.",
+    "adult": "비치 로드 243번지에서 새우국수와 새우갈비국수를 조금씩 나눠 보세요. 칠리는 따로 받을 수 있어요.",
     "child": "국수에 든 새우를 세어 볼까요?",
     "sourceFiles": [
       "20260707_232538.jpg"
@@ -738,7 +738,7 @@
     "category": "간식",
     "title": "빵·젤라토·공항 간식",
     "english": "Tiong Bahru Bakery / Birds of Paradise / Lady M",
-    "adult": "푸난에서는 크루아상을, 주얼에서는 젤라토나 밀크레페를 맛봐요.",
+    "adult": "래플스 시티에서는 크루아상을, 주얼에서는 젤라토나 밀크레페를 맛봐요.",
     "child": "케이크를 자르면 몇 겹이 보일까요?",
     "sourceFiles": [
       "20260707_231823.jpg"
@@ -790,9 +790,9 @@
       4
     ],
     "category": "편의 안내",
-    "title": "동선 주변 마사지 매장",
+    "title": "마사지 · 네 지점 코스와 요금",
     "english": "Natureland / Kenko Wellness",
-    "adult": "마리나 스퀘어에서는 켄코, 클락키·차임스·주얼에서는 네이처랜드의 위치를 확인해요.",
+    "adult": "클락키·차임스·마리나 스퀘어·주얼 창이의 마사지 코스와 가격을 확인해 보세요.",
     "child": "",
     "sourceFiles": [],
     "imageIds": []

@@ -1,0 +1,360 @@
+{
+  "dateChecked": "2026-12-04",
+  "priceUnit": "1인당 SGD",
+  "notice": "2026년 12월 4일 공식 요금표 기준이에요. 여행일 요금과 예약 가능 시간은 매장에서 확인해 주세요.",
+  "branches": [
+    {
+      "id": "clarke",
+      "name": "네이처랜드 클락키",
+      "near": "클락키 강변",
+      "address": "3 River Valley Road, Clarke Quay, Block A #02-02, Singapore 179020",
+      "phone": "+65 6553 6780",
+      "priceList": "city",
+      "hours": "09:00~22:30 · 마지막 예약 21:30",
+      "branchSource": "https://www.natureland.com.sg/our-outlets/"
+    },
+    {
+      "id": "chijmes",
+      "name": "네이처랜드 차임스",
+      "near": "숙소·시티홀 일대",
+      "address": "30 Victoria Street, CHIJMES #02-01/01A, Singapore 187996",
+      "phone": "+65 6266 6780",
+      "priceList": "city",
+      "hours": "09:00~22:30 · 마지막 예약 21:30",
+      "branchSource": "https://www.natureland.com.sg/our-outlets/"
+    },
+    {
+      "id": "kenko-marina",
+      "name": "켄코 마리나 스퀘어",
+      "near": "마리나베이 산책·마리나 스퀘어",
+      "address": "6 Raffles Boulevard, Marina Square #02-167/168, Singapore 039594",
+      "phone": "+65 6988 3636",
+      "priceList": "kenko",
+      "hours": "10:00~21:00",
+      "branchSource": "https://www.kenko.com.sg/outlets/"
+    },
+    {
+      "id": "jewel",
+      "name": "네이처랜드 주얼 프리미엄",
+      "near": "주얼 창이 4층 · 출국 심사 전",
+      "address": "78 Airport Boulevard, Jewel Changi Airport #04-215/217, Singapore 819666",
+      "phone": "+65 6686 6780",
+      "priceList": "jewel",
+      "hours": "09:00~22:30 · 마지막 예약 21:30",
+      "branchSource": "https://www.natureland.com.sg/our-outlets/"
+    }
+  ],
+  "priceLists": {
+    "city": {
+      "label": "네이처랜드 시내 두 지점",
+      "tax": "비회원 · GST 포함",
+      "courses": [
+        {
+          "title": "발 마사지",
+          "area": "발 중심",
+          "prices": [
+            {
+              "minutes": 30,
+              "sgd": "49.05"
+            },
+            {
+              "minutes": 60,
+              "sgd": "74.12"
+            },
+            {
+              "minutes": 90,
+              "sgd": "106.82"
+            },
+            {
+              "minutes": 120,
+              "sgd": "139.52"
+            }
+          ],
+          "source": "https://www.natureland.com.sg/massage-services/",
+          "note": "남성 관리사가 담당해요."
+        },
+        {
+          "title": "발과 상체 5종",
+          "area": "발, 머리·목·어깨·등",
+          "prices": [
+            {
+              "minutes": 60,
+              "sgd": "81.75",
+              "composition": "발 40분 + 상체 20분"
+            },
+            {
+              "minutes": 90,
+              "sgd": "117.72",
+              "composition": "발 60분 + 상체 30분"
+            },
+            {
+              "minutes": 120,
+              "sgd": "147.15",
+              "composition": "발 90분 + 상체 30분"
+            }
+          ],
+          "source": "https://www.natureland.com.sg/massage-services/",
+          "note": "남성 관리사가 담당해요."
+        },
+        {
+          "title": "상체 4종",
+          "area": "머리·목·어깨·등",
+          "prices": [
+            {
+              "minutes": 30,
+              "sgd": "52.32"
+            },
+            {
+              "minutes": 60,
+              "sgd": "104.64"
+            }
+          ],
+          "source": "https://www.natureland.com.sg/massage-services/",
+          "note": ""
+        },
+        {
+          "title": "머리 마사지",
+          "area": "머리",
+          "prices": [
+            {
+              "minutes": 15,
+              "sgd": "28.34"
+            }
+          ],
+          "source": "https://www.natureland.com.sg/massage-services/",
+          "note": ""
+        },
+        {
+          "title": "전신 오일 마사지",
+          "area": "식물성 오일을 사용해 전신을 관리해요.",
+          "prices": [
+            {
+              "minutes": 60,
+              "sgd": "87.20"
+            },
+            {
+              "minutes": 90,
+              "sgd": "122.08"
+            },
+            {
+              "minutes": 120,
+              "sgd": "152.60"
+            }
+          ],
+          "source": "https://www.natureland.com.sg/massage-services/",
+          "note": ""
+        },
+        {
+          "title": "아로마 전신 마사지",
+          "area": "아로마 오일을 사용해 전신을 관리해요.",
+          "prices": [
+            {
+              "minutes": 60,
+              "sgd": "92.65"
+            },
+            {
+              "minutes": 90,
+              "sgd": "127.53"
+            },
+            {
+              "minutes": 120,
+              "sgd": "158.05"
+            }
+          ],
+          "source": "https://www.natureland.com.sg/massage-services/",
+          "note": ""
+        }
+      ]
+    },
+    "kenko": {
+      "label": "켄코 마리나 스퀘어",
+      "tax": "공식 표시가 · GST 포함 여부 미표기",
+      "courses": [
+        {
+          "title": "어깨 마사지",
+          "area": "목·어깨 주변",
+          "prices": [
+            {
+              "minutes": 10,
+              "sgd": "20.00"
+            },
+            {
+              "minutes": 20,
+              "sgd": "48.00"
+            },
+            {
+              "minutes": 40,
+              "sgd": "68.00"
+            },
+            {
+              "minutes": 60,
+              "sgd": "98.00"
+            }
+          ],
+          "source": "https://www.kenko.com.sg/shoulder-massage/",
+          "note": ""
+        },
+        {
+          "title": "발 마사지",
+          "area": "발바닥 지압",
+          "prices": [
+            {
+              "minutes": 40,
+              "sgd": "68.00"
+            },
+            {
+              "minutes": 60,
+              "sgd": "98.00"
+            },
+            {
+              "minutes": 90,
+              "sgd": "138.00"
+            }
+          ],
+          "source": "https://www.kenko.com.sg/foot-reflexology/",
+          "note": ""
+        },
+        {
+          "title": "발·손·어깨 3종",
+          "area": "세 부위를 함께 관리해요. 부위별 시간은 따로 공시하지 않았어요.",
+          "prices": [
+            {
+              "minutes": 60,
+              "sgd": "98.00"
+            },
+            {
+              "minutes": 90,
+              "sgd": "138.00"
+            }
+          ],
+          "source": "https://www.kenko.com.sg/foot-hand-shoulder-massage/",
+          "note": ""
+        },
+        {
+          "title": "딥프레셔 전신 마사지",
+          "area": "깊게 누르는 전신 코스예요.",
+          "prices": [
+            {
+              "minutes": 40,
+              "sgd": "95.00"
+            },
+            {
+              "minutes": 60,
+              "sgd": "135.00"
+            },
+            {
+              "minutes": 90,
+              "sgd": "190.00"
+            },
+            {
+              "minutes": 120,
+              "sgd": "250.00"
+            }
+          ],
+          "source": "https://www.kenko.com.sg/body-massage/",
+          "note": ""
+        }
+      ]
+    },
+    "jewel": {
+      "label": "네이처랜드 주얼 프리미엄",
+      "tax": "비회원 · GST 포함",
+      "courses": [
+        {
+          "title": "발 마사지",
+          "area": "발 중심",
+          "prices": [
+            {
+              "minutes": 30,
+              "sgd": "81.75"
+            },
+            {
+              "minutes": 60,
+              "sgd": "119.90"
+            },
+            {
+              "minutes": 90,
+              "sgd": "158.05"
+            }
+          ],
+          "source": "https://www.natureland.com.sg/massage-services-premium/",
+          "note": "남성 관리사가 담당해요."
+        },
+        {
+          "title": "발과 등 복합 마사지",
+          "area": "발과 등",
+          "prices": [
+            {
+              "minutes": 60,
+              "sgd": "125.35",
+              "composition": "발 40분 + 등 20분"
+            },
+            {
+              "minutes": 90,
+              "sgd": "172.22",
+              "composition": "발 60분 + 등 30분"
+            }
+          ],
+          "source": "https://www.natureland.com.sg/massage-services-premium/",
+          "note": "남성 관리사가 담당해요."
+        },
+        {
+          "title": "짧은 머리·등 관리",
+          "area": "공식 메뉴명 Express Head/Back Relief. 원하는 부위는 매장에서 확인해 주세요.",
+          "prices": [
+            {
+              "minutes": 15,
+              "sgd": "45.78"
+            },
+            {
+              "minutes": 30,
+              "sgd": "81.75"
+            }
+          ],
+          "source": "https://www.natureland.com.sg/massage-services-premium/",
+          "note": ""
+        },
+        {
+          "title": "시그니처 바디 마사지",
+          "area": "전신",
+          "prices": [
+            {
+              "minutes": 60,
+              "sgd": "128.62"
+            },
+            {
+              "minutes": 90,
+              "sgd": "183.12"
+            },
+            {
+              "minutes": 120,
+              "sgd": "237.62"
+            }
+          ],
+          "source": "https://www.natureland.com.sg/massage-services-premium/",
+          "note": ""
+        },
+        {
+          "title": "딥티슈·스포츠 마사지",
+          "area": "근육을 깊게 누르는 바디 관리예요.",
+          "prices": [
+            {
+              "minutes": 60,
+              "sgd": "139.52"
+            },
+            {
+              "minutes": 90,
+              "sgd": "194.02"
+            },
+            {
+              "minutes": 120,
+              "sgd": "248.52"
+            }
+          ],
+          "source": "https://www.natureland.com.sg/massage-services-premium/",
+          "note": ""
+        }
+      ]
+    }
+  }
+}

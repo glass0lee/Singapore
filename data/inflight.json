@@ -1,0 +1,329 @@
+{
+  "title": "싱가포르항공 기내 가이드",
+  "referenceDate": "2026-12-05",
+  "sources": {
+    "meals": "https://www.singaporeair.com/en_UK/sg/flying-withus/dining/specialmeals/",
+    "krmenu": "https://www.singaporeair.com/en_UK/kr/plan-travel/local-promotions/inflight-meal-korea/",
+    "wifi": "https://krisworld.singaporeair.com/wifi/tips.html",
+    "menu": "https://www.singaporeair.com/en_UK/se/flying-withus/dining/meal-requests/",
+    "drinks": "https://www.singaporeair.com/sg/en/plan-travel/destinations/",
+    "seats": "https://www.singaporeair.com/en_UK/sg/flying-withus/cabins/economy-class/economy-class-1/"
+  },
+  "sections": [
+    "출발 전 준비",
+    "기내 서비스",
+    "기내 회화"
+  ],
+  "groups": [
+    {
+      "id": "drink",
+      "label": "음료·싱가포르 슬링"
+    },
+    {
+      "id": "meal",
+      "label": "기내식·아이 동반"
+    },
+    {
+      "id": "comfort",
+      "label": "좌석·와이파이·도움 요청"
+    }
+  ],
+  "checklist": [
+    {
+      "id": "sq-kf",
+      "text": "와이파이를 이용하려면 크리스플라이어 회원번호를 본인 항공편 예약에 연결해 두세요. 예약 관리나 체크인 카운터에서 확인할 수 있어요.",
+      "source": "wifi"
+    },
+    {
+      "id": "sq-specialmeal",
+      "text": "어린이식이나 특별식이 필요하면 구간별 예약 관리에서 신청하세요. 일반적으로 출발 24시간 전까지이며 출발지·메뉴에 따라 더 이른 마감이 있어요. 어린이식은 만 2~12세 대상이에요.",
+      "source": "meals"
+    },
+    {
+      "id": "sq-menupreview",
+      "text": "출발 전 디지털 메뉴에서 해당 편의 음식과 음료를 확인하세요.",
+      "source": "krmenu"
+    }
+  ],
+  "services": [
+    {
+      "title": "기내 와이파이",
+      "text": "지원 기종에서는 크리스플라이어 회원이 예약에 회원번호를 연결하면 이코노미석에서도 무료 무제한 와이파이를 이용할 수 있어요. 탑승 후 비행기 모드에서 와이파이를 켜고 KrisWorld 네트워크의 안내를 따르세요.",
+      "source": "wifi"
+    },
+    {
+      "title": "기내식과 후식",
+      "text": "탑승한 편의 식사·간식은 디지털 메뉴를 확인하세요. 기내 네트워크에 연결한 뒤 좌석 화면의 QR코드를 이용할 수 있어요. 메뉴 조회는 무료예요. 아이스크림 등 특정 후식은 편마다 달라요.",
+      "source": "menu"
+    },
+    {
+      "title": "음료와 싱가포르 슬링",
+      "text": "차·커피·주스나 주류는 그날의 메뉴에서 골라 보세요. 싱가포르 슬링이 있는지 물어보고 싶으면 아래 주문 카드를 보여주세요.",
+      "source": "drinks"
+    },
+    {
+      "title": "좌석 화면과 편의용품",
+      "text": "좌석 화면의 한국어 설정, 담요·베개·안대·칫솔·귀마개가 필요할 때는 승무원에게 물어보세요. 화면·충전 단자와 제공 물품은 기종과 항공편에 따라 달라요.",
+      "source": "seats"
+    },
+    {
+      "title": "한국어로 도움받기",
+      "text": "한국어로 도움을 받고 싶다면 ‘한국어 하시는 승무원 계신가요?’ 카드를 열어 보여주세요.",
+      "cardId": "sq-crew"
+    }
+  ],
+  "cards": [
+    {
+      "id": "sq-sling",
+      "group": "drink",
+      "label": "싱가포르 슬링",
+      "variants": [
+        {
+          "label": "싱가포르 슬링",
+          "ko": "싱가포르 슬링 한 잔 주세요.",
+          "en": "Could I have a Singapore Sling, please?",
+          "reading": "쿠드 아이 해브 어 싱가포르 슬링, 플리즈?"
+        }
+      ]
+    },
+    {
+      "id": "sq-water-medicine",
+      "group": "drink",
+      "label": "약 먹을 물",
+      "variants": [
+        {
+          "label": "약 먹을 물",
+          "ko": "약 먹을 따뜻한 물 좀 주세요.",
+          "en": "I need some warm water for my medicine, please.",
+          "reading": "아이 니드 섬 웜 워터 포 마이 메디슨, 플리즈."
+        }
+      ]
+    },
+    {
+      "id": "sq-warm-water",
+      "group": "drink",
+      "label": "따뜻한 물",
+      "variants": [
+        {
+          "label": "따뜻한 물",
+          "ko": "따뜻한 물 좀 주실 수 있나요?",
+          "en": "Could I have some warm water, please?",
+          "reading": "쿠드 아이 해브 섬 웜 워터, 플리즈?"
+        }
+      ]
+    },
+    {
+      "id": "sq-no-ice",
+      "group": "drink",
+      "label": "얼음 뺀 물",
+      "variants": [
+        {
+          "label": "얼음 뺀 물",
+          "ko": "얼음 뺀 물 주세요.",
+          "en": "Water, no ice please.",
+          "reading": "워터, 노 아이스 플리즈."
+        }
+      ]
+    },
+    {
+      "id": "sq-tea-coffee",
+      "group": "drink",
+      "label": "따뜻한 차·커피",
+      "variants": [
+        {
+          "label": "녹차",
+          "ko": "따뜻한 녹차 주세요.",
+          "en": "Hot green tea, please.",
+          "reading": "핫 그린 티, 플리즈."
+        },
+        {
+          "label": "커피",
+          "ko": "따뜻한 커피 주세요.",
+          "en": "Hot coffee, please.",
+          "reading": "핫 커피, 플리즈."
+        }
+      ]
+    },
+    {
+      "id": "sq-juice",
+      "group": "drink",
+      "label": "아이 주스",
+      "variants": [
+        {
+          "label": "아이 주스",
+          "ko": "아이 줄 사과주스 주세요 (얼음 빼고).",
+          "en": "Could I get some apple juice for my child, no ice please?",
+          "reading": "쿠드 아이 겟 섬 애플 주스 포 마이 차일드, 노 아이스 플리즈?"
+        }
+      ]
+    },
+    {
+      "id": "sq-menu",
+      "group": "meal",
+      "label": "메뉴 고를 때",
+      "variants": [
+        {
+          "label": "메뉴 고를 때",
+          "ko": "이걸로 주세요.",
+          "en": "I'd like this one, please.",
+          "reading": "아이드 라이크 디스 원, 플리즈."
+        }
+      ]
+    },
+    {
+      "id": "sq-child-booked",
+      "group": "meal",
+      "label": "어린이식 확인",
+      "variants": [
+        {
+          "label": "어린이식 확인",
+          "ko": "이 좌석에 어린이 기내식을 미리 신청했어요.",
+          "en": "We pre-ordered a child meal for this seat.",
+          "reading": "위 프리오더드 어 차일드 밀 포 디스 시트."
+        }
+      ]
+    },
+    {
+      "id": "sq-child-first",
+      "group": "meal",
+      "label": "어린이식 먼저",
+      "variants": [
+        {
+          "label": "어린이식 먼저",
+          "ko": "어린이 기내식을 먼저 받을 수 있을까요?",
+          "en": "Could we have the child meal first, please?",
+          "reading": "쿠드 위 해브 더 차일드 밀 퍼스트, 플리즈?"
+        }
+      ]
+    },
+    {
+      "id": "sq-tray",
+      "group": "meal",
+      "label": "식판 정리",
+      "variants": [
+        {
+          "label": "식판 정리",
+          "ko": "실례지만 식판 좀 치워 주실 수 있나요?",
+          "en": "Excuse me, could you take our tray, please?",
+          "reading": "익스큐즈 미, 쿠드 유 테이크 아워 트레이, 플리즈?"
+        }
+      ]
+    },
+    {
+      "id": "sq-stroller",
+      "group": "meal",
+      "label": "유모차 수령",
+      "variants": [
+        {
+          "label": "유모차 수령",
+          "ko": "착륙 후 유모차는 어디서 찾으면 되나요?",
+          "en": "Where can we pick up our stroller after landing?",
+          "reading": "웨어 캔 위 픽 업 아워 스트롤러 애프터 랜딩?"
+        }
+      ]
+    },
+    {
+      "id": "sq-bedding",
+      "group": "comfort",
+      "label": "담요·베개",
+      "variants": [
+        {
+          "label": "담요·베개",
+          "ko": "담요와 베개 하나씩 더 주세요.",
+          "en": "Could I have an extra blanket and a pillow, please?",
+          "reading": "쿠드 아이 해브 언 엑스트라 블랭킷 앤드 어 필로, 플리즈?"
+        }
+      ]
+    },
+    {
+      "id": "sq-wipes-tissues",
+      "group": "comfort",
+      "label": "물티슈·휴지",
+      "variants": [
+        {
+          "label": "물티슈",
+          "ko": "물티슈 좀 주시겠어요?",
+          "en": "Could I get some wet wipes, please?",
+          "reading": "쿠드 아이 겟 섬 웻 와입스, 플리즈?"
+        },
+        {
+          "label": "휴지",
+          "ko": "휴지 좀 주시겠어요?",
+          "en": "Could I get some tissues, please?",
+          "reading": "쿠드 아이 겟 섬 티슈즈, 플리즈?"
+        }
+      ]
+    },
+    {
+      "id": "sq-amenities",
+      "group": "comfort",
+      "label": "편의용품",
+      "variants": [
+        {
+          "label": "칫솔 세트",
+          "ko": "칫솔 세트가 있나요?",
+          "en": "Do you have a toothbrush set?",
+          "reading": "두 유 해브 어 투스브러시 셋?"
+        },
+        {
+          "label": "귀마개",
+          "ko": "귀마개가 있나요?",
+          "en": "Do you have earplugs?",
+          "reading": "두 유 해브 이어플러그즈?"
+        }
+      ]
+    },
+    {
+      "id": "sq-language",
+      "group": "comfort",
+      "label": "화면 한국어",
+      "variants": [
+        {
+          "label": "화면 한국어",
+          "ko": "화면 언어를 한국어로 바꿔주실 수 있나요?",
+          "en": "Could you change the screen to Korean, please?",
+          "reading": "쿠드 유 체인지 더 스크린 투 코리언, 플리즈?"
+        }
+      ]
+    },
+    {
+      "id": "sq-wifi",
+      "group": "comfort",
+      "label": "Wi-Fi 도움",
+      "variants": [
+        {
+          "label": "Wi-Fi 도움",
+          "ko": "크리스플라이어 와이파이 연결을 도와주실 수 있나요?",
+          "en": "I'm having trouble connecting to the KrisFlyer Wi-Fi. Could you help me?",
+          "reading": "아임 해빙 트러블 커넥팅 투 더 크리스플라이어 와이파이. 쿠드 유 헬프 미?"
+        }
+      ]
+    },
+    {
+      "id": "sq-bag",
+      "group": "comfort",
+      "label": "속이 안 좋을 때",
+      "variants": [
+        {
+          "label": "속이 안 좋을 때",
+          "ko": "속이 안 좋아요. 위생봉투 좀 주세요.",
+          "en": "I don't feel well. Could I have a sickness bag?",
+          "reading": "아이 돈트 필 웰. 쿠드 아이 해브 어 식니스 백?"
+        }
+      ]
+    },
+    {
+      "id": "sq-crew",
+      "group": "comfort",
+      "label": "한국어 승무원",
+      "variants": [
+        {
+          "label": "한국어 승무원",
+          "ko": "한국어 하시는 승무원 계신가요?",
+          "en": "Is there a Korean-speaking crew member?",
+          "reading": "이즈 데어 어 코리언 스피킹 크루 멤버?"
+        }
+      ]
+    }
+  ]
+}

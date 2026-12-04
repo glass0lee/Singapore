@@ -1,0 +1,756 @@
+{
+  "version": 4,
+  "coordinateSystem": "WGS84",
+  "attribution": "© OpenStreetMap contributors · ODbL 1.0",
+  "addressSource": "https://github.com/xkjyeah/singapore-postal-codes",
+  "license": "https://www.openstreetmap.org/copyright",
+  "places": {
+    "jumbo": {
+      "label": "점보 시푸드 · 리버사이드 포인트",
+      "lat": 1.288899,
+      "lon": 103.84469,
+      "source": "https://www.openstreetmap.org/node/3806234846",
+      "note": "",
+      "detailId": "jumbo",
+      "search": "JUMBO Seafood Riverside Point Singapore"
+    },
+    "cruiseWaterB": {
+      "label": "워터비 · 포트캐닝 선착장",
+      "lat": 1.290851,
+      "lon": 103.844989,
+      "source": "https://www.openstreetmap.org/way/22919811",
+      "note": "탄타이 플레이스 쪽 안내 위치예요. 승선할 때는 운영사 지도를 확인하세요.",
+      "detailId": "cruiseWaterB",
+      "search": "WaterB Fort Canning Kiosk Tan Tye Place Singapore",
+      "officialMap": "https://maps.app.goo.gl/PyvBXHUuQWijvDRR9"
+    },
+    "cruiseSRC": {
+      "label": "SRC · 클락키 선착장",
+      "lat": 1.289986,
+      "lon": 103.84595,
+      "source": "https://www.openstreetmap.org/node/4915000222",
+      "note": "클락키 매표소 위치예요.",
+      "detailId": "cruiseSRC",
+      "search": "Singapore River Cruise Clarke Quay Jetty Singapore"
+    },
+    "oldHillStreetPolice": {
+      "label": "무지개 경찰서",
+      "lat": 1.290714,
+      "lon": 103.848167,
+      "source": "https://www.openstreetmap.org/relation/6955290",
+      "note": "",
+      "detailId": "oldHillStreetPolice",
+      "search": "Old Hill Street Police Station Singapore"
+    },
+    "market": {
+      "label": "페어프라이스 · 클락키",
+      "lat": 1.291061,
+      "lon": 103.845482,
+      "source": "https://www.openstreetmap.org/node/11658881480",
+      "note": "",
+      "detailId": "market",
+      "search": "FairPrice Finest Clarke Quay Singapore"
+    },
+    "bak": {
+      "label": "송파 바쿠테 · 본점",
+      "lat": 1.289019,
+      "lon": 103.847714,
+      "source": "https://www.openstreetmap.org/node/5698916957",
+      "note": "",
+      "detailId": "bak",
+      "search": "Song Fa Bak Kut Teh 11 New Bridge Road"
+    },
+    "yakun": {
+      "label": "야쿤 카야 토스트 · 푸난",
+      "lat": 1.291458,
+      "lon": 103.850555,
+      "source": "https://www.openstreetmap.org/node/6583281529",
+      "note": "푸난몰 지하 2층 아침 식사예요.",
+      "detailId": "yakun",
+      "search": "Ya Kun Kaya Toast Funan B2-06"
+    },
+    "funanMall": {
+      "label": "푸난몰",
+      "lat": 1.291417,
+      "lon": 103.849936,
+      "source": "https://www.openstreetmap.org/way/432515092",
+      "note": "쇼핑몰 시설 안내예요.",
+      "detailId": "funan",
+      "search": "Funan Mall Singapore"
+    },
+    "fairFunan": {
+      "label": "페어프라이스 · 푸난",
+      "lat": 1.291042,
+      "lon": 103.850215,
+      "source": "https://www.openstreetmap.org/node/6583281502",
+      "note": "지하 1층 B1-10이에요.",
+      "detailId": "fairFunan",
+      "search": "FairPrice Finest Funan"
+    },
+    "green": {
+      "label": "더 그린 컬렉티브",
+      "lat": 1.291617,
+      "lon": 103.849444,
+      "source": "https://www.openstreetmap.org/node/6583281536",
+      "note": "푸난몰 2층 02-18이에요.",
+      "detailId": "green",
+      "search": "The Green Collective Funan"
+    },
+    "roof": {
+      "label": "루프 가든",
+      "lat": 1.291417,
+      "lon": 103.849936,
+      "source": "https://www.openstreetmap.org/way/432515092",
+      "note": "푸난몰 건물 기준 핀이에요. 로비 B에서 R층으로 올라가세요.",
+      "detailId": "roof",
+      "search": "Funan Roof Garden"
+    },
+    "farm": {
+      "label": "어번 팜",
+      "lat": 1.291417,
+      "lon": 103.849936,
+      "source": "https://www.openstreetmap.org/way/432515092",
+      "note": "푸난몰 건물 기준 핀이에요. 로비 A에서 7층으로 올라가세요.",
+      "detailId": "farm",
+      "search": "Funan Urban Farm"
+    },
+    "bakery": {
+      "label": "티옹바루 베이커리 · 래플스 시티",
+      "lat": 1.293587,
+      "lon": 103.853818,
+      "source": "https://www.openstreetmap.org/node/4729031891",
+      "note": "래플스 시티 지하 1층 B1-11이에요.",
+      "detailId": "bakery",
+      "search": "Tiong Bahru Bakery Raffles City"
+    },
+    "merlion": {
+      "label": "머라이언 파크",
+      "lat": 1.286783,
+      "lon": 103.854503,
+      "source": "https://www.openstreetmap.org/way/182819157",
+      "note": "가족사진을 찍는 큰 머라이언의 위치예요.",
+      "detailId": "merlion",
+      "search": "Merlion Park Singapore"
+    },
+    "jubilee": {
+      "label": "주빌리 브리지",
+      "lat": 1.287711,
+      "lon": 103.854372,
+      "source": "https://www.openstreetmap.org/way/315739150",
+      "note": "",
+      "detailId": "jubilee",
+      "search": "Jubilee Bridge Singapore"
+    },
+    "waterfront": {
+      "label": "마리나베이 수변 산책",
+      "lat": 1.288892,
+      "lon": 103.85601,
+      "source": "https://www.openstreetmap.org/way/164881347",
+      "note": "에스플러네이드 야외극장 쪽 수변이에요.",
+      "detailId": "waterfront",
+      "search": "DBS Foundation Outdoor Theatre Esplanade Singapore"
+    },
+    "embu": {
+      "label": "엠부 뷔페",
+      "lat": 1.290659,
+      "lon": 103.858313,
+      "source": "https://www.openstreetmap.org/way/46594816",
+      "note": "만다린 오리엔탈 호텔 안에 있어요. 호텔 건물 기준 핀이에요.",
+      "detailId": "embu",
+      "search": "embu Mandarin Oriental Singapore"
+    },
+    "library": {
+      "label": "중앙공공도서관",
+      "lat": 1.297607,
+      "lon": 103.854254,
+      "source": "https://www.openstreetmap.org/way/44414539",
+      "note": "국립도서관 건물 지하 1층이에요.",
+      "detailId": "library",
+      "search": "Central Public Library 100 Victoria Street Singapore"
+    },
+    "fire": {
+      "label": "센트럴 소방서",
+      "lat": 1.29214,
+      "lon": 103.849009,
+      "source": "https://www.openstreetmap.org/way/172368086",
+      "note": "",
+      "detailId": "fire",
+      "search": "Central Fire Station 62 Hill Street Singapore"
+    },
+    "marinamalls": {
+      "label": "마리나 스퀘어",
+      "lat": 1.291245,
+      "lon": 103.857498,
+      "source": "https://www.openstreetmap.org/way/303311927",
+      "note": "",
+      "detailId": "marinamalls",
+      "search": "Marina Square Singapore"
+    },
+    "suntec": {
+      "label": "선텍시티",
+      "lat": 1.29597,
+      "lon": 103.858746,
+      "source": "https://www.onemap.gov.sg/main/v2/?lat=1.29597&lng=103.858746",
+      "note": "쇼핑몰 건물 기준 핀이에요.",
+      "detailId": "suntec",
+      "search": "Suntec City Mall Singapore"
+    },
+    "yy_kafei": {
+      "label": "YY 카페이 디엔",
+      "lat": 1.296115,
+      "lon": 103.855824,
+      "source": "https://www.openstreetmap.org/node/4620811697",
+      "note": "",
+      "detailId": "yy_kafei",
+      "search": "YY Kafei Dian Singapore"
+    },
+    "gallery": {
+      "label": "지속가능 싱가포르 갤러리",
+      "lat": 1.280884,
+      "lon": 103.869885,
+      "source": "https://www.onemap.gov.sg/main/v2/?lat=1.280884&lng=103.869885",
+      "note": "마리나 배리지 건물 2층이에요. 건물 기준 핀이에요.",
+      "detailId": "gallery",
+      "search": "Sustainable Singapore Gallery Marina Barrage Singapore",
+      "officialPage": "https://www.pub.gov.sg/Public/Places-of-Interest/Marina-Barrage/SSG"
+    },
+    "cloud": {
+      "label": "클라우드 포레스트",
+      "lat": 1.28386,
+      "lon": 103.866028,
+      "source": "https://www.openstreetmap.org/way/171142597",
+      "note": "",
+      "detailId": "cloud",
+      "search": "Cloud Forest Gardens by the Bay"
+    },
+    "flower": {
+      "label": "플라워 돔",
+      "lat": 1.284529,
+      "lon": 103.864659,
+      "source": "https://www.openstreetmap.org/way/171142595",
+      "note": "",
+      "detailId": "flower",
+      "search": "Flower Dome Gardens by the Bay"
+    },
+    "jurassic": {
+      "label": "쥬라식 네스트",
+      "lat": 1.281441,
+      "lon": 103.864386,
+      "source": "https://www.openstreetmap.org/node/1833740135",
+      "note": "슈퍼트리 그로브 식당 구역 표시예요.",
+      "detailId": "jurassic",
+      "search": "Jurassic Nest Food Hall Gardens by the Bay",
+      "officialPage": "https://jurassicnest.com/direction"
+    },
+    "supertree": {
+      "label": "슈퍼트리 그로브",
+      "lat": 1.281924,
+      "lon": 103.863948,
+      "source": "https://www.openstreetmap.org/way/171979084",
+      "note": "슈퍼트리 쇼를 보는 구역이에요.",
+      "detailId": "supertree",
+      "search": "Supertree Grove Singapore"
+    },
+    "satay": {
+      "label": "라우파삿 사테거리",
+      "lat": 1.280329,
+      "lon": 103.850159,
+      "source": "https://www.openstreetmap.org/node/6549183806",
+      "note": "라우파삿 바깥 분탓 스트리트예요.",
+      "detailId": "satay",
+      "search": "Satay Street Lau Pa Sat Singapore"
+    },
+    "ananda": {
+      "label": "아난다 바반",
+      "lat": 1.309528,
+      "lon": 103.855441,
+      "source": "https://www.onemap.gov.sg/main/v2/?lat=1.309528&lng=103.855441",
+      "note": "일요일 아침 기본 후보는 사이드 알위 로드 95번지예요.",
+      "detailId": "ananda",
+      "search": "Ananda Bhavan 95 Syed Alwi Road Singapore"
+    },
+    "azmi": {
+      "label": "아즈미",
+      "lat": 1.308265,
+      "lon": 103.853101,
+      "source": "https://www.openstreetmap.org/node/4747512386",
+      "note": "",
+      "detailId": "azmi",
+      "search": "Azmi Restaurant 168 Serangoon Road Singapore"
+    },
+    "komala": {
+      "label": "코말라 빌라스",
+      "lat": 1.306476,
+      "lon": 103.851975,
+      "source": "https://www.openstreetmap.org/way/176326963",
+      "note": "",
+      "detailId": "komala",
+      "search": "Komala Vilas 76 Serangoon Road Singapore"
+    },
+    "bangalore": {
+      "label": "방갈로르 카페",
+      "lat": 1.308873,
+      "lon": 103.856173,
+      "source": "https://www.onemap.gov.sg/main/v2/?lat=1.308873&lng=103.856173",
+      "note": "79번지 주소 기준 핀이에요.",
+      "detailId": "bangalore",
+      "search": "Bangalore Cafe 79 Syed Alwi Road Singapore"
+    },
+    "mustafa": {
+      "label": "무스타파 센터",
+      "lat": 1.310124,
+      "lon": 103.855316,
+      "source": "https://www.openstreetmap.org/way/47198841",
+      "note": "",
+      "detailId": "mustafa",
+      "search": "Mustafa Centre 145 Syed Alwi Road Singapore"
+    },
+    "arab": {
+      "label": "술탄 모스크",
+      "lat": 1.302223,
+      "lon": 103.858997,
+      "source": "https://www.openstreetmap.org/way/155990076",
+      "note": "",
+      "detailId": "arab",
+      "search": "Sultan Mosque Singapore"
+    },
+    "arabStreet": {
+      "label": "아랍 스트리트",
+      "lat": 1.302161,
+      "lon": 103.858326,
+      "source": "https://www.openstreetmap.org/node/5140584427",
+      "note": "모스크와 하지 레인 사이의 거리 구간이에요.",
+      "detailId": "arab",
+      "search": "Arab Street Singapore"
+    },
+    "haji": {
+      "label": "하지 레인",
+      "lat": 1.301227,
+      "lon": 103.858734,
+      "source": "https://www.openstreetmap.org/way/32489943",
+      "note": "",
+      "detailId": "haji",
+      "search": "Haji Lane Singapore"
+    },
+    "blanco": {
+      "label": "블랑코 코트 새우국수",
+      "lat": 1.300198,
+      "lon": 103.859581,
+      "source": "https://www.openstreetmap.org/node/5394858322",
+      "note": "",
+      "detailId": "blanco",
+      "search": "Blanco Court Prawn Mee Singapore"
+    },
+    "tekka": {
+      "label": "테카센터 · 1층 호커센터",
+      "lat": 1.306204,
+      "lon": 103.850593,
+      "source": "https://www.openstreetmap.org/way/47198835",
+      "note": "여러 가게에서 음식을 골라 먹는 곳이에요. 프라타를 파는 가게에서 커리를 따로 요청해 보세요. 점포별로 여는 시간이 달라요.",
+      "detailId": "tekka",
+      "search": "Tekka Centre Singapore",
+      "officialSource": "https://www.visitsingapore.com/content/dam/desktop/global/about-singapore/traveller-information/guides/mv_main_en.pdf#page=11"
+    },
+    "mustafa_cafe": {
+      "label": "무스타파 카페",
+      "lat": 1.309892,
+      "lon": 103.855481,
+      "source": "https://www.openstreetmap.org/node/4738318729",
+      "note": "",
+      "detailId": "mustafa_cafe",
+      "search": "Mustafa Cafe Syed Alwi Road Singapore"
+    },
+    "mustard": {
+      "label": "머스타드",
+      "lat": 1.30794,
+      "lon": 103.850675,
+      "source": "https://www.openstreetmap.org/node/6323993339",
+      "note": "",
+      "detailId": "mustard",
+      "search": "Mustard 32 Race Course Road Singapore"
+    },
+    "zam": {
+      "label": "잠잠",
+      "lat": 1.302276,
+      "lon": 103.858542,
+      "source": "https://www.openstreetmap.org/node/1764831761",
+      "note": "",
+      "detailId": "zam",
+      "search": "Singapore Zam Zam Restaurant"
+    },
+    "tarik": {
+      "label": "타릭",
+      "lat": 1.301744,
+      "lon": 103.859075,
+      "source": "https://www.openstreetmap.org/node/13227328801",
+      "note": "",
+      "detailId": "tarik",
+      "search": "Tarik 92 Arab Street Singapore"
+    },
+    "yutopia": {
+      "label": "유토피아",
+      "lat": 1.301458,
+      "lon": 103.858623,
+      "source": "https://www.onemap.gov.sg/main/v2/?lat=1.301458&lng=103.858623",
+      "note": "건물 주소 기준 핀이에요.",
+      "detailId": "yutopia",
+      "search": "Yutopia 74 Haji Lane Singapore"
+    },
+    "bugis": {
+      "label": "부기스 정션",
+      "lat": 1.299844,
+      "lon": 103.85593,
+      "source": "https://www.openstreetmap.org/way/172364977",
+      "note": "",
+      "detailId": "bugis",
+      "search": "Bugis Junction Singapore"
+    },
+    "albert": {
+      "label": "앨버트 센터",
+      "lat": 1.301149,
+      "lon": 103.854099,
+      "source": "https://www.openstreetmap.org/node/610864835",
+      "note": "",
+      "detailId": "albert",
+      "search": "Albert Centre Market and Food Centre Singapore"
+    },
+    "dessert": {
+      "label": "아츄 디저트",
+      "lat": 1.297999,
+      "lon": 103.856358,
+      "source": "https://www.openstreetmap.org/node/4620794193",
+      "note": "",
+      "detailId": "dessert",
+      "search": "Ah Chew Desserts Liang Seah Street Singapore"
+    },
+    "petBugis": {
+      "label": "펫 러버스 센터 · 부기스",
+      "lat": 1.299844,
+      "lon": 103.85593,
+      "source": "https://www.openstreetmap.org/way/172364977",
+      "note": "부기스 정션 B1-27이에요. 쇼핑몰 기준 핀이에요.",
+      "detailId": "pets",
+      "search": "Pet Lovers Centre Bugis Junction Singapore"
+    },
+    "vivo": {
+      "label": "비보시티",
+      "lat": 1.264317,
+      "lon": 103.822296,
+      "source": "https://www.openstreetmap.org/relation/2353588",
+      "note": "",
+      "detailId": "vivo",
+      "search": "VivoCity Singapore"
+    },
+    "express": {
+      "label": "센토사 익스프레스 · 비보시티역",
+      "lat": 1.265081,
+      "lon": 103.822304,
+      "source": "https://www.openstreetmap.org/node/1868203037",
+      "note": "비보시티 3층 로비 L에서 타요.",
+      "detailId": "express",
+      "search": "Sentosa Express VivoCity Station Singapore"
+    },
+    "beachStation": {
+      "label": "센토사 비치역",
+      "lat": 1.251285,
+      "lon": 103.817791,
+      "source": "https://www.openstreetmap.org/way/9753096",
+      "note": "모노레일에서 내려 해변으로 가요.",
+      "detailId": "beachStation",
+      "search": "Sentosa Express Beach Station Singapore"
+    },
+    "siloso": {
+      "label": "실로소 비치",
+      "lat": 1.255076,
+      "lon": 103.81239,
+      "source": "https://www.openstreetmap.org/way/42067604",
+      "note": "해변의 대표 위치예요.",
+      "detailId": "siloso",
+      "search": "Siloso Beach Sentosa Singapore"
+    },
+    "trapizza": {
+      "label": "트라피자",
+      "lat": 1.256228,
+      "lon": 103.812043,
+      "source": "https://www.openstreetmap.org/way/176839477",
+      "note": "",
+      "detailId": "trapizza",
+      "search": "Trapizza Sentosa Singapore"
+    },
+    "wings": {
+      "label": "윙즈 오브 타임",
+      "lat": 1.250777,
+      "lon": 103.816603,
+      "source": "https://www.openstreetmap.org/way/116818158",
+      "note": "",
+      "detailId": "wings",
+      "search": "Wings of Time Sentosa Singapore"
+    },
+    "skyhelix": {
+      "label": "스카이헬릭스",
+      "lat": 1.254957,
+      "lon": 103.817612,
+      "source": "https://www.openstreetmap.org/way/176839464",
+      "note": "",
+      "detailId": "skyhelix",
+      "search": "SkyHelix Sentosa Singapore"
+    },
+    "luge": {
+      "label": "센토사 루지",
+      "lat": 1.25505,
+      "lon": 103.817347,
+      "source": "https://www.openstreetmap.org/way/478355767",
+      "note": "임비아 쪽 위치예요. 실로소 상세의 선택 체험으로 열어요.",
+      "detailId": "siloso",
+      "search": "Skyline Luge Sentosa Imbiah"
+    },
+    "petVivo": {
+      "label": "더 펫 사파리 · 비보시티",
+      "lat": 1.264317,
+      "lon": 103.822296,
+      "source": "https://www.openstreetmap.org/relation/2353588",
+      "note": "비보시티 3층 03-03이에요. 쇼핑몰 기준 핀이에요.",
+      "detailId": "pets",
+      "search": "The Pet Safari VivoCity Singapore"
+    },
+    "lta": {
+      "label": "모빌리티 갤러리",
+      "lat": 1.308153,
+      "lon": 103.849331,
+      "source": "https://www.onemap.gov.sg/main/v2/?lat=1.308153&lng=103.849331",
+      "note": "",
+      "detailId": "lta",
+      "search": "SG Mobility Gallery Singapore"
+    },
+    "spaClarke": {
+      "label": "네이처랜드 · 클락키",
+      "lat": 1.290148,
+      "lon": 103.845055,
+      "source": "https://www.onemap.gov.sg/main/v2/?lat=1.290148&lng=103.845055",
+      "note": "블록 A 2층 02-02예요. 건물 기준 핀이에요.",
+      "detailId": "massage",
+      "search": "Natureland Clarke Quay Singapore"
+    },
+    "spaChijmes": {
+      "label": "네이처랜드 · 차임스",
+      "lat": 1.295151,
+      "lon": 103.85217,
+      "source": "https://www.openstreetmap.org/way/172999759",
+      "note": "차임스 2층 02-01/01A예요. 건물 기준 핀이에요.",
+      "detailId": "massage",
+      "search": "Natureland CHIJMES"
+    },
+    "spaMarina": {
+      "label": "켄코 · 마리나 스퀘어",
+      "lat": 1.291245,
+      "lon": 103.857498,
+      "source": "https://www.openstreetmap.org/way/303311927",
+      "note": "2층 02-167/168이에요. 쇼핑몰 기준 핀이에요.",
+      "detailId": "massage",
+      "search": "Kenko Wellness Marina Square"
+    },
+    "mbsShoppes": {
+      "label": "마리나 베이 샌즈 쇼핑몰 · 더 숍스",
+      "lat": 1.284019,
+      "lon": 103.858955,
+      "source": "https://www.openstreetmap.org/relation/2298319",
+      "detailId": "mbsShoppes",
+      "search": "The Shoppes at Marina Bay Sands, Singapore",
+      "note": "베이프런트역 C·D 출구와 연결된 쇼핑몰이에요. 매장별 영업시간을 확인해 주세요.",
+      "officialSource": "https://www.marinabaysands.com/shopping.html",
+      "directionsSource": "https://www.marinabaysands.com/company-information/directions-to-marina-bay-sands.html"
+    }
+  },
+  "choices": {
+    "cruise": [
+      "선착장",
+      "선착장 미선택",
+      [
+        "cruiseWaterB",
+        "cruiseSRC",
+        "other"
+      ]
+    ],
+    "morning": [
+      "오전 선택 장소",
+      "더 숍스에서 엠부로 바로",
+      [
+        "marinamalls",
+        "library",
+        "fire",
+        "suntec"
+      ]
+    ],
+    "dome": [
+      "온실",
+      "온실 한 곳 선택",
+      [
+        "cloud",
+        "flower"
+      ]
+    ],
+    "breakfast": [
+      "아침 식당",
+      "",
+      [
+        "ananda",
+        "azmi",
+        "komala",
+        "bangalore",
+        "tekka"
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "id": "d1pm",
+      "date": "2.26 금",
+      "slot": "오후·저녁",
+      "title": "클락키에서 보내는 첫 저녁",
+      "route": [
+        "jumbo",
+        "@cruise"
+      ],
+      "near": [
+        "cruiseWaterB",
+        "cruiseSRC",
+        "oldHillStreetPolice",
+        "market",
+        "bak",
+        "spaClarke"
+      ],
+      "blurb": "오전에는 부산·인천에서 출발해요. 싱가포르 시내 지도는 첫 저녁 식사부터 시작해요.",
+      "choice": "cruise",
+      "extra": [
+        "funanMall",
+        "yakun",
+        "fairFunan",
+        "green",
+        "roof",
+        "farm"
+      ]
+    },
+    {
+      "id": "d2am",
+      "date": "2.27 토",
+      "slot": "오전·점심",
+      "title": "머라이언과 마리나 베이 샌즈 쇼핑",
+      "route": [
+        "merlion",
+        "mbsShoppes",
+        "@morning",
+        "embu"
+      ],
+      "near": [
+        "library",
+        "fire",
+        "suntec",
+        "marinamalls",
+        "yakun"
+      ],
+      "blurb": "머라이언에서 사진을 찍고 더 숍스에서 쇼핑해요. 점심은 만다린 오리엔탈의 엠부 뷔페예요.",
+      "choice": "morning",
+      "extra": [
+        "oldHillStreetPolice",
+        "yy_kafei",
+        "bakery",
+        "green",
+        "roof",
+        "farm",
+        "fairFunan",
+        "spaChijmes",
+        "spaMarina",
+        "jubilee",
+        "waterfront"
+      ]
+    },
+    {
+      "id": "d2pm",
+      "date": "2.27 토",
+      "slot": "오후·저녁",
+      "title": "마리나 배리지에서 사테거리까지",
+      "route": [
+        "gallery",
+        "@dome",
+        "jurassic",
+        "supertree",
+        "satay"
+      ],
+      "near": [
+        "cloud",
+        "flower"
+      ],
+      "blurb": "14:00~16:00 숙소에서 쉬고 16:30 갤러리를 관람해요. 저녁은 쥬라식 네스트, 슈퍼트리 쇼 뒤에는 사테거리예요.",
+      "choice": "dome",
+      "extra": []
+    },
+    {
+      "id": "d3am",
+      "date": "2.28 일",
+      "slot": "오전·점심",
+      "title": "리틀인디아에서 캄퐁글람까지",
+      "route": [
+        "@breakfast",
+        "mustafa",
+        "arab",
+        "arabStreet",
+        "haji",
+        "blanco"
+      ],
+      "near": [
+        "ananda",
+        "azmi",
+        "komala",
+        "bangalore",
+        "tekka",
+        "zam",
+        "tarik",
+        "yutopia",
+        "mustafa_cafe",
+        "mustard"
+      ],
+      "blurb": "아침은 아난다 바반이 기본이에요. 아즈미·코말라 빌라스·방갈로르 카페·테카센터 중 한 곳으로 바꿀 수 있어요. 식사 후 무스타파 센터로 가요.",
+      "choice": "breakfast",
+      "extra": [
+        "bugis",
+        "petBugis",
+        "albert",
+        "dessert",
+        "yy_kafei",
+        "lta"
+      ]
+    },
+    {
+      "id": "d3pm",
+      "date": "2.28 일",
+      "slot": "오후·저녁",
+      "title": "모노레일로 건너가는 센토사",
+      "route": [
+        "vivo",
+        "express",
+        "beachStation",
+        "siloso",
+        "trapizza",
+        "wings"
+      ],
+      "near": [
+        "skyhelix",
+        "luge",
+        "petVivo"
+      ],
+      "blurb": "14:00~16:00 숙소에서 쉬고 16:00에 비보시티로 출발해요. 비보시티 3층에서 센토사행 모노레일을 타요.",
+      "choice": null,
+      "extra": []
+    }
+  ],
+  "referenceHotel": {
+    "label": "우리 숙소 · 리프 푸난 싱가포르",
+    "lat": 1.291562,
+    "lon": 103.849554,
+    "address": "67 Hill Street, #04-01, Singapore 179370",
+    "detailId": "funan",
+    "search": "lyf Funan Singapore, 67 Hill Street, Singapore",
+    "source": "https://www.openstreetmap.org/way/980460879",
+    "officialSource": "https://investor.capitalandascotttrust.com/misc/egm2024/Circular-2024.pdf#page=103"
+  }
+}

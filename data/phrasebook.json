@@ -1,0 +1,256 @@
+{
+  "tab": "phrases",
+  "categories": [
+    {
+      "label": "인사·도움",
+      "ids": [
+        "travel-hello",
+        "travel-thank-you",
+        "travel-excuse-me",
+        "travel-speak-slowly"
+      ]
+    },
+    {
+      "label": "아이·이동",
+      "ids": [
+        "travel-toilet",
+        "travel-baby-changing",
+        "travel-lift",
+        "travel-fold-stroller",
+        "travel-board-cruise"
+      ]
+    },
+    {
+      "label": "식당·결제",
+      "ids": [
+        "travel-seat-seven",
+        "travel-mild-dish",
+        "travel-card-payment",
+        "local-small-share",
+        "local-no-chilli-coriander",
+        "local-sauce-side",
+        "local-fried-rice-first",
+        "local-less-sugar",
+        "local-high-chair",
+        "local-minimum-order",
+        "local-peanut-sauce-side",
+        "local-chicken-murtabak",
+        "local-curry-side",
+        "local-less-sugar-ice",
+        "local-teh-tarik"
+      ]
+    },
+    {
+      "label": "쇼핑",
+      "ids": [
+        "shop-price",
+        "shop-stock",
+        "shop-size",
+        "shop-patches",
+        "shop-wrapped",
+        "shop-gift-bag",
+        "travel-card-payment",
+        "shop-receipt"
+      ]
+    },
+    {
+      "label": "기내",
+      "ids": [
+        "sq-sling",
+        "sq-water-medicine",
+        "sq-warm-water",
+        "sq-no-ice",
+        "sq-tea-coffee",
+        "sq-juice",
+        "sq-menu",
+        "sq-child-booked",
+        "sq-child-first",
+        "sq-tray",
+        "sq-stroller",
+        "sq-bedding",
+        "sq-wipes-tissues",
+        "sq-amenities",
+        "sq-language",
+        "sq-wifi",
+        "sq-bag",
+        "sq-crew"
+      ]
+    }
+  ],
+  "phrases": {
+    "local-small-share": {
+      "ko": "작은 걸로 하나 시켜서 나눠 먹어도 될까요?",
+      "en": "Can we order a small portion to share?",
+      "reading": "캔 위 오더 어 스몰 포션 투 셰어?"
+    },
+    "local-no-chilli-coriander": {
+      "ko": "고추와 고수는 둘 다 빼 주세요.",
+      "en": "No chilli or coriander, please.",
+      "reading": "노 칠리 오어 코리앤더, 플리즈."
+    },
+    "local-sauce-side": {
+      "ko": "소스는 따로 주시겠어요?",
+      "en": "Could we have the sauce on the side?",
+      "reading": "쿠드 위 해브 더 소스 온 더 사이드?"
+    },
+    "local-fried-rice-first": {
+      "ko": "볶음밥을 먼저 주시겠어요?",
+      "en": "Could we have the fried rice first, please?",
+      "reading": "쿠드 위 해브 더 프라이드 라이스 퍼스트, 플리즈?"
+    },
+    "local-less-sugar": {
+      "ko": "설탕은 적게 넣어 주세요.",
+      "en": "Less sugar, please.",
+      "reading": "레스 슈거, 플리즈."
+    },
+    "local-high-chair": {
+      "ko": "아기 의자를 주시겠어요?",
+      "en": "Could we have a high chair, please?",
+      "reading": "쿠드 위 해브 어 하이 체어, 플리즈?"
+    },
+    "local-minimum-order": {
+      "ko": "최소 주문량이 어떻게 되나요?",
+      "en": "What is the minimum order?",
+      "reading": "왓 이즈 더 미니멈 오더?"
+    },
+    "local-peanut-sauce-side": {
+      "ko": "땅콩 소스는 따로 주세요.",
+      "en": "Peanut sauce on the side, please.",
+      "reading": "피넛 소스 온 더 사이드, 플리즈."
+    },
+    "local-chicken-murtabak": {
+      "ko": "나눠 먹을 작은 치킨 무르타박 하나 주세요.",
+      "en": "One small chicken murtabak to share, please.",
+      "reading": "원 스몰 치킨 무르타박 투 셰어, 플리즈."
+    },
+    "local-curry-side": {
+      "ko": "커리는 따로 주시겠어요?",
+      "en": "Could we have the curry on the side?",
+      "reading": "쿠드 위 해브 더 커리 온 더 사이드?"
+    },
+    "local-less-sugar-ice": {
+      "ko": "설탕과 얼음은 적게 넣어 주세요.",
+      "en": "Less sugar and less ice, please.",
+      "reading": "레스 슈거 앤 레스 아이스, 플리즈."
+    },
+    "local-teh-tarik": {
+      "ko": "아이스 테 타릭 한 잔, 덜 달게 주세요.",
+      "en": "One iced teh tarik, less sweet, please.",
+      "reading": "원 아이스트 테 타릭, 레스 스위트, 플리즈."
+    },
+    "local-rabbit-toys": {
+      "ko": "토끼 장난감이 있나요?",
+      "en": "Do you have toys for rabbits?",
+      "reading": "두 유 해브 토이즈 포 래빗츠?"
+    },
+    "travel-hello": {
+      "ko": "안녕하세요.",
+      "en": "Hello.",
+      "reading": "헬로."
+    },
+    "travel-thank-you": {
+      "ko": "감사합니다.",
+      "en": "Thank you.",
+      "reading": "땡큐."
+    },
+    "travel-excuse-me": {
+      "ko": "실례합니다.",
+      "en": "Excuse me.",
+      "reading": "익스큐즈 미."
+    },
+    "travel-speak-slowly": {
+      "ko": "조금 더 천천히 말씀해 주시겠어요?",
+      "en": "Could you speak a little more slowly?",
+      "reading": "쿠드 유 스피크 어 리틀 모어 슬로울리?"
+    },
+    "travel-toilet": {
+      "ko": "가장 가까운 화장실이 어디예요?",
+      "en": "Where is the nearest toilet?",
+      "reading": "웨어 이즈 더 니어리스트 토일럿?"
+    },
+    "travel-baby-changing": {
+      "ko": "기저귀를 갈 곳이 있나요?",
+      "en": "Is there a baby changing room?",
+      "reading": "이즈 데어 어 베이비 체인징 룸?"
+    },
+    "travel-lift": {
+      "ko": "엘리베이터가 어디에 있나요?",
+      "en": "Where is the lift?",
+      "reading": "웨어 이즈 더 리프트?"
+    },
+    "travel-fold-stroller": {
+      "ko": "유모차를 접어야 하나요?",
+      "en": "Do we need to fold the stroller?",
+      "reading": "두 위 니드 투 폴드 더 스트롤러?"
+    },
+    "travel-board-cruise": {
+      "ko": "리버크루즈는 어디서 타나요?",
+      "en": "Where do we board the river cruise?",
+      "reading": "웨어 두 위 보드 더 리버 크루즈?"
+    },
+    "travel-seat-seven": {
+      "ko": "일곱 명이 함께 앉을 수 있을까요?",
+      "en": "Can the seven of us sit together?",
+      "reading": "캔 더 세븐 어브 어스 싯 투게더?"
+    },
+    "travel-mild-dish": {
+      "ko": "어떤 음식이 맵지 않나요?",
+      "en": "Which dishes are mild?",
+      "reading": "위치 디시즈 아 마일드?"
+    },
+    "travel-card-payment": {
+      "ko": "카드로 결제할 수 있나요?",
+      "en": "Can I pay by card?",
+      "reading": "캔 아이 페이 바이 카드?"
+    },
+    "shop-price": {
+      "ko": "이건 얼마예요?",
+      "en": "How much is this?",
+      "reading": "하우 머치 이즈 디스?"
+    },
+    "shop-stock": {
+      "ko": "이 제품 재고가 있나요?",
+      "en": "Do you have this in stock?",
+      "reading": "두 유 해브 디스 인 스톡?"
+    },
+    "shop-size": {
+      "ko": "다른 사이즈도 있나요?",
+      "en": "Do you have this in another size?",
+      "reading": "두 유 해브 디스 인 어나더 사이즈?"
+    },
+    "shop-patches": {
+      "ko": "다리미로 붙이는 와펜은 어디에 있나요?",
+      "en": "Where can I find iron-on patches?",
+      "reading": "웨어 캔 아이 파인드 아이언온 패치즈?"
+    },
+    "shop-wrapped": {
+      "ko": "이건 하나씩 포장돼 있나요?",
+      "en": "Are these individually wrapped?",
+      "reading": "아 디즈 인디비주얼리 랩트?"
+    },
+    "shop-gift-bag": {
+      "ko": "선물용 봉투를 받을 수 있을까요?",
+      "en": "Could I have a gift bag, please?",
+      "reading": "쿠드 아이 해브 어 기프트 백, 플리즈?"
+    },
+    "shop-receipt": {
+      "ko": "영수증을 받을 수 있을까요?",
+      "en": "Could I have a receipt, please?",
+      "reading": "쿠드 아이 해브 어 리시트, 플리즈?"
+    }
+  },
+  "detailOnly": [
+    "local-rabbit-toys"
+  ],
+  "inflightSource": "updates/inflight.ko.json",
+  "listOrder": [
+    "ko",
+    "en",
+    "reading"
+  ],
+  "expandedOrder": [
+    "en",
+    "ko",
+    "reading"
+  ]
+}

@@ -1,0 +1,704 @@
+{
+  "stories": [
+    {
+      "id": "sg-port",
+      "placements": [
+        "guide:singapore"
+      ],
+      "title": "싱가포르강에는 1819년 전에도 배가 드나들었어요",
+      "paragraphs": [
+        "14세기 이 섬은 ‘테마섹’이라는 이름으로 알려진 무역 거점이었어요. 강어귀와 포트 캐닝 일대에서 발견한 중국 도자기 조각은 먼 곳에서 건너온 물건이 이곳을 오갔다는 단서예요.",
+        "1819년 영국 동인도회사가 무역 거점을 세운 뒤에는 더 많은 무역선이 모였어요. 오늘날 클락키에서 보는 강은 그 항구가 도시 안에 남긴 흔적이에요."
+      ],
+      "look": "크루즈에서 강가의 낮은 창고와 뒤편의 높은 빌딩을 한 화면에 담아 보세요.",
+      "sourceKeys": [
+        "oldport",
+        "river"
+      ]
+    },
+    {
+      "id": "sg-country",
+      "placements": [
+        "guide:singapore"
+      ],
+      "title": "싱가포르의 독립기념일은 왜 8월 9일일까요?",
+      "paragraphs": [
+        "제2차 세계대전 중이던 1942년부터 1945년까지 싱가포르는 일본의 점령을 겪었어요. 전쟁이 끝난 뒤 1959년에 내정 자치를 시작했고, 1963년에는 말레이시아에 합류했어요.",
+        "1965년 8월 9일 독립국이 되면서 일자리와 교역로를 스스로 확보해야 했어요. 독립 50주년을 맞아 만든 주빌리 브리지는 그 역사를 가족 산책길에서 만날 수 있는 곳이에요."
+      ],
+      "look": "마리나베이에서 ‘Jubilee’와 ‘SG50’이라는 이름을 찾아보세요.",
+      "sourceKeys": [
+        "war",
+        "indep",
+        "jubilee"
+      ]
+    },
+    {
+      "id": "police-story",
+      "placements": [
+        "oldHillStreetPolice"
+      ],
+      "title": "경찰 가족이 살던 927개의 창문",
+      "paragraphs": [
+        "1934년에 세운 힐 스트리트 경찰서에는 경찰이 일하는 공간과 가족이 사는 숙소가 함께 있었어요. 완공 당시 싱가포르에서 가장 큰 정부 건물이었고, 뒤편에 차가 드나들도록 포트 캐닝 언덕의 가파른 비탈을 깎았어요.",
+        "1998년 국가기념물로 지정됐고, 지금은 정부 부처가 이 건물을 쓰고 있어요. 창문 927개를 보면 아래 네 층에서는 색의 강도가 비슷하고, 위 두 층에서는 발코니가 도드라지도록 색이 한층 진해져요."
+      ],
+      "look": "같은 계열의 창문을 하나 골라 1층에서 꼭대기층까지 눈으로 따라가 보세요.",
+      "sourceKeys": [
+        "police",
+        "police1980"
+      ]
+    },
+    {
+      "id": "funan-story",
+      "placements": [
+        "funan"
+      ],
+      "title": "전자상가에서 옥상 농장이 있는 숙소로",
+      "paragraphs": [
+        "1985년에 문을 연 옛 푸난은 컴퓨터와 전자제품을 사러 오는 곳으로 이름을 알렸어요. 재개발을 거쳐 2019년에 다시 문을 열면서 상점과 숙소, 옥상 녹지가 한 건물에 모였어요.",
+        "가족이 묵는 리프 푸난의 주소는 힐 스트리트 쪽이에요. 쇼핑몰 안에서는 옥상 농장을, 숙소 밖 같은 거리에서는 옛 경찰서의 창문을 볼 수 있어요."
+      ],
+      "look": "숙소 안내에서 ‘푸난몰 안’과 ‘숙소 근처 가볼 곳’을 골라 보세요.",
+      "sourceKeys": [
+        "funan",
+        "hotel",
+        "police"
+      ]
+    },
+    {
+      "id": "airport",
+      "placements": [
+        "changi",
+        "terminal"
+      ],
+      "title": "창이공항의 첫 출발",
+      "paragraphs": [
+        "창이공항이 현재 위치에서 문을 연 해는 1981년이에요. 이때 여객기를 맞이한 건물이 제1터미널이었고, 이후 공항이 커지면서 여러 터미널이 생겼어요. 마지막 날 만날 주얼은 2019년에 문을 연 별도의 공간이에요."
+      ],
+      "look": "도착·출발 터미널은 탑승권에서, 주얼은 공항의 별도 안내 표지에서 찾아보세요.",
+      "sourceKeys": [
+        "changi",
+        "jeweldate"
+      ]
+    },
+    {
+      "id": "river-trade",
+      "placements": [
+        "cruise",
+        "cruiseWaterB",
+        "cruiseSRC",
+        "cruiseOther"
+      ],
+      "title": "관광선이 다니는 강은 한때 화물의 길이었어요",
+      "paragraphs": [
+        "예전에는 바다에 정박한 큰 배의 짐을 작은 운반선에 옮겨 실었어요. 작은 배는 강 안으로 들어와 부두의 창고에 물건을 내려줬고, 강변에는 배와 물건을 다루는 일자리가 모였어요.",
+        "생활하수와 여러 산업 활동으로 강물이 오염되자 1977년부터 1987년까지 10년에 걸쳐 강 유역을 정비했어요. 오늘날 배에서 보이는 낮은 강변 건물들은 물류의 중심지였던 시절을 떠올리게 해요."
+      ],
+      "look": "선착장 근처에서 강을 향해 나란히 늘어선 낮은 건물을 찾아보세요.",
+      "sourceKeys": [
+        "river",
+        "clean"
+      ]
+    },
+    {
+      "id": "jumbo-story",
+      "placements": [
+        "jumbo"
+      ],
+      "title": "점보는 바닷가 식당에서 출발했어요",
+      "paragraphs": [
+        "점보 시푸드는 1987년 이스트코스트 해산물센터에서 첫 식당을 열었어요. 칠리크랩은 그때부터 이름을 알리는 데 큰 역할을 한 메뉴예요. 우리 가족이 가는 리버사이드 포인트점은 같은 브랜드가 싱가포르강을 따라 낸 지점이에요."
+      ],
+      "look": "강이 보이면 식사를 마친 뒤 탈 크루즈의 선착장 방향도 함께 살펴보세요.",
+      "sourceKeys": [
+        "jumbo",
+        "river"
+      ]
+    },
+    {
+      "id": "yakun-story",
+      "placements": [
+        "yakun"
+      ],
+      "title": "카야 토스트와 커피가 한 끼가 된 까닭",
+      "paragraphs": [
+        "야쿤은 이주민들이 모이던 텔록 아이어 일대의 커피 노점에서 출발했어요. 숯불에 구운 얇은 빵, 카야를 바른 토스트와 커피가 단골들의 아침 식사로 자리 잡았어요. 푸난점에서는 이 조합을 숙소에서 멀리 가지 않고 맛볼 수 있어요."
+      ],
+      "look": "얇고 바삭한 빵 사이에 카야와 버터가 몇 층으로 들어 있는지 살펴보세요.",
+      "sourceKeys": [
+        "yakun"
+      ]
+    },
+    {
+      "id": "merlion-story",
+      "placements": [
+        "merlion"
+      ],
+      "title": "머라이언은 한 번 이사를 했어요",
+      "paragraphs": [
+        "사자 머리는 ‘사자의 도시’라는 이름을, 물고기 몸은 바다와 어촌의 역사를 떠올리게 해요. 조각가 림낭셍이 만든 머라이언은 1972년 싱가포르강 어귀에 처음 세워졌어요.",
+        "이후 에스플러네이드 브리지가 들어서면서 물가에서 조각상을 보기 어려워져 2002년에 지금 자리로 옮겼어요."
+      ],
+      "look": "옆에서 보면 사자의 갈기와 물고기의 비늘이 한 사진에 잘 보여요.",
+      "sourceKeys": [
+        "merlion",
+        "merlionmove"
+      ]
+    },
+    {
+      "id": "bay-story",
+      "placements": [
+        "waterfront"
+      ],
+      "title": "호텔 세 동은 누가 지었을까요?",
+      "paragraphs": [
+        "마리나베이 일대는 1970년대부터 바다를 메워 확장한 땅 위에 조성됐어요. 지금 보이는 해안선도 도로와 산책길, 물가 공간을 함께 계획한 결과예요.",
+        "건너편에 나란히 선 마리나 베이 샌즈 호텔 세 동을 시공한 회사는 한국의 쌍용건설이에요. 위쪽으로 시선을 옮기면 세 동의 지붕을 잇는 배 모양 스카이파크가 보여요."
+      ],
+      "look": "세 건물의 아래쪽을 살펴보세요. 어느 면이 가장 많이 기울어 보이나요?",
+      "sourceKeys": [
+        "bay",
+        "builder"
+      ]
+    },
+    {
+      "id": "jubilee-story",
+      "placements": [
+        "jubilee"
+      ],
+      "title": "독립 50주년을 기념하는 보행교",
+      "paragraphs": [
+        "주빌리 브리지는 머라이언 파크와 에스플러네이드 쪽 물가를 잇는 보행교예요. 2015년 독립 50주년을 기념한 주빌리 워크의 한 구간이기도 해요. 다리 중간에서는 방금 지나온 머라이언 쪽과 건너갈 에스플러네이드 쪽을 함께 볼 수 있어요."
+      ],
+      "look": "다리 양끝에서 찍은 가족사진의 배경이 어떻게 달라지는지 보세요.",
+      "sourceKeys": [
+        "jubilee"
+      ]
+    },
+    {
+      "id": "fire-story",
+      "placements": [
+        "fire"
+      ],
+      "title": "힐 스트리트에는 옛 소방서도 있어요",
+      "paragraphs": [
+        "중앙소방서는 1909년에 문을 열었어요. 붉은 벽돌과 흰 띠가 번갈아 나타나는 외벽, 그 위로 솟은 탑이 특징이에요. 같은 힐 스트리트에 있는 무지개 창문의 옛 경찰서와는 생긴 모습과 쓰임이 달라요."
+      ],
+      "look": "붉고 흰 줄무늬는 소방서, 알록달록한 덧창은 옛 경찰서예요. 힐 스트리트에서 두 건물을 찾아보세요.",
+      "sourceKeys": [
+        "fire",
+        "police"
+      ]
+    },
+    {
+      "id": "library-story",
+      "placements": [
+        "library"
+      ],
+      "title": "도서관 지하 1층에서 만나는 바다",
+      "paragraphs": [
+        "빅토리아 스트리트의 국립도서관 건물에는 중앙공공도서관이 함께 있어요. 이 도서관이 2024년 1월 다시 문을 열면서 지하 1층에 바다를 주제로 한 어린이 공간이 생겼어요.",
+        "산호처럼 갈라지는 구조물과 바닷속을 떠올리게 하는 독서 공간을 볼 수 있어요. 일반 실내 사진과 해양 어린이 공간 사진은 구분해 보세요."
+      ],
+      "look": "서가에서 바다 생물 하나를 골라 보세요. 책 속에서는 어떤 모습으로 나올까요?",
+      "sourceKeys": [
+        "library",
+        "librarydate"
+      ]
+    },
+    {
+      "id": "embu-story",
+      "placements": [
+        "embu"
+      ],
+      "title": "엠부라는 이름은 나무에서 왔어요",
+      "paragraphs": [
+        "호텔은 싱가포르에서 볼 수 있는 템부수 나무에서 식당 이름을 따왔어요. 엠부에서는 싱가포르의 여러 음식 문화에서 가져온 요리를 한자리에서 만날 수 있어요. 가족이 접시에 조금씩 골라 담으면 서로 다른 맛을 비교하기 좋아요."
+      ],
+      "look": "한 사람씩 마음에 드는 맛을 하나 골라 환갑 식탁에서 이야기해 보세요.",
+      "sourceKeys": [
+        "embu"
+      ]
+    },
+    {
+      "id": "barrage-story",
+      "placements": [
+        "gallery"
+      ],
+      "title": "바닷가의 저수지는 큰비가 오면 어떻게 물을 뺄까요?",
+      "paragraphs": [
+        "마리나 배리지에는 폭 30m인 수문이 9개 있어요. 폭우가 내려도 바깥 바다의 수위가 낮으면 수문을 열어 물을 흘려보낼 수 있어요. 반대로 밀물이라 바닷물이 높을 때는 펌프로 저수지 물을 바다 쪽으로 밀어내요.",
+        "건물 안 지속가능 싱가포르 갤러리는 물, 자원, 기후 같은 주제를 여섯 구역으로 나눠 소개해요. 실내 전시를 보고 나면 창밖의 저수지가 전시장과 이어져 보여요."
+      ],
+      "look": "수문을 세어 보고, 물이 높은 쪽과 낮은 쪽을 손으로 짚어 보세요.",
+      "sourceKeys": [
+        "barrage",
+        "gallery"
+      ],
+      "bookNote": "책 촬영본 20260707_231625.jpg · 「마리나 버라지」. 책의 항공 사진에 나온 저수지와 녹지의 배치를 참고함."
+    },
+    {
+      "id": "domes-choice",
+      "placements": [
+        "domes"
+      ],
+      "title": "똑같이 유리로 덮였는데 숲은 왜 다를까요?",
+      "paragraphs": [
+        "클라우드 포레스트는 서늘하고 습한 고산 숲을 재현해요. 플라워 돔은 지중해성 지역처럼 비교적 서늘하고 건조한 곳에서 자라는 식물을 보여줘요. 온실은 한 곳을 골라 둘러봐요."
+      ],
+      "look": "안개와 폭포를 보고 싶으면 클라우드 포레스트, 굵은 나무와 꽃을 보고 싶으면 플라워 돔을 골라 보세요.",
+      "sourceKeys": [
+        "gardens",
+        "cloud",
+        "flower"
+      ]
+    },
+    {
+      "id": "cloud-story",
+      "placements": [
+        "cloud"
+      ],
+      "title": "폭포 옆에 높은 산의 숲을 만들었어요",
+      "paragraphs": [
+        "클라우드 포레스트에 들어서면 높이 약 35m의 실내 폭포가 보여요. 물안개를 머금은 벽면에는 식물이 층층이 자라요. 산책로에서 같은 식물 벽을 올려다볼 때와 내려다볼 때의 모습을 비교할 수 있어요."
+      ],
+      "look": "폭포 물줄기 옆 바위처럼 보이는 벽을 자세히 보세요. 작은 잎들이 가득해요.",
+      "sourceKeys": [
+        "cloud",
+        "gardens"
+      ],
+      "bookNote": "책 촬영본 20260707_231625.jpg · 「가든스 바이 더 베이」 사진의 벽면과 폭포."
+    },
+    {
+      "id": "flower-story",
+      "placements": [
+        "flower"
+      ],
+      "title": "굵은 줄기에 물을 모으는 나무",
+      "paragraphs": [
+        "플라워 돔은 건조한 지역의 식물들이 자라는 환경을 실내에 재현했어요. 바오바브처럼 줄기가 유난히 굵은 나무를 비롯해 여러 대륙에서 온 식물을 볼 수 있어요. 꽃 전시는 계절에 따라 달라져요."
+      ],
+      "look": "어떤 나무의 줄기가 가장 굵은지 찾아보세요.",
+      "sourceKeys": [
+        "flower",
+        "gardens"
+      ]
+    },
+    {
+      "id": "supertrees",
+      "placements": [
+        "supertree"
+      ],
+      "title": "낮에는 잎을, 밤에는 불빛을 보세요",
+      "paragraphs": [
+        "슈퍼트리는 실제 식물이 자라는 수직 정원이에요. 철골 구조를 따라 덩굴과 양치류 등 여러 식물이 붙어 자라요. 일부 슈퍼트리에는 태양광 전지가 설치돼 있어 조명에 필요한 에너지를 모아요.",
+        "밤에 음악과 빛을 보면 낮에 초록색이던 줄기보다 우산처럼 퍼진 윗부분의 윤곽이 먼저 눈에 들어와요."
+      ],
+      "look": "공연 전에 줄기 가까이에서 잎을 보고, 불이 켜지면 같은 나무의 꼭대기를 찾아보세요.",
+      "sourceKeys": [
+        "super",
+        "solar"
+      ]
+    },
+    {
+      "id": "hawker-story",
+      "placements": [
+        "hawker",
+        "albert",
+        "jurassic"
+      ],
+      "title": "호커센터에서는 왜 한 테이블에서 다른 음식을 먹을까요?",
+      "paragraphs": [
+        "호커센터에서는 여러 가게가 각자의 요리를 만들고 손님들이 식탁을 함께 써요. 그래서 한 가족이 서로 다른 가게에서 사 온 국수와 밥, 음료를 한자리에서 나눌 수 있어요.",
+        "유네스코는 2020년 이처럼 여러 문화권의 사람들이 음식을 만들고 나누는 싱가포르의 호커 문화를 인류무형문화유산 대표목록에 올렸어요."
+      ],
+      "look": "일곱 식구가 고른 접시가 각각 어느 가게에서 왔는지 이야기해 보세요.",
+      "sourceKeys": [
+        "hawker"
+      ]
+    },
+    {
+      "id": "market-story",
+      "placements": [
+        "satay"
+      ],
+      "title": "사테를 먹기 전에 시장 지붕도 보세요",
+      "paragraphs": [
+        "라우파삿의 옛 이름은 텔록 아이어 마켓이에요. 1894년 자리 잡은 시장 건물은 팔각형 평면과 무늬가 섬세한 주철 기둥으로 유명해요.",
+        "지금은 높은 빌딩에 둘러싸였지만 이 일대는 매립으로 해안선이 달라진 곳이에요. 실내 시장에서 한 걸음 나가면 저녁에 사테를 굽는 거리로 이어져요."
+      ],
+      "look": "꼬치를 주문하고 기다릴 때는 시장 안으로 고개를 돌려 기둥 위의 레이스 같은 철 장식을 보세요.",
+      "sourceKeys": [
+        "lau"
+      ]
+    },
+    {
+      "id": "little-story",
+      "placements": [
+        "ananda",
+        "azmi",
+        "komala",
+        "bangalore",
+        "tekka"
+      ],
+      "title": "리틀인디아 거리 이름에 남은 소와 경마장",
+      "paragraphs": [
+        "세랑군 로드 주변은 한때 소를 키우고 거래하던 곳이었어요. 근처에는 경마장도 들어서면서 이 일대의 교통과 장사가 활발해졌어요. 버펄로 로드와 레이스 코스 로드라는 이름에도 그때의 흔적이 남아 있어요."
+      ],
+      "look": "아침 식당을 골랐다면 지도에서 Buffalo Road와 Race Course Road를 찾아보세요.",
+      "sourceKeys": [
+        "little"
+      ]
+    },
+    {
+      "id": "mustafa-story",
+      "placements": [
+        "mustafa"
+      ],
+      "title": "옷을 팔던 가족 가게가 한 블록의 쇼핑 명소가 됐어요",
+      "paragraphs": [
+        "무스타파의 시작은 캠벨 레인에서 옷을 팔던 가족 장사였어요. 1973년에는 세랑군 로드에 매장을 냈고, 1995년에는 사이드 알위 로드에 무스타파 센터를 열었어요.",
+        "기념품을 고를 때는 차·커피, 향신료처럼 집에서 나누기 좋은 물건부터 보면 넓은 매장을 돌아보기 수월해요."
+      ],
+      "look": "차나 커피를 하나 골라 포장에 적힌 종류와 수량을 비교해 보세요.",
+      "sourceKeys": [
+        "mustafa"
+      ]
+    },
+    {
+      "id": "mosque-story",
+      "placements": [
+        "arab"
+      ],
+      "title": "금빛 돔 바로 아래에서 보이는 유리병",
+      "paragraphs": [
+        "술탄 모스크의 역사는 1824년에 세운 첫 모스크에서 시작해요. 지금 보는 형태는 1920년대에 새 건물을 짓는 과정에서 만들어졌어요.",
+        "금빛 돔 아랫부분을 따라 이어지는 어두운 띠에는 신자들이 기부한 유리병 바닥이 쓰였다고 전해져요. 큰돈을 내기 어려웠던 사람들도 자기 방식으로 건물에 흔적을 남긴 셈이에요."
+      ],
+      "look": "외부에서 돔 밑의 둥근 무늬를 찾아보세요. 2월 28일 내부 관람 가능 여부는 별도 안내를 확인해 주세요.",
+      "sourceKeys": [
+        "mosque",
+        "mosque2"
+      ]
+    },
+    {
+      "id": "haji-story",
+      "placements": [
+        "haji"
+      ],
+      "title": "같은 동네에서도 골목마다 다른 풍경",
+      "paragraphs": [
+        "캄퐁글람은 여러 지역의 상인과 메카로 향하는 순례객이 모이던 동네였어요. 모스크 앞 부소라 스트리트 일대에는 순례를 준비하는 사람을 위한 숙소와 서비스가 있었어요.",
+        "아랍 스트리트에서는 직물과 카펫 가게를, 옆 하지 레인에서는 폭이 좁은 상점과 벽화를 볼 수 있어요. 두 거리를 이어 걸으면 상가의 쓰임이 어떻게 달라졌는지 보여요."
+      ],
+      "look": "아랍 스트리트에서는 천의 무늬를, 하지 레인에서는 마음에 드는 벽화 색을 찾아보세요.",
+      "sourceKeys": [
+        "haji",
+        "haji2"
+      ],
+      "bookNote": "책 촬영본 20260707_232524.jpg · 278쪽 「아랍 스트리트」「하지 레인」. 직물·카펫과 좁은 골목 벽화 사진을 대조함."
+    },
+    {
+      "id": "rail-story",
+      "placements": [
+        "vivo",
+        "express",
+        "returnRail",
+        "beachStation"
+      ],
+      "title": "센토사로 건너는 짧은 철길",
+      "paragraphs": [
+        "센토사는 어촌과 군사시설이 있던 섬이었어요. 1972년 센토사개발공사가 출범하면서 휴양지로 개발됐고, 2007년 1월에는 비보시티에서 섬을 잇는 센토사 익스프레스가 운행을 시작했어요.",
+        "모노레일은 비보시티를 나와 물길을 건너 센토사섬으로 들어가요. 창밖으로 육지와 섬 사이의 바다를 볼 수 있어요."
+      ],
+      "look": "갈 때 바다가 처음 보인 곳을 기억했다가 돌아오는 열차에서 다시 찾아보세요.",
+      "sourceKeys": [
+        "sentosa",
+        "express"
+      ]
+    },
+    {
+      "id": "siloso-story",
+      "placements": [
+        "siloso"
+      ],
+      "title": "해변 근처에 해안 요새가 있는 까닭",
+      "paragraphs": [
+        "실로소 일대는 싱가포르 남쪽 항구로 들어오는 배를 살필 수 있는 위치예요. 인근 실로소 요새는 19세기에 항구의 서쪽 진입로를 방어하기 위해 지어졌어요. 오늘날 해변과 휴양시설이 자리 잡은 풍경에서 섬의 예전 쓰임을 떠올릴 수 있어요."
+      ],
+      "look": "해변에서 바다 쪽을 보고 예전에 배들이 어디로 드나들었을지 짚어보세요.",
+      "sourceKeys": [
+        "fort",
+        "sentosa"
+      ]
+    },
+    {
+      "id": "wings-story",
+      "placements": [
+        "wings"
+      ],
+      "title": "바닷가에서 물이 공연 화면이 돼요",
+      "paragraphs": [
+        "윙즈 오브 타임은 센토사 바닷가의 야외 무대에서 펼쳐지는 공연이에요. 물줄기와 빛, 레이저가 겹쳐지면서 공중에 그림이 떠 있는 것처럼 보여요. 같은 해변이 낮에는 놀이터였다가 밤에는 공연의 배경이 돼요."
+      ],
+      "look": "빛이 나타날 때 그 뒤에 물줄기가 있는지 찾아보세요.",
+      "sourceKeys": [
+        "wings"
+      ]
+    },
+    {
+      "id": "zoo-story",
+      "placements": [
+        "zoo"
+      ],
+      "title": "울타리가 눈에 잘 띄지 않는 동물원",
+      "paragraphs": [
+        "싱가포르 동물원은 1973년 어퍼 셀레타 저수지 인근에 문을 열었어요. 자연스러운 환경 속에서 동물을 볼 수 있도록 만든 ‘열린 동물원’ 방식으로 알려져 있어요.",
+        "관람객과 동물 사이에 거리를 만드는 데 지형과 물길을 이용해 동물이 풍경 속에 있는 것처럼 보이는 곳이 있어요."
+      ],
+      "look": "동물 주변에서 울타리 역할을 하는 물길이나 높이 차를 찾아보세요.",
+      "sourceKeys": [
+        "zoo"
+      ]
+    },
+    {
+      "id": "river-park",
+      "placements": [
+        "river"
+      ],
+      "title": "숲속을 물고기와 매너티가 헤엄치는 까닭",
+      "paragraphs": [
+        "리버 원더스는 세계 여러 강의 생태계를 따라가는 공원이에요. 아마존에서는 계절에 따라 강물이 크게 불어나 숲 바닥과 나무줄기까지 물속에 잠겨요.",
+        "아마존 범람림 전시는 이 물속 숲을 보여줘요. 매너티는 물속 식물을 먹는 포유류여서 물고기와 달리 수면으로 올라와 숨을 쉬어요."
+      ],
+      "look": "매너티가 보이면 꼬리를 움직이는 방향과 수면으로 올라가는 모습을 기다려 보세요.",
+      "sourceKeys": [
+        "riverpark",
+        "riverzone"
+      ]
+    },
+    {
+      "id": "jewel-story",
+      "placements": [
+        "jewel"
+      ],
+      "title": "공항 안 숲에서 물은 어디로 떨어질까요?",
+      "paragraphs": [
+        "2019년에 문을 연 주얼 창이의 중심에는 약 40m 높이의 실내 폭포 레인 보텍스가 있어요. 지붕 가운데 둥근 구멍을 통과한 물이 여러 층을 가로질러 지하로 떨어져요.",
+        "위쪽 숲에서 볼 때와 아래층에서 볼 때 물줄기의 모습이 달라요. 주얼은 출국 심사 전 일반 구역에 있어요."
+      ],
+      "look": "위에서는 물이 시작되는 지붕을, 아래에서는 물이 모이는 곳을 찾아보세요.",
+      "sourceKeys": [
+        "jewel",
+        "jeweldate"
+      ]
+    }
+  ],
+  "sources": {
+    "police": {
+      "name": "디지털개발정보부(MDDI)",
+      "url": "https://www.mddi.gov.sg/who-we-are/ohsps/"
+    },
+    "police1980": {
+      "name": "국가유산위원회(NHB) · 주빌리 워크",
+      "url": "https://www.roots.gov.sg/~/media/Roots/Files/jubilee-walk/nhb-jubilee-walk-booklet.pdf#page=35"
+    },
+    "hotel": {
+      "name": "CapitaLand · lyf Funan",
+      "url": "https://www.capitaland.com/en/find-a-property/global-property-listing/lodging/lyf-funan-singapore.html"
+    },
+    "funan": {
+      "name": "CapitaLand · 푸난 재개장 자료",
+      "url": "https://www.capitaland.com/content/dam/capitaland-newsroom/International/2019/dec/funan-marks-successful-launch-with-official-opening-ceremony/191227_Speech_Funan_Official_Opening_CMT_Chairman.pdf#page=1"
+    },
+    "river": {
+      "name": "국가유산위원회 · 싱가포르강 유산 산책",
+      "url": "https://www.roots.gov.sg/-/media/Roots/Files/singapore-river-walk/nhb_singpaore-river-walk_2018.pdf#page=17"
+    },
+    "clean": {
+      "name": "수자원청(PUB) · 싱가포르강 정화",
+      "url": "https://www.pub.gov.sg/-/media/PUB/PDF/Story-of-Singapore-River-Marina-Barrage.pdf#page=1"
+    },
+    "oldport": {
+      "name": "싱가포르 국립박물관 · 1819년 이전의 싱가포르",
+      "url": "https://www.nhb.gov.sg/nationalmuseum/-/media/nms2017/documents/school-programmes/teachers-hi-resource-unit-1-precolonial.pdf#page=4"
+    },
+    "indep": {
+      "name": "싱가포르 정부 SG101 · 독립 초기",
+      "url": "https://www.sg101.gov.sg/economy/surviving-our-independence/"
+    },
+    "war": {
+      "name": "싱가포르 정부 · 정치사 개요",
+      "url": "https://www.msf.gov.sg/docs/default-source/programmes-document/cedaw/singapore%27s-initial-cedaw-report-%28jan-2000%29_mcys-website.pdf#page=12"
+    },
+    "changi": {
+      "name": "창이공항그룹 · 공항 연혁",
+      "url": "https://www.changiairport.com/en/cai/about-us/our-story.html"
+    },
+    "jumbo": {
+      "name": "JUMBO Seafood · 브랜드 연혁",
+      "url": "https://www.jumboseafood.com.sg/en/jumbo-seafood-story"
+    },
+    "yakun": {
+      "name": "Ya Kun · 브랜드 연혁",
+      "url": "https://yakun.jp/history-en/"
+    },
+    "merlion": {
+      "name": "싱가포르관광청 · 머라이언 파크",
+      "url": "https://www.visitsingapore.com/ko_kr/neighbourhood/featured-neighbourhood/marina-bay/merlion-park/"
+    },
+    "bay": {
+      "name": "도시재개발청(URA) · 마리나베이",
+      "url": "https://www.ura.gov.sg/place-management/placemaking/marina-bay/"
+    },
+    "builder": {
+      "name": "쌍용건설 · 마리나 베이 샌즈 호텔 시공 기록",
+      "url": "https://www.ssyenc.com/en/business/masterpiece/marina-bay-sands-hotel"
+    },
+    "jubilee": {
+      "name": "국가유산위원회 · 주빌리 워크 안내",
+      "url": "https://isomer-user-content.by.gov.sg/98/10e47fd3-adb6-4544-a775-de5ee2b87e98/Media_Factsheet_Jubilee_Walk.pdf#page=3"
+    },
+    "fire": {
+      "name": "국가유산위원회 · 중앙소방서",
+      "url": "https://www.roots.gov.sg/~/media/Roots/Files/jubilee-walk/nhb-jubilee-walk-booklet.pdf#page=33"
+    },
+    "library": {
+      "name": "국립도서관위원회(NLB) · 중앙공공도서관",
+      "url": "https://www.nlb.gov.sg/main/main/-/media/NLBMedia/Documents/Visit-Us/Libraries/CLL/Central-Public-Library-Fact-Sheet.pdf#page=1"
+    },
+    "librarydate": {
+      "name": "국립도서관위원회 · 연혁",
+      "url": "https://eservice.nlb.gov.sg/assets/branches/pdfs/Library_Details_Central_Library.pdf#page=1"
+    },
+    "embu": {
+      "name": "만다린 오리엔탈 · 엠부",
+      "url": "https://www.mandarinoriental.com/ko-kr/singapore/marina-bay/dine/embu"
+    },
+    "barrage": {
+      "name": "수자원청 · 마리나 배리지",
+      "url": "https://www.pub.gov.sg/-/media/Images/Feature/Content-Pages/Resources/Publications/Pdfs/Bask-in-MB_2210.pdf#page=1"
+    },
+    "gallery": {
+      "name": "수자원청 · 지속가능 싱가포르 갤러리 교육자료",
+      "url": "https://www.pub.gov.sg/-/media/Images/Feature/Content-Pages/Public/Place-of-Interest/YG_PUB_v3.pdf#page=2"
+    },
+    "gardens": {
+      "name": "가든스 바이 더 베이 · 온실 안내",
+      "url": "https://www.gardensbythebay.com.sg/en/things-to-do/attractions.html"
+    },
+    "cloud": {
+      "name": "가든스 바이 더 베이 · 클라우드 포레스트",
+      "url": "https://www.gardensbythebay.com.sg/content/dam/gbb-2021/documents/venues/eBrochure_16092025.pdf#page=7"
+    },
+    "super": {
+      "name": "가든스 바이 더 베이 · 슈퍼트리 그로브",
+      "url": "https://www.gardensbythebay.com.sg/en/things-to-do/attractions/supertree-grove.html"
+    },
+    "solar": {
+      "name": "가든스 바이 더 베이 · 지속가능 설계",
+      "url": "https://www.gardensbythebay.com.sg/en/about-us/our-gardens-story/sustainability-efforts.html"
+    },
+    "lau": {
+      "name": "라우파삿 운영사 · 시장 연혁",
+      "url": "https://www.laupasat.sg/heritage-timeline/1880s-to-1890s/"
+    },
+    "hawker": {
+      "name": "유네스코 · 싱가포르 호커 문화",
+      "url": "https://ich.unesco.org/en/RL/hawker-culture-in-singapore-community-dining-and-culinary-practices-in-a-multicultural-urban-context-01568"
+    },
+    "little": {
+      "name": "국가유산위원회 · 리틀인디아 유산길",
+      "url": "https://www.roots.gov.sg/~/media/Roots/Files/little-india-heritage-trail/nhb_littleindia_trail-booklet.pdf#page=7"
+    },
+    "mustafa": {
+      "name": "국가유산위원회 · 무스타파 센터",
+      "url": "https://www.roots.gov.sg/-/media/Roots/Files/little-india-heritage-trail/nhb_littleindia-trail-booklet_2018.pdf?hash=2144B81D22C703DFEF5F153EAD36BBE0446D35D6&la=en#page=64"
+    },
+    "mosque": {
+      "name": "싱가포르 정부 SG101 · 술탄 모스크",
+      "url": "https://www.sg101.gov.sg/resources/archives/heritage-sultan-mosque/"
+    },
+    "haji": {
+      "name": "국가유산위원회 · 캄퐁글람 유산길",
+      "url": "https://www.roots.gov.sg/-/media/Roots/Files/kampong-glam-heritage-trail/kampongglamtrail3-brochure.ashx#page=17"
+    },
+    "haji2": {
+      "name": "싱가포르관광청 · 캄퐁글람 거리 안내",
+      "url": "https://www.roots.gov.sg/~/media/Roots/Files/heritage-and-hip-happenings/stbkampongglamtrail27_brochure.pdf#page=1"
+    },
+    "sentosa": {
+      "name": "센토사개발공사 · 섬의 연혁",
+      "url": "https://www.sentosa.gov.sg/who-we-are/overview/"
+    },
+    "express": {
+      "name": "센토사개발공사 · 연차보고서",
+      "url": "https://www.sentosa.gov.sg/files/resources/annual-reports/sentosa_ar_0607.pdf#page=32"
+    },
+    "fort": {
+      "name": "국가유산위원회 · 실로소 요새",
+      "url": "https://www.nhb.gov.sg/-/media/nhb/files/media/releases/2022/media-release--fort-siloso-gazetted-as-singapores-74th-national-monumentfinal-1.ashx#page=2"
+    },
+    "wings": {
+      "name": "센토사 · 윙즈 오브 타임",
+      "url": "https://www.sentosa.com.sg/en/things-to-do/attractions/wings-of-time/"
+    },
+    "zoo": {
+      "name": "만다이 · 싱가포르 동물원 개장 50주년",
+      "url": "https://www.mandai.com/en/about-mandai/media-centre/Singapore-Zoo-celebrates-its-golden-jubilee.html"
+    },
+    "riverpark": {
+      "name": "만다이 · 아마존 범람림",
+      "url": "https://www.mandai.com/en/river-wonders/animals-and-zones/amazon-flooded-forest.html"
+    },
+    "riverzone": {
+      "name": "만다이 · 리버 원더스 생태구역",
+      "url": "https://www.mandai.com/en/river-wonders/animals-and-zones.html"
+    },
+    "jewel": {
+      "name": "주얼 창이 · 레인 보텍스",
+      "url": "https://www.jewelchangiairport.com/en/attractions/rain-vortex.html"
+    },
+    "jeweldate": {
+      "name": "주얼 창이 · 2019년 개장 자료",
+      "url": "https://www.jewelchangiairport.com/content/dam/jca-project/media/MEDIA%20RELEASE%20Jewel%20Changi%20Airport%20Public%20Opening%20%2811%20April%29%20-%20FINAL.pdf#page=2"
+    },
+    "merlionmove": {
+      "name": "국가유산위원회 · 머라이언의 이전 기록",
+      "url": "https://www.roots.gov.sg/collection-landing/listing/1181273"
+    },
+    "flower": {
+      "name": "가든스 바이 더 베이 · 플라워 돔",
+      "url": "https://www.gardensbythebay.com.sg/en/things-to-do/attractions/flower-dome.html"
+    },
+    "mosque2": {
+      "name": "싱가포르 이슬람종교협의회 · 술탄 모스크",
+      "url": "https://www.muis.gov.sg/community/mosque/mosque-directory/sultan/"
+    }
+  },
+  "police": {
+    "id": "oldHillStreetPolice",
+    "label": "무지개 경찰서",
+    "officialName": "Old Hill Street Police Station",
+    "aliases": [
+      "무지개경찰서",
+      "무지개 경찰서",
+      "옛 힐 스트리트 경찰서",
+      "올드 힐 스트리트 경찰서",
+      "Old Hill Street Police Station"
+    ],
+    "address": "140 Hill Street, Singapore 179369",
+    "nearbyText": "숙소와 같은 힐 스트리트에 있어요. 1934년에 지은 옛 경찰서에서 무지개색 창문 927개를 만나 보세요.",
+    "hotelWalkingMap": "https://www.google.com/maps/dir/?api=1&origin=lyf+Funan+Singapore%2C+67+Hill+Street%2C+Singapore&destination=Old+Hill+Street+Police+Station%2C+140+Hill+Street%2C+Singapore+179369&travelmode=walking",
+    "publicPhotoPage": "https://www.mddi.gov.sg/who-we-are/ohsps/",
+    "familyPhotoNumbers": [
+      46,
+      47
+    ],
+    "storyId": "police-story",
+    "includeInSchedule": false,
+    "representativePhotoNumber": 46,
+    "officialPage": "https://www.mddi.gov.sg/who-we-are/ohsps/"
+  }
+}

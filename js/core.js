@@ -25,11 +25,21 @@ let testNow = null;
 if (TEST_HOST) { const q = new URLSearchParams(location.search).get("now"); if (q && !isNaN(Date.parse(q))) testNow = Date.parse(q); }
 const now = () => (testNow === null ? Date.now() : testNow);
 
-const EVENTS = T.timeline(D.plan, D.copy); // 시각이 있는 앵커(항공 네 시각 포함)
+/* PLAN: 지금 보여 줄 일정. ‘고른 경우에만’ 들어가는 행사(onlyIfChosen)는 가족이 직접 골랐을 때만 넣고,
+   그때만 쓰는 이동(skipWith)과 고르지 않았을 때의 직행 이동을 바꿔 끼워요. 고르면 setChoice가 다시 만들어요. */
+function buildPlan() {
+  const skip = new Set();
+  D.plan.forEach(d => d.stops.forEach(s => { if (s.onlyIfChosen && !resolve(s.place).chosen) skip.add(s.id); }));
+  return D.plan.map(d => ({ ...d, stops: d.stops.filter(s => !skip.has(s.id)),
+    legs: d.legs.filter(l => !skip.has(l.origin) && !skip.has(l.destination) && (!l.skipWith || skip.has(l.skipWith))) }));
+}
+let PLAN = buildPlan(), EVENTS = T.timeline(PLAN, D.copy); // 시각이 있는 앵커(항공 네 시각 포함)
 /* EV: 화면에 놓이는 모든 행사(시각 미정 경유지·항공 카드 포함) */
 const EV = Object.fromEntries(D.plan.flatMap((d, di) => d.stops.map((s, si) => [s.id, { ...s, day: di, index: si, note: s.note || "", time: s.time || "", when: s.when || "" }])));
-const LEGS = D.plan.flatMap((d, di) => d.legs.map(l => ({ ...l, id: (l.origin || l.from) + ">" + l.destination, day: di })));
-const LEG = Object.fromEntries(LEGS.map(l => [l.id, l]));
+const LEG = Object.fromEntries(D.plan.flatMap((d, di) => d.legs.map(l => { const id = (l.origin || l.from) + ">" + l.destination; return [id, { ...l, id, day: di }]; })));
+let LEGS = [];
+function rebuildPlan() { PLAN = buildPlan(); EVENTS = T.timeline(PLAN, D.copy); LEGS = PLAN.flatMap(d => d.legs.map(l => LEG[(l.origin || l.from) + ">" + l.destination])); }
+rebuildPlan();
 const CARD = Object.fromEntries(D.cards.map(c => [c.id, c]));
 
 /* ───────── 장소: 책 카드 + 지도·주소 정보 ───────── */
@@ -37,7 +47,7 @@ function place(id) {
   const c = CARD[id] || {}, m = D.places[id] || {};
   return { id, title: m.title || c.title || id, english: m.english || c.english || "", adult: c.adult || m.adult || "", child: c.child || m.child || "",
     category: c.category || m.category || "여행 일정", imageIds: c.imageIds || [], address: m.address || "", map: m.map || "", icon: m.icon || "place",
-    cover: m.cover || [], noMap: !!m.noMap, noRoute: !!m.noRoute, ramadan: !!m.ramadan, link: m.link || null, aliases: m.aliases || [], albums: m.albums || (CARD[id] ? ["stop:" + id] : []), searchOnly: !!m.searchOnly, hidden: !!m.hidden, isCard: !!CARD[id] || !!m.category };
+    cover: m.cover || [], phone: m.phone || "", branch: m.branch || "", noMap: !!m.noMap, noRoute: !!m.noRoute, ramadan: !!m.ramadan, link: m.link || null, aliases: m.aliases || [], albums: [...new Set([...(m.albums || (CARD[id] ? ["stop:" + id] : [])), "stop:" + id])], searchOnly: !!m.searchOnly, hidden: !!m.hidden, isCard: !!CARD[id] || !!m.category };
 }
 /* 고르는 자리(@dome·@park·@meal·@morning·@breakfast·@cruise)를 가족이 고른 장소로 바꿔요.
    - 기본값(default)이 있는 자리는 저장값이 없어도 그 장소를 써요(아침 식당 = 아난다 바반 95번 지점, 오전 선택 = 마리나 스퀘어 추천).
@@ -61,20 +71,21 @@ function eventView(e) {
   return { e, r, p, title: r.choiceKey && r.chosen && !r.keepTitle ? p.title : e.name, desc: (state.kid && copy.kid) || copy.adult || "", memo: copy.memo || "",
     question: copy.kid && copy.kid !== copy.adult ? copy.kid : "", note };
 }
-function setChoice(stateKey, id) { state.choice = { ...state.choice, [stateKey]: id }; store.set("choice", state.choice); }
+function setChoice(stateKey, id) { state.choice = { ...state.choice, [stateKey]: id }; store.set("choice", state.choice); rebuildPlan(); }
 
 /* ───────── 책 사진 78장: 앱 파일(photos/book)에 들어 있어요. 가져오기 없이 새 휴대폰에서도 바로 보여요. ───────── */
 const FAM = Object.fromEntries(D.fam.map(r => [r.id, r]));
-const famUrl = id => "photos/book/" + id + ".webp";
+const famUrl = id => (FAM[id] && FAM[id].file) || "photos/book/" + id + ".webp";
 /* targets: "stop:카드ID" 또는 "id=사진ID" */
 function famRows(targets) {
   const seen = new Set();
-  return D.fam.filter(r => (targets.includes("id=" + r.id) || r.targets.some(t => targets.includes(t))) && !seen.has(r.id) && seen.add(r.id));
+  return D.fam.filter(r => !r.hide && (targets.includes("id=" + r.id) || r.targets.some(t => targets.includes(t))) && !seen.has(r.id) && seen.add(r.id));
 }
 
 /* 대표 사진: ① 웹 사진(출발편=싱가포르항공, 도착·합류=창이공항 등) ② 책 사진 ③ 없으면 선 아이콘 */
 function cover(placeId) {
   const p = place(placeId), m = D.places[placeId] || {}, w = D.web[m.web || placeId];
+  if (m.famCover && FAM[m.famCover]) return { src: famUrl(m.famCover), caption: FAM[m.famCover].caption, fam: m.famCover, tag: m.coverTag || "" };
   const id = (m.cover ? p.cover : p.imageIds)[0];
   if (w && !(m.preferBook && id)) return { src: w.file, caption: w.caption, web: w };
   if (id) return { src: famUrl(id), caption: FAM[id].caption, fam: id };

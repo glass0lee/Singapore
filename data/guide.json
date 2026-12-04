@@ -1,0 +1,187 @@
+{
+  "_comment": "2026-12-05 최종 수정지시서 2절(싱가포르 소개)·‘숙소에서 여는 푸난몰 안내’. 화면 문구는 지시서 원문 그대로예요.",
+  "intro": {
+    "title": "싱가포르 소개",
+    "lead": "국기·말·시차·역사·독립기념일을 한 화면에서 봐요.",
+    "basics": "싱가포르에서는 한국보다 한 시간 느려요. 한국이 오전 9시면 싱가포르는 오전 8시예요. 영어·말레이어·표준중국어·타밀어가 공용어예요.",
+    "basicsSource": [
+      "대한민국 외교부 국가 정보",
+      "https://www.mofa.go.kr/www/nation/m_3458/view.do?seq=25"
+    ],
+    "flagTitle": "싱가포르 국기",
+    "flag": "위쪽은 빨강, 아래쪽은 흰색이에요. 왼쪽 위에는 흰 초승달과 별 다섯 개가 있어요. 빨강은 사람들 사이의 우애와 평등을, 흰색은 순수함과 덕을 뜻해요. 초승달은 성장하는 젊은 나라를, 별 다섯 개는 민주주의·평화·진보·정의·평등을 나타내요. 이 국기는 1959년 처음 공개됐고, 1965년 독립하면서 독립국 싱가포르의 국기가 됐어요.",
+    "flagAlt": "위는 빨강, 아래는 흰색이며 왼쪽 위에 흰 초승달과 별 다섯 개가 있는 싱가포르 국기",
+    "flagLook": "국기에서 별 다섯 개를 찾아볼까요? 그 옆에는 어떤 모양이 있나요?",
+    "timelineTitle": "싱가포르가 걸어온 길",
+    "timeline": [
+      [
+        "14세기",
+        "오늘날 싱가포르강 주변에는 테마섹이라는 항구가 있었어요. 여러 지역의 상인이 이곳을 오갔어요."
+      ],
+      [
+        "1819년",
+        "영국 동인도회사가 현지 통치자들과 협정을 맺고 이곳에 무역 거점을 세웠어요."
+      ],
+      [
+        "1942~1945년",
+        "제2차 세계대전 중 싱가포르는 일본의 점령을 겪었어요."
+      ],
+      [
+        "1959년",
+        "싱가포르가 자치정부를 세웠어요. 그해 지금의 국기가 처음 공개됐어요."
+      ],
+      [
+        "1963년",
+        "싱가포르가 말레이시아 연방에 합류했어요."
+      ],
+      [
+        "1965년 8월 9일",
+        "말레이시아에서 분리되어 독립국이 됐어요. 지금도 8월 9일을 국경일로 기념해요."
+      ]
+    ],
+    "revisit": "첫날 리버크루즈에서 보는 싱가포르강은 14세기 항구 도시의 사람들이 살고 물건을 거래하던 강이에요.",
+    "revisitPlaces": [
+      [
+        "리버크루즈",
+        "cruise"
+      ],
+      [
+        "마리나베이 수변",
+        "waterfront"
+      ],
+      [
+        "마리나 배리지",
+        "gallery"
+      ],
+      [
+        "술탄 모스크",
+        "arab"
+      ]
+    ],
+    "sources": [
+      [
+        "싱가포르 정부 · 국기 소개 SG101",
+        "https://www.sg101.gov.sg/resources/archives/til-unveiling-of-the-singapore-flag/"
+      ],
+      [
+        "문화공동체청 · 국가 상징 안내",
+        "https://www.mccy.gov.sg/-/media/Our-Symbols-Our-Spirit-Our-Singapore.pdf"
+      ],
+      [
+        "국가유산위원회 · Singapore River Walk",
+        "https://www.roots.gov.sg/~/media/Roots/Files/singapore-river-walk/nhb_sgrw-booklet-%282017%29.pdf"
+      ],
+      [
+        "싱가포르 역사",
+        "https://sg75.pa.gov.sg/the-singapore-story/"
+      ],
+      [
+        "SG101 주요 사건",
+        "https://www.sg101.gov.sg/resources/defining-moments/"
+      ]
+    ],
+    "flagFile": "photos/guide/flag-singapore.svg",
+    "flagCredit": [
+      "위키미디어 공용 · Flag of Singapore.svg (공공 영역, 정부 공식 도안을 옮긴 파일 · 3:2 비율 그대로)",
+      "https://commons.wikimedia.org/wiki/File:Flag_of_Singapore.svg"
+    ]
+  },
+  "funan": {
+    "lead": "숙소 로비는 4층이에요. 아침은 지하 2층 야쿤, 장보기는 지하 1층 페어프라이스가 편해요.",
+    "checked": "운영시간과 층·호수는 2026년 12월 4일 공식 안내 기준이에요.",
+    "inside": [
+      {
+        "id": "yakun",
+        "where": "푸난몰 안 · 아침",
+        "unit": "야쿤 카야 토스트 B2-06",
+        "text": "매일 08:00~21:00예요. 토요일에는 문을 여는 8시에 카야 토스트로 아침을 먹어요.",
+        "source": [
+          "야쿤 공식 지점 목록",
+          "https://app.yakun.com/find-us"
+        ]
+      },
+      {
+        "id": "fairFunan",
+        "where": "푸난몰 안 · 장보기",
+        "unit": "페어프라이스 파이니스트 B1-10",
+        "text": "10:00~22:00예요. 숙소에 들어가기 전에 물과 과일, 간식을 사기 좋아요.",
+        "source": [
+          "푸난몰 · 페어프라이스 파이니스트",
+          "https://www.capitaland.com/sg/malls/funan/en/stores/fairprice-finest.html"
+        ]
+      },
+      {
+        "id": "green",
+        "where": "푸난몰 안 · 소품",
+        "unit": "더 그린 컬렉티브 2층 02-18",
+        "text": "싱가포르의 여러 브랜드가 모인 가게예요. 선물할 생활소품을 한자리에서 골라 보세요.",
+        "source": [
+          "푸난몰 공식 매장 안내",
+          "https://www.capitaland.com/sg/malls/funan/en/stores/the-green-collective.html"
+        ],
+        "online": [
+          "푸난점 매장 사진 보기",
+          "https://augustsociety.com/blogs/blog/the-green-collective-funan-sustainable-lifestyle-store"
+        ]
+      },
+      {
+        "id": "roof",
+        "where": "푸난몰 안 · 산책",
+        "unit": "루프 가든 R층 · 로비 B",
+        "text": "저녁에 바람을 쐬고 싶으면 로비 B에서 올라가세요. 매일 10:00~22:00예요.",
+        "source": [
+          "푸난몰 시설 안내",
+          "https://www.capitalandinvest.com/sg/malls/funan/en/concierge.html"
+        ],
+        "online": [
+          "잔디정원 사진 보기",
+          "https://www.skygardensg.com/gardens/funan"
+        ]
+      },
+      {
+        "id": "farm",
+        "where": "정원 · 함께 보기",
+        "unit": "어번 팜 7층 · 로비 A",
+        "text": "옥상 농장을 보려면 로비 A에서 7층으로 올라가세요. 매일 10:00~22:00예요.",
+        "source": [
+          "푸난몰 시설 안내",
+          "https://www.capitalandinvest.com/sg/malls/funan/en/concierge.html"
+        ],
+        "online": [
+          "농장 운영사 사진 더 보기",
+          "https://www.ediblegardencity.com/key-projects-1/funan"
+        ]
+      }
+    ],
+    "outside": [
+      {
+        "id": "bakery",
+        "where": "푸난몰 밖 · 근처 베이커리",
+        "unit": "티옹바루 베이커리 래플스 시티 B1-11",
+        "text": "빵을 사고 싶으면 래플스 시티 지하 1층으로 가세요. 주말은 08:00부터예요.",
+        "source": [
+          "티옹바루 베이커리 공식 지점",
+          "https://tiongbahrubakery.com/pages/locations"
+        ],
+        "history": "푸난몰 4층 04-22~25의 티옹바루 베이커리는 2025년 6월 22일 영업을 마쳤어요."
+      }
+    ],
+    "nearby": [
+      {
+        "id": "oldHillStreetPolice",
+        "text": "숙소와 같은 힐 스트리트에 있어요. 1934년에 지은 옛 경찰서에서 무지개색 창문 927개를 만나 보세요.",
+        "walk": "https://www.google.com/maps/dir/?api=1&origin=lyf+Funan+Singapore%2C+67+Hill+Street%2C+Singapore&destination=Old+Hill+Street+Police+Station%2C+140+Hill+Street%2C+Singapore+179369&travelmode=walking"
+      }
+    ],
+    "historySources": [
+      [
+        "옛 쇼핑몰 층별 목록",
+        "https://www.capitaland.com/content/dam/capitaland-sites/singapore/shop/malls/group-marcom/cnyopeninghours2020/funan-cny-opening-hours.pdf"
+      ],
+      [
+        "브랜드 폐점 발표를 인용한 보도",
+        "https://mothership.sg/2025/06/tiong-bahru-bakery-closing-funan-outlet-on-jun-22/"
+      ]
+    ]
+  }
+}

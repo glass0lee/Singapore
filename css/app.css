@@ -276,3 +276,73 @@ button.stop[data-journal-sticker]::after{content:"";position:absolute;right:-.35
 
 /* 메뉴 예시 표시 (아침 식당 대표사진) */
 .hero-tag{position:absolute;left:.6rem;top:.6rem;z-index:2;background:#fffdf6eb;color:var(--ink);border-radius:999px;padding:.2rem .7rem;font-size:.85rem;font-weight:750;box-shadow:0 1px 4px #0003}
+
+/* ───── 2026-12-05 최종 수정: 하단 메뉴 · 기초회화 · 소개 · 지도 · 푸난몰 · 마사지 ───── */
+/* 하단 메뉴 하나를 상세 화면(dialog) 안 맨 아래로 옮겨요 — 본문만 스크롤돼요 */
+#sheet #nav{position:static;transform:none;width:100%;max-width:none;flex:0 0 auto}
+#nav span{word-break:break-all;line-height:1.15}
+html.big #nav button{font-size:.78rem;min-height:3.6rem}html.big #nav svg{width:1.4rem;height:1.4rem}
+.hotel-name{all:unset;cursor:pointer;font-weight:800;display:flex;align-items:center;min-height:44px}.hotel-name:focus-visible{outline:3px solid var(--cobalt)}
+.hotel-guide{display:inline-flex;align-items:center;font-weight:800}
+.dayhead{display:flex;justify-content:space-between;align-items:center;gap:.4rem .6rem;flex-wrap:wrap;margin:.2rem .1rem .6rem}
+.dayhead h3{font-size:1.15rem;margin:0;letter-spacing:-.03em}.dayhead small{color:var(--muted);font-weight:650}
+.mapbtn{display:inline-flex;align-items:center;gap:.35rem;padding:.4rem .8rem;border:1.5px solid var(--cobalt);color:var(--cobalt);background:#fff;border-radius:10px;font-weight:800}
+.mapbtn svg,.btn svg{width:1.2rem;height:1.2rem;flex:0 0 auto}
+html.stack .dayhead{flex-direction:column;align-items:flex-start}
+/* 장소 탭 맨 위 ‘싱가포르 소개’ */
+.introcard{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.75rem;align-items:center;width:100%;margin:.2rem 0 .8rem;padding:.75rem;background:#fff;border:2px solid var(--cobalt);border-radius:14px;text-align:left;box-shadow:0 2px 0 var(--lemon)}
+.introcard img{width:5.4rem;height:auto;aspect-ratio:3/2;border:1px solid var(--line)}.introcard b{display:block;font-size:1.2rem}.introcard small{display:block;color:var(--muted);font-size:.9rem;line-height:1.35}.introcard i{font-style:normal;font-size:1.5rem;color:var(--cobalt)}
+.intro section,.stories .story{margin:.9rem 0}.intro h3,.story h3{font-size:1.08rem;margin:.2rem 0 .4rem}
+.flag{margin:.3rem 0 .6rem}.flag img{display:block;width:min(100%,18rem);height:auto;aspect-ratio:3/2;border:1px solid var(--line)}.flag figcaption{font-size:.78rem;color:var(--muted);margin-top:.25rem}
+.timeline{list-style:none;padding:0;margin:0;border-left:3px solid var(--lemon);padding-left:.8rem}.timeline li{margin:.45rem 0}.timeline b{display:block;color:var(--cobalt)}
+.look{background:var(--lemon-soft);border-radius:10px;padding:.5rem .7rem}.look b{margin-right:.3rem}
+.story-head{font-size:1.15rem;margin:1rem 0 .2rem;color:var(--cobalt)}
+.stories .story{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:.7rem .8rem}
+/* 기초회화: 한국어 뜻 → 영어 → 읽기 */
+.talk-cats .chip{font-size:1rem;padding:.45rem .9rem}
+.phrases{display:grid;gap:.45rem;margin:.4rem 0 .6rem}
+.phrase{display:block;width:100%;min-height:44px;padding:.6rem .8rem;background:#fff;border:1.5px solid var(--cobalt);border-radius:12px;text-align:left}
+.phrase b{display:block;font-size:1.08rem;line-height:1.35}.phrase span[lang]{display:block;color:var(--cobalt);font-weight:700;margin-top:.15rem}.phrase small{display:block;color:var(--muted);font-size:.85rem;margin-top:.1rem}
+.phrase-pick .pick-row{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.45rem}.pick-variant{font-weight:800;font-size:1rem;border-color:var(--cobalt);color:var(--cobalt)}
+.talk-group{font-size:1.05rem;margin:1rem 0 .3rem}
+.bigsay .say-en{font-size:2.2rem;line-height:1.25;font-weight:800;margin:1rem 0 .8rem;overflow-wrap:break-word;word-break:normal}
+.bigsay .say-ko{font-size:1.3rem;font-weight:800;margin:.2rem 0}.bigsay .say-read{font-size:1.1rem;color:var(--muted);margin:.2rem 0 1rem}
+.acts.center{justify-content:center}
+.inflight .checks{list-style:none;padding:0}.inflight .checks li{margin:.5rem 0;padding:.55rem .65rem;background:#fff;border:1px solid var(--line);border-radius:10px}
+.inflight .checks label{display:flex;gap:.5rem;align-items:flex-start}.inflight .checks input{width:1.3rem;height:1.3rem;margin-top:.15rem;flex:0 0 auto}
+.svc{margin:.6rem 0;padding:.55rem .7rem;background:#fff;border-radius:10px;border:1px solid var(--line)}.svc p{margin:.25rem 0}
+/* 설정 맨 위 바우처 */
+.setwallet{grid-template-columns:auto minmax(0,1fr) auto;border:2px solid var(--cobalt);box-shadow:0 2px 0 var(--lemon)}
+.setwallet .slot-ic svg{width:2rem;height:2rem;color:var(--cobalt)}.setwallet b{display:block;font-size:1.15rem}.setwallet b small{display:block;font-weight:600;font-size:.88rem;color:var(--muted);margin-top:.15rem}.setwallet i{grid-row:auto;grid-column:auto}
+/* 마사지 */
+.branch{display:grid;grid-template-columns:minmax(0,1fr) auto;width:100%;gap:.1rem .5rem;padding:.6rem .75rem;margin:.4rem 0;background:#fff;border:1.5px solid var(--line);border-radius:12px;text-align:left}
+.branch b{font-size:1.05rem}.branch small,.branch span{grid-column:1;color:var(--muted);font-size:.88rem}.branch span{color:var(--ink);font-weight:700}.branch i{grid-row:1/4;grid-column:2;font-style:normal;color:var(--cobalt);font-size:1.4rem;align-self:center}
+.course{background:#fff;border:1px solid var(--line);border-radius:10px;padding:.5rem .65rem;margin:.45rem 0}
+.course summary{cursor:pointer;list-style:none}.course summary b{display:block;font-size:1.02rem}.course summary span{display:block;color:var(--muted);font-size:.88rem}.course summary em{display:block;font-style:normal;font-weight:800;color:var(--cobalt)}
+.prices{list-style:none;padding:0;margin:.4rem 0}.prices li{display:grid;grid-template-columns:4.2rem minmax(0,1fr);gap:0 .5rem;padding:.3rem 0;border-top:1px dashed var(--line)}.prices li span{font-weight:800}.prices li small{grid-column:2;color:var(--muted)}
+/* 푸난몰 안내 */
+.funan-guide .hotel{margin:.4rem 0}.funan-list{list-style:none;padding:0;margin:.3rem 0}
+.funan-item{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:.6rem .7rem;margin:.45rem 0}.funan-item p{margin:.35rem 0}
+.fi-head{display:flex;gap:.6rem;align-items:center}.fi-head img{width:5.5rem;height:4.1rem;object-fit:cover;border-radius:8px;flex:0 0 auto}.fi-head small{display:block;color:var(--muted);font-size:.82rem}.fi-head b{display:block}
+/* 날짜별 동선지도 */
+.daymap .map-head small{color:var(--cobalt);font-weight:800}.daymap .map-head h2{margin:.1rem 0}.daymap .map-head p{margin:.2rem 0 .4rem}
+.map-choice{display:flex;justify-content:space-between;align-items:center;gap:.4rem;flex-wrap:wrap;background:var(--lemon-soft);border-radius:10px;padding:.45rem .6rem;margin:.4rem 0}
+.mapbox{border:1.5px solid var(--line);border-radius:12px;overflow:hidden;margin:.5rem 0;background:#f6f4ec}
+#dayMap{height:min(56vh,30rem);min-height:16rem;background:#f6f4ec}
+html.stack #dayMap{height:min(50vh,26rem)}
+.legend{display:flex;flex-wrap:wrap;gap:.3rem .8rem;font-size:.82rem;color:var(--muted);align-items:center}
+.lg{display:inline-block;width:.9rem;height:.9rem;border-radius:50%;vertical-align:-.1rem;margin-right:.25rem;border:2px solid #fff;box-shadow:0 0 0 1px #8890a0}.lg.route{background:#203eb7}.lg.near{background:#ffd447}
+.lg-line{display:inline-block;width:1.4rem;border-top:3px dashed #304cb2;vertical-align:.2rem;margin-right:.25rem}.lg-hotel svg{vertical-align:-.25rem;margin-right:.2rem}
+.pin{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#203eb7;color:#fff;font:800 15px/1 var(--sans);border:2.5px solid #fff;box-shadow:0 1px 4px #0006;position:relative}
+.pin.opt{width:22px;height:22px;background:#ffd447;color:#1b2a48;font-size:12px}.pin i{position:absolute;right:-7px;top:-7px;background:#1b2a48;color:#fff;border-radius:999px;font:700 10px/1 var(--sans);padding:2px 4px;font-style:normal}
+.hotel-symbol svg{filter:drop-shadow(0 1px 2px #0007)}
+.maplist{display:grid;gap:.3rem}
+.maprow{display:flex;gap:.55rem;align-items:center;width:100%;min-height:44px;padding:.35rem .55rem;background:#fff;border:1px solid var(--line);border-radius:10px;text-align:left;font-weight:700}
+.maprow .num{display:grid;place-items:center;flex:0 0 auto;width:1.8rem;height:1.8rem;border-radius:50%;background:#203eb7;color:#fff;font-weight:800}.maprow .num.dot{background:#ffd447;color:#1b2a48}
+.maprow.pending{background:#f4f1e6;color:var(--muted)}.maprow.pending .num{background:#8a8f9c}
+.mapsel{background:#fff;border:2px solid var(--cobalt);border-radius:12px;padding:.6rem .7rem;margin:.5rem 0}.mapsel p{margin:.25rem 0}
+.pin-group b{display:block;margin-bottom:.3rem}.pin-group .maprow{min-height:38px}
+.hotel-popup b,.hotel-popup small{display:block}.hotel-popup .chip{margin-top:.4rem}
+.credits{font-size:.78rem;color:var(--muted)}
+.leaflet-container{font-family:var(--sans)}.leaflet-control-zoom a{width:36px!important;height:36px!important;line-height:36px!important;font-size:20px!important}
+@media (min-width:700px){#dayMap{height:min(60vh,34rem)}}

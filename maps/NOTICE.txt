@@ -1,0 +1,7 @@
+© OpenStreetMap contributors. OpenStreetMap-derived features and the extracted base and location geometry are made available under the Open Database License 1.0.
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+Singapore extract: https://download.bbbike.org/osm/bbbike/Singapore/
+Additional address lookup: https://github.com/xkjyeah/singapore-postal-codes
+Individual references are included in route-data.ko.json. Some positions represent buildings, streets or entrance areas, not exact indoor seats or shops. The order lines do not provide walking or driving directions.
+Maps run locally without remote tiles. External directions links require a connection. Leaflet licensing information is in vendor/leaflet-copyright.txt.

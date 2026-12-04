@@ -11,6 +11,7 @@ J = lambda n: json.loads((root / "data" / n).read_text(encoding="utf-8"))
 WEB_OK = sorted(json.loads((root / "data" / "web-photo-sources.json").read_text(encoding="utf-8")))
 
 plan, cards, fam = J("singapore-plan.json"), J("book-cards.json"), J("family-photo-links.json")
+fam = fam + J("family-photos.json")["photos"]  # 2026-12-05 업로드 50장·공개 자료(파일 경로는 각 행의 file)
 places, copy, food, web = J("places.json"), J("stop-copy.json"), J("food.json"), J("web-photo-sources.json")
 copy.pop("_comment", None); food.pop("_comment", None); places.pop("_comment", None)
 
@@ -62,7 +63,20 @@ for c in cards:
     for i in c.get("imageIds", []):
         if i not in fam_ids: errors.append(f"카드 {c['id']}: 사진 {i}가 연결표에 없어요")
 for r in fam:
-    if not (root / "photos" / "book" / f"{r['id']}.webp").exists(): errors.append(f"책 사진 {r['id']}: 파일이 없어요")
+    if not (root / (r.get("file") or f"photos/book/{r['id']}.webp")).exists(): errors.append(f"사진 {r['id']}: 파일이 없어요")
+for pid, p in places["places"].items():
+    if p.get("famCover") and p["famCover"] not in fam_ids: errors.append(f"{pid}: 대표 사진 {p['famCover']}가 없어요")
+phr, air = J("phrasebook.json"), J("inflight.json")
+air_ids = {c["id"] for c in air["cards"]}
+for cat in phr["categories"]:
+    for pid in cat["ids"]:
+        if pid not in phr["phrases"] and pid not in air_ids: errors.append(f"회화 {cat['label']}: 문장 {pid}가 없어요")
+if len(air["cards"]) != 18 or sum(len(c["variants"]) for c in air["cards"]) != 21: errors.append("기내 카드는 18개·21문장이어야 해요")
+stories = J("place-stories.json")
+for st in stories["stories"]:
+    for k in st.get("sourceKeys", []):
+        if k not in stories["sources"]: errors.append(f"이야기 {st['id']}: 출처 {k}가 없어요")
+route = J("route-data.json")
 waiting = []
 for pid, p in places["places"].items():
     if p.get("web") and p["web"] not in WEB_OK: waiting.append(f"{pid}→{p['web']}")  # 사진이 들어오기 전에는 선 아이콘으로 보여요
@@ -80,9 +94,10 @@ data = {
     "trip": "singapore-family-2027-02-26",
     "plan": plan,
     "cards": [{k: v for k, v in c.items() if k != "sourceFiles"} for c in cards],
-    "fam": [{k: r[k] for k in ("id", "targets", "caption", "width", "height", "attribution") if k in r} for r in fam],
+    "fam": [{k: r[k] for k in ("id", "targets", "caption", "width", "height", "attribution", "file", "origin", "small", "hide", "no") if k in r} for r in fam],
     "web": {k: {**web[k], "file": f"photos/web/{k}.webp"} for k in WEB_OK},
     "copy": copy, "food": food, "fieldNotes": J("field-notes.json"), "research": research["notes"], "sources": research["sources"], "art": art, **places,
+    "phr": phr, "air": air, "stories": stories, "massage": J("massage-prices.json"), "guide": J("guide.json"), "route": route,
 }
 out = "/* tools/build-data.py가 만든 파일이에요. 직접 고치지 말고 data/*.json을 고친 뒤 다시 만드세요. */\nwindow.SG=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n"
 (root / "js" / "data.js").write_text(out, encoding="utf-8")

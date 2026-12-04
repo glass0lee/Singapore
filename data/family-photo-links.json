@@ -97,9 +97,9 @@
     ],
     "caption": "코피 주문표 · 우유와 설탕 조합",
     "type": "image/webp",
-    "width": 900,
-    "height": 707,
-    "sha256": "2130ce5f2af1d787672970937234eb7275338a9ce5fc9dfd842e959ddda9a644"
+    "width": 1600,
+    "height": 1240,
+    "sha256": "ebcc86f4a99c98aab8f17e671292de1c39c7fac462e1cfabb5214f8d35532f44"
   },
   {
     "id": "b22-yakunstore",
@@ -129,7 +129,7 @@
     "targets": [
       "stop:drinks"
     ],
-    "caption": "아이와 나눠 마실 수 있는 마일로",
+    "caption": "싱가포르에서 즐겨 마시는 초콜릿 맥아 음료, 마일로",
     "type": "image/webp",
     "width": 270,
     "height": 455,
@@ -141,11 +141,19 @@
       "stop:tarik",
       "stop:arab"
     ],
-    "caption": "타릭 가게와 골목 벽화",
+    "caption": "아랍 스트리트의 타릭 매장 입구 · 2024년 촬영",
     "type": "image/webp",
-    "width": 700,
-    "height": 480,
-    "sha256": "540d45d156e1533e15066eaab05f8902f83564b35538ee13d91041acc19f8c61"
+    "width": 1800,
+    "height": 1013,
+    "sha256": "8c50448192b87587391b36753776784602bdde081c1bd5c797321c756de6e79e",
+    "attribution": {
+      "page": "https://commons.wikimedia.org/wiki/File:Tarik_@_Muscat_Street_-_Singapore_(13_July_%2724).jpg",
+      "credit": "Firzafp",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "title": "Tarik @ Muscat Street - Singapore (13 July '24).jpg",
+      "changes": "가로 또는 긴 변을 1800px 이내로 축소하고 WebP로 변환"
+    }
   },
   {
     "id": "b23-chageecup",
@@ -517,10 +525,9 @@
   {
     "id": "b38-bakery",
     "targets": [
-      "stop:funan",
       "stop:snacks"
     ],
-    "caption": "티옹바루 베이커리의 빵과 음료 예시",
+    "caption": "빵과 음료 예시 · 촬영 매장 미확인",
     "type": "image/webp",
     "width": 900,
     "height": 613,
@@ -822,9 +829,9 @@
     ],
     "caption": "비보시티에서 비치역까지 모노레일 정거장",
     "type": "image/webp",
-    "width": 900,
-    "height": 140,
-    "sha256": "a2315cb68a74db28e1df482c492c394fe707002aba047f9d824fc40da76a0e85"
+    "width": 1600,
+    "height": 720,
+    "sha256": "7cbf2b4932117fe42d9e782a689ba18f1f9dd7c4bef31e0b9a9b9aad6c5d9a54"
   },
   {
     "id": "b59-siloso",

@@ -1,11 +1,11 @@
 /* tools/build-precache.py가 만든 파일이에요. 직접 고치지 마세요. */
 self.PRECACHE = {
- "version": "sg1-6c28376744",
+ "version": "sg1-1f25854108",
  "files": [
   {
    "path": "index.html",
-   "size": 1606,
-   "sha256": "a02e709de493b21f84d93b206e563bd0ccdd661ae6c85e9b3403fdeb83ae7389"
+   "size": 1642,
+   "sha256": "fbefc403adf2f0fc3d09ae074857971edb5112eedfd772fba5e80208be6cde0b"
   },
   {
    "path": "manifest.webmanifest",
@@ -14,8 +14,23 @@ self.PRECACHE = {
   },
   {
    "path": "css/app.css",
-   "size": 52129,
-   "sha256": "2eac8613daf0549d9eee55cbac40acc1d3499619d49ba373a050e3b5d5cb5c0a"
+   "size": 60955,
+   "sha256": "62d748bec4868361a3af9844abcf13e93a63d9f25ee086c391cb1bbd9ea3adf2"
+  },
+  {
+   "path": "css/leaflet.css",
+   "size": 10997,
+   "sha256": "fe858a97e41ff60c28f2998fec870377ed73217af91ddf5edbae3b7bedae57bb"
+  },
+  {
+   "path": "maps/NOTICE.txt",
+   "size": 765,
+   "sha256": "bce65fd2efb024e7254d231a3389fa430b16a29a9d9c05a8463af790d299b9d6"
+  },
+  {
+   "path": "maps/leaflet-copyright.txt",
+   "size": 4181,
+   "sha256": "dd4864d8fd6c7c1c984669492beed304b263d68b183c390e10159191d3ba6458"
   },
   {
    "path": "icons/merlion-v2-any-192.png",
@@ -39,18 +54,28 @@ self.PRECACHE = {
   },
   {
    "path": "js/app.js",
-   "size": 287158,
-   "sha256": "fb472a3f2d0b4e6b6573b30887a071ac65bda3942f23a817fef2891bb38dad03"
+   "size": 294249,
+   "sha256": "e6a8820907750b2757bb6e0e8e3c56fbe82d977390848eaf71a0230f98fcb74a"
   },
   {
    "path": "js/core.js",
-   "size": 15572,
-   "sha256": "b04706a5f724c27444f39ed9ad3e1a9360302623f33e7866f251afd6c2e6022d"
+   "size": 16720,
+   "sha256": "38ca141518740e729c75384ecc2a9b06cce8cb605ac9abecdf4e16e033497c36"
   },
   {
    "path": "js/data.js",
-   "size": 204449,
-   "sha256": "3e06ab7c17d6a38fe67a04d3db0afd3305a8410741e35e75ce1109c5685ee554"
+   "size": 299202,
+   "sha256": "913135e0246505c7c13ed008d273905ca8823f731cd52701d688bb2ffb46b89e"
+  },
+  {
+   "path": "js/guide.js",
+   "size": 29340,
+   "sha256": "fc3f637298caa8516623f770ebb856132473326c6e5d501c29c2e139616278c8"
+  },
+  {
+   "path": "js/map-base.js",
+   "size": 553683,
+   "sha256": "f9bd6f254237f2f2c0f720d7fd8f89bb3dbd29f71970406c93791e4c0ae7dd70"
   },
   {
    "path": "js/offline.js",
@@ -66,6 +91,11 @@ self.PRECACHE = {
    "path": "js/time.js",
    "size": 4936,
    "sha256": "93af8ce602cebe7bc4ccf513b641c41bd4bb71efe368d659b2486464f646c84f"
+  },
+  {
+   "path": "js/vendor/leaflet.js",
+   "size": 140948,
+   "sha256": "fecc3776a326a2453526d96aa8ca0fcad5be9c3e584bc8dcdee32269d37be556"
   },
   {
    "path": "photos/book/b09-mug.webp",
@@ -109,8 +139,8 @@ self.PRECACHE = {
   },
   {
    "path": "photos/book/b21-kopi.webp",
-   "size": 44880,
-   "sha256": "2130ce5f2af1d787672970937234eb7275338a9ce5fc9dfd842e959ddda9a644"
+   "size": 72478,
+   "sha256": "ebcc86f4a99c98aab8f17e671292de1c39c7fac462e1cfabb5214f8d35532f44"
   },
   {
    "path": "photos/book/b22-yakunstore.webp",
@@ -134,8 +164,8 @@ self.PRECACHE = {
   },
   {
    "path": "photos/book/b23-tarikhouse.webp",
-   "size": 65742,
-   "sha256": "540d45d156e1533e15066eaab05f8902f83564b35538ee13d91041acc19f8c61"
+   "size": 297036,
+   "sha256": "8c50448192b87587391b36753776784602bdde081c1bd5c797321c756de6e79e"
   },
   {
    "path": "photos/book/b23-teh.webp",
@@ -379,8 +409,8 @@ self.PRECACHE = {
   },
   {
    "path": "photos/book/b56-railmap.webp",
-   "size": 7540,
-   "sha256": "a2315cb68a74db28e1df482c492c394fe707002aba047f9d824fc40da76a0e85"
+   "size": 37618,
+   "sha256": "7cbf2b4932117fe42d9e782a689ba18f1f9dd7c4bef31e0b9a9b9aad6c5d9a54"
   },
   {
    "path": "photos/book/b56-train.webp",
@@ -456,6 +486,296 @@ self.PRECACHE = {
    "path": "photos/book/b65-pandarest.webp",
    "size": 18210,
    "sha256": "6f033c30947f15e489fec2758e549aab44a65110a54344ecbf5d019bd435e96d"
+  },
+  {
+   "path": "photos/extra/arab-street-lamps.webp",
+   "size": 490170,
+   "sha256": "e5796231df33e11581541b64798b90850a6f6b401fab999f28eeb320da4696b2"
+  },
+  {
+   "path": "photos/extra/funan-rooftop-view.webp",
+   "size": 240554,
+   "sha256": "b371a34f9a6f44f9bf26b574bad11183dd03bf5bf9a8df1eab5b5c5b110e5049"
+  },
+  {
+   "path": "photos/extra/funan-urban-farm-hydroponics.webp",
+   "size": 88720,
+   "sha256": "61a8e6a3bbe6058962b146d909531cfb8fd6c71e53e9201b15dce003f9aa7e0a"
+  },
+  {
+   "path": "photos/extra/funan-urban-farm.webp",
+   "size": 220254,
+   "sha256": "c6027c5c741a4336e2ea9355335d0c0934a14cf8fb184a81b01c1ea1b4489718"
+  },
+  {
+   "path": "photos/extra/haji-lane-street.webp",
+   "size": 356642,
+   "sha256": "332016e94093b066e77341bce469d2367700b9d37418be22cdf8e311c8b653b7"
+  },
+  {
+   "path": "photos/extra/library-alcove.webp",
+   "size": 199132,
+   "sha256": "179adec36e73c051c766587f0d85ca2aed5a2990f2d115b9ad0d4ff866721229"
+  },
+  {
+   "path": "photos/extra/library-building.webp",
+   "size": 314580,
+   "sha256": "926fd07bb621b01dabc46c10f15785c61a22b522a32e2de2bd5857d470c176c9"
+  },
+  {
+   "path": "photos/family/arab-mosque-day.webp",
+   "size": 52888,
+   "sha256": "d39627943d902d218d00a8ac93a484f0836bbfbd36dff6a1bb8b50a373020cee"
+  },
+  {
+   "path": "photos/family/arab-mosque-dusk.webp",
+   "size": 46328,
+   "sha256": "5ed68e14fe2ce5d2c79d5df79c2ffe0f7e2dd7ff1dc5e360b83adc85e8b27a3a"
+  },
+  {
+   "path": "photos/family/bakery-croissants.webp",
+   "size": 117012,
+   "sha256": "1f4ad256a0b4539ac57f285f1f2bf671b665fc16c6c7fc2fe0057c0f779df098"
+  },
+  {
+   "path": "photos/family/bakery-pastries.webp",
+   "size": 89944,
+   "sha256": "818a3e152d20151813a80e970237db91639144d07961779de40329e738bced1d"
+  },
+  {
+   "path": "photos/family/bengawan-display.webp",
+   "size": 260318,
+   "sha256": "ba04bfac080cdaab5525d701f657ff5becfd13fc4231fb0bf44ea1feababd57b"
+  },
+  {
+   "path": "photos/family/bengawan-shop.webp",
+   "size": 237236,
+   "sha256": "fca8e3974bae82f783618461ecdafb2710bc81703dc9eb2429922ea1f68119bf"
+  },
+  {
+   "path": "photos/family/blanco-front.webp",
+   "size": 224288,
+   "sha256": "c48b5fe47317a62bb5fa4518e33f40396c329c8fe92687c5c67aa7d005fadea4"
+  },
+  {
+   "path": "photos/family/blanco-order.webp",
+   "size": 215676,
+   "sha256": "06d5f8fc3d3c7f093168824d42c47f6654bbcbeb62bbb879092fcd5eb6ea16b2"
+  },
+  {
+   "path": "photos/family/blanco-prawn-mee.webp",
+   "size": 152592,
+   "sha256": "d3cf01fc6b0deec6622b6875f909b7109f9dd8dccd1f99781a53c6a28e24ed17"
+  },
+  {
+   "path": "photos/family/chilli-crab-sauce.webp",
+   "size": 47252,
+   "sha256": "7a0083dba00111f2fd3d8ac839e54882d2cfd15123d1f01920095d1bebab5cf4"
+  },
+  {
+   "path": "photos/family/fairprice-sign.webp",
+   "size": 278894,
+   "sha256": "f3eb1a3db03b9b501350f23f617b52b2951c34417898a63fff1d44cc3d4ddac1"
+  },
+  {
+   "path": "photos/family/haji-colour.webp",
+   "size": 49962,
+   "sha256": "d40d558a884afe7783cb18244cd4b6dc2e9c1f4b951e57fd8a25b0e24e4f0641"
+  },
+  {
+   "path": "photos/family/haji-shophouses.webp",
+   "size": 37724,
+   "sha256": "25751c5441712246bbbdc291e801c0801462fb23589516d65103f2c8e77e9d44"
+  },
+  {
+   "path": "photos/family/heytea-cup.webp",
+   "size": 26038,
+   "sha256": "d63ccdbb39ad8871f90806575be6b438ccf9d70ac62fe3787e833b89b29dae83"
+  },
+  {
+   "path": "photos/family/heytea-shop.webp",
+   "size": 44150,
+   "sha256": "3534c2236ab8a7a1d3f5b48fc9cd2cab62bdadb3f9dfe5d3be1fc3d6da60f927"
+  },
+  {
+   "path": "photos/family/irvins.webp",
+   "size": 197096,
+   "sha256": "5a4f09b97aabf01aa57fb3709493a228c6af3c6932bb067540ad839f7119670f"
+  },
+  {
+   "path": "photos/family/jacob-slides.webp",
+   "size": 259410,
+   "sha256": "8dfa8bf000166bcc023f476c9a2163bd4b196b8e9a553cccbb1ffe1b5ac0e9dd"
+  },
+  {
+   "path": "photos/family/jacob-waterplay.webp",
+   "size": 109970,
+   "sha256": "5c4e52d080c026b15ff40c1f2b82b2f345de96cffeaa1f7eee739423ba12bba9"
+  },
+  {
+   "path": "photos/family/kaya.webp",
+   "size": 125934,
+   "sha256": "ef5c74803be5b4fa92ce022391c116dc34c6bb45a5b290e55114dcc4846816e7"
+  },
+  {
+   "path": "photos/family/kopi-menu-reference.webp",
+   "size": 86702,
+   "sha256": "e7cf3f674527f51065b230a8c53d815e38252736ee9c05763701058ec4d789ef"
+  },
+  {
+   "path": "photos/family/library-coral.webp",
+   "size": 124236,
+   "sha256": "84d32a93dbf5871d8635d25abd3461e5c2bc80ce3fc5b1c64a860529ffcd4353"
+  },
+  {
+   "path": "photos/family/library-marine.webp",
+   "size": 86242,
+   "sha256": "02e72ad6b735f1b6cd37b66a01a3d479e87b3054a5701787201668a5e4136887"
+  },
+  {
+   "path": "photos/family/merlion-bay.webp",
+   "size": 29620,
+   "sha256": "5dfdafbabc0dc581f9fd5443829bd6c51adcad5e2de620db4cea11c1ba028ef3"
+  },
+  {
+   "path": "photos/family/merlion-night.webp",
+   "size": 48918,
+   "sha256": "a741f96ad3064b3079c52baf89b2554eafd6037ef07916917761de1d3e6f0e3d"
+  },
+  {
+   "path": "photos/family/merlion-photo-pose.webp",
+   "size": 32918,
+   "sha256": "d68249308274a5ae88c8cc86793be3625c70e9e52a877d3a9358a19863fb6b94"
+  },
+  {
+   "path": "photos/family/mustard-front.webp",
+   "size": 168258,
+   "sha256": "6082bdc4f9da01944e50637ad1469c0c064586a73771c8a8e68a02a9879b0e0b"
+  },
+  {
+   "path": "photos/family/mustard-meal.webp",
+   "size": 246078,
+   "sha256": "c08e30dace85678862b85c3c49e8ba9077707bf9bfc37a582482ac3ebbb2edb6"
+  },
+  {
+   "path": "photos/family/old-hill-police-day.webp",
+   "size": 118718,
+   "sha256": "c7a0afe1a8b066ae9c6512493f2a54cfd33490042f1bdbdbe9dca388e22ea6dc"
+  },
+  {
+   "path": "photos/family/old-hill-police-night.webp",
+   "size": 218690,
+   "sha256": "05a2b185e7eef8b673a1c7d5945270e3113aa13f16a7a3d194b4fd9b7c7b71cd"
+  },
+  {
+   "path": "photos/family/owl.webp",
+   "size": 24074,
+   "sha256": "b72cb693273c941af62e2a1d24c93f5d049b6b64aa631cab7268c8a77eed29f9"
+  },
+  {
+   "path": "photos/family/sentosa-coast-beach.webp",
+   "size": 35316,
+   "sha256": "1985a6c62f3e375b9048befa0aafe3510c65159a3a1a423ff1fba3b25dd26a55"
+  },
+  {
+   "path": "photos/family/sentosa-coast-islands.webp",
+   "size": 33546,
+   "sha256": "fa9f75348e9769bdf1b8e467b5594b224398e0259ef1174d5fe9435430258b31"
+  },
+  {
+   "path": "photos/family/sentosa-luge-carts.webp",
+   "size": 45644,
+   "sha256": "bef1a86d3bbb6354e63cc82b1fc095d690681dca970a4ed3ea2451ab22c05e6f"
+  },
+  {
+   "path": "photos/family/sentosa-luge-track.webp",
+   "size": 44250,
+   "sha256": "3dcb4184001df14fb531f6c3a92dfe6a54c59ab2a074838c02a05fcd32252a2c"
+  },
+  {
+   "path": "photos/family/skyhelix.webp",
+   "size": 130254,
+   "sha256": "4b2535dca4f42cddebf13b85a31ef8f9590d099258ec31d4ee8376e6500e49bd"
+  },
+  {
+   "path": "photos/family/supertree-show.webp",
+   "size": 49840,
+   "sha256": "0def81d27d8eb751c3242342e326671d274dc7a8f66a5ba515c84041bf26a38a"
+  },
+  {
+   "path": "photos/family/trapizza-front.webp",
+   "size": 206170,
+   "sha256": "226405b0cc0056cdbf54e50df459921fd9973e30b210681a2bc2dcc5456d3164"
+  },
+  {
+   "path": "photos/family/trapizza-pizza.webp",
+   "size": 136970,
+   "sha256": "0ee78ce4c5fb3010c84e42a697b23562daac5c6aaacfec2217a0d56be181beee"
+  },
+  {
+   "path": "photos/family/twg.webp",
+   "size": 43178,
+   "sha256": "51b5a1a00bff2f7f49f63c22051cadd52d04956c6ca733c903ee0b7e4198c62f"
+  },
+  {
+   "path": "photos/family/waterb-dusk.webp",
+   "size": 216640,
+   "sha256": "d30f23d5bceeb377da6e3253b3fe6500a98e49e220de5697af6ccefffc0eb755"
+  },
+  {
+   "path": "photos/family/waterb-merlion.webp",
+   "size": 192164,
+   "sha256": "74c7be85ccb024cc2a190195bf397d40224705ae44f785c65dcb2aea5557437f"
+  },
+  {
+   "path": "photos/family/waterb-quay.webp",
+   "size": 208636,
+   "sha256": "f525ee26dc1d39ff8f06c0fc0f24914814233055d894ddd84492c80390a063e2"
+  },
+  {
+   "path": "photos/family/wings-bird.webp",
+   "size": 26028,
+   "sha256": "0bde564e5b70bd6ba888514f5d9c7701d32c817ceb304db3bd1aacc0690e4f93"
+  },
+  {
+   "path": "photos/family/wings-lasers.webp",
+   "size": 27270,
+   "sha256": "20dc1467ff4af76c1a5886dc060e8931f28ba5caf469dcc812506e82663887ad"
+  },
+  {
+   "path": "photos/family/yakun-breakfast.webp",
+   "size": 80238,
+   "sha256": "7dff6675d2e953e7db4c0db8ac02a97201fdb7e4a81584cfc912d42b3ed9cd41"
+  },
+  {
+   "path": "photos/family/yakun-sign.webp",
+   "size": 111020,
+   "sha256": "c16f65934db01feed390c2013774d113179e1447ff03ce20cd9127093b4f8a41"
+  },
+  {
+   "path": "photos/family/yakun-toast.webp",
+   "size": 145084,
+   "sha256": "89bd8cf68cbff911b1b5c2446333696261f813d7c677703f5819675de22eb54a"
+  },
+  {
+   "path": "photos/family/yutopia-front.webp",
+   "size": 145362,
+   "sha256": "ce474d2afdbd2e0f6c972fd9bfcf31ac43250d88400006dd06d2e4a57f4f2b4e"
+  },
+  {
+   "path": "photos/family/yy-bun.webp",
+   "size": 30586,
+   "sha256": "c0649f3fb904f8c793fdaaec2e2e98a1b70c9e3cf2c5025107dbed9dc13425e7"
+  },
+  {
+   "path": "photos/family/yy-sign.webp",
+   "size": 128430,
+   "sha256": "7f0fe57b0df246cd0e842277a65651ab93423432eeeff0bc0454351d845f230d"
+  },
+  {
+   "path": "photos/guide/flag-singapore.svg",
+   "size": 591,
+   "sha256": "261a4507c08c834e8e335ae147bde951010d92ef05330ff39f0d0eb713d2f617"
   },
   {
    "path": "photos/web/arab.webp",

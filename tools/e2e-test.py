@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""브라우저 검수 — 2026-12-04 최종 수정지시서 8절 장면 1~10과 기존 기본 검증(시간대·바우처·오프라인·버튼·저장소).
+"""브라우저 검수 — 2026-12-04 지시서 8절 장면 1~10(2026-12-05 최종 수정에 맞게 고침)과 기존 기본 검증(시간대·바우처·오프라인·버튼·저장소).
 준비: 앱 폴더에서 `python3 -m http.server 8765 --bind 127.0.0.1`, Playwright + 크롬.
 사용: python3 tools/e2e-test.py [캡처 폴더] [조사표.md(선택: 표 3 대조용)]
 시각은 브라우저 시계 자체를 바꿔서 넣어요(실제 Date.now 경로). localhost 전용 ?now= 주소도 한 번 확인해요."""
@@ -97,24 +97,28 @@ async def main():
         u1, s1, t1 = await leg_url(pg, "d2-12>d2-02")
         check("3 토요일 오전", "수첩 머라이언 카드에 실제 사진, 푸난→머라이언 ‘도보 약 25분’", img[0] and "도보 약 25분" in lab0 and q(u0)["destination"] == "Merlion Park, Singapore" and q(u0)["travelmode"] == "walking", (img, lab0, u0))
         qq = q(u1)
-        check("3 토요일 오전", "머라이언→수변: 주빌리 브리지 경유 도보, 목적지 에스플러네이드(샌즈 호텔 아님)", qq.get("waypoints") == "Jubilee Bridge, Singapore" and qq["destination"].startswith("Esplanade") and qq["travelmode"] == "walking" and "Sands" not in u1 and len(s1) == 2 and all(x[1] for x in s1) and "주빌리" in s1[0][0], (qq, s1))
+        check("3 토요일 오전", "머라이언→더 숍스: 도보, 목적지 마리나 베이 샌즈 쇼핑몰, 임의 경유지 없음", "waypoints" not in qq and qq["destination"].startswith("The Shoppes at Marina Bay Sands") and qq["travelmode"] == "walking" and "더 숍스" in t1, (qq, t1))
         await ctx.close()
 
-        # ═══ 4. 오전 선택 ═══
+        # ═══ 4. 오전 선택(고른 경우에만 엠부 앞에) ═══
         ctx, pg = await page_at("2027-02-27T07:00:00+08:00"); await day(pg, 1)
-        t = await pg.inner_text("#ev-d2-03")
         rows = await pg.evaluate("[...document.querySelectorAll('#day-2 .stop')].map(b => b.dataset.id)")
-        check("4 오전 선택", "처음엔 마리나 스퀘어가 ‘선택 · 기본 추천’으로, 한 줄에만 보임", "마리나 스퀘어" in t and "선택 · 기본 추천" in t and rows.count("d2-03") == 1 and len(rows) == 12, (t, rows))
+        t2 = await row_title(pg, "d2-02"); d0, _, _ = await leg_url(pg, "d2-02>d2-04")
+        check("4 오전 선택", "새 설치: 오전 선택 장소가 자동으로 들어가지 않음(머라이언 → 더 숍스 → 엠부, 11개)", "d2-03" not in rows and len(rows) == 11 and t2 == "마리나 베이 샌즈 쇼핑몰 ‘더 숍스’" and q(d0)["origin"].startswith("The Shoppes") and "Mandarin Oriental" in q(d0)["destination"], (rows, t2, q(d0)))
         for opt, title, mapq in (("library", "중앙공공도서관", "Central Public Library"), ("fire", "센트럴 소방서", "Central Fire Station"), ("suntec", "선텍시티", "Suntec City"), ("marinamalls", "마리나 스퀘어", "Marina Square")):
-            await choose(pg, "@morning", "morning:" + opt)
+            await choose(pg, "@morning", "morning:" + opt); await day(pg, 1)
             a, _, _ = await leg_url(pg, "d2-02>d2-03"); b, _, _ = await leg_url(pg, "d2-03>d2-04")
+            n_direct = await pg.evaluate("document.querySelectorAll(\".via[data-id='d2-02>d2-04']\").length")
             others = [x for x in ("마리나 스퀘어", "중앙공공도서관", "센트럴 소방서", "선텍시티") if x != title and x in await pg.inner_text("#ev-d2-03 .album-caption")]
-            check("4 오전 선택", f"{title} 선택: 수변→{title}, {title}→엠부 경로가 함께 바뀜, 다른 후보는 줄에 안 나옴", q(a)["destination"].startswith(mapq) and q(b)["origin"].startswith(mapq) and q(b)["destination"].startswith("embu") and title in await row_title(pg, "d2-03") and not others, (q(a), q(b), others))
+            check("4 오전 선택", f"{title} 직접 선택: 더 숍스→{title}→엠부, 직행 버튼은 숨김", q(a)["origin"].startswith("The Shoppes") and q(a)["destination"].startswith(mapq) and q(b)["origin"].startswith(mapq) and "Mandarin Oriental" in q(b)["destination"] and not others and n_direct == 0, (q(a), q(b), others, n_direct))
             if opt == "library":
                 await pg.click(".stop[data-id='d2-03']"); txt = await pg.inner_text("#sheet"); await pg.click("#sheetClose")
                 check("4 오전 선택", "도서관 상세: 100 Victoria Street 지하 1층(B1), 해파리 영상·상어 턱뼈", "Basement 1" in txt and "지하 1층" in txt and "해파리" in txt and "상어 턱뼈" in txt, txt[:300])
-        await pg.click(".stop[data-id='d2-02']"); has = await pg.evaluate("[...document.querySelectorAll('#sheet a')].some(a => a.textContent.includes('엠부로 바로 길찾기') && a.href.includes('destination=embu'))"); await pg.click("#sheetClose")
-        check("4 오전 선택", "쉬거나 일찍 가는 가족용: 수변 상세에서 엠부 길찾기", has)
+        await choose(pg, "@morning", "morning:"); await day(pg, 1)
+        rows = await pg.evaluate("[...document.querySelectorAll('#day-2 .stop')].map(b => b.dataset.id)")
+        check("4 오전 선택", "선택 취소하면 원래대로(더 숍스 → 엠부 직행)", "d2-03" not in rows and await pg.evaluate("document.querySelectorAll(\".via[data-id='d2-02>d2-04']\").length") == 1, rows)
+        homes = await pg.inner_text("#content")
+        check("4 오전 선택", "옛 문구(샌즈 쪽으로 건너가지 않아요·주빌리 브리지 경유·09:30~10:00 수변 산책·10:00 마리나 스퀘어) 없음", not any(w in homes for w in ("샌즈 쪽으로 건너가지", "주빌리 브리지 경유", "09:30~10:00", "10:00 마리나")), homes[:200])
         await ctx.close()
 
         # ═══ 5. 엠부·휴식 ═══
@@ -132,12 +136,14 @@ async def main():
             ("2027-02-27T15:59:00+08:00", lambda h: h["state"] == "rest" and h["head"] == "16:00까지 휴식" and h["next"] == "d2-06", "토 15:59 → ‘16:00까지 휴식’"),
             ("2027-02-27T16:00:30+08:00", lambda h: h["state"] == "next" and h["next"] == "d2-06" and h["time"] == "16:30" and "차량" in h["text"] and "16:00 숙소 출발" in h["text"], "토 16:00 이후 → 휴식 대신 16:30 갤러리로 차량 이동 안내"),
             ("2027-02-27T16:30:00+08:00", lambda h: h["next"] == "d2-06" and "지금 시작" in h["text"] and "16:30~17:15 관람" in h["text"], "토 16:30 → 갤러리 관람 안내"),
-            ("2027-02-28T16:05:00+08:00", lambda h: h["state"] == "rest" and h["head"] == "16:30까지 휴식", "일 16:05 → 여전히 16:30까지 휴식")):
+            ("2027-02-28T15:59:00+08:00", lambda h: h["state"] == "rest" and h["head"] == "16:00까지 휴식" and h["next"] == "d3-07", "일 15:59 → ‘16:00까지 휴식’"),
+            ("2027-02-28T16:00:00+08:00", lambda h: h["state"] == "next" and h["next"] == "d3-07" and h["time"] == "16:00" and h["name"] == "비보시티로 출발", "일 16:00 → ‘비보시티로 출발’"),
+            ("2027-02-28T16:01:00+08:00", lambda h: h["next"] == "d3-08" and h["time"] == "17:10", "일 16:01 → 다음 예정 17:10 모노레일")):
             ctx, pg = await page_at(iso); h = await hero(pg); check("5 엠부·휴식", label, test(h), h); await ctx.close()
 
         # ═══ 6. 일요일 아침 ═══
         BF = {"ananda": ("아난다 바반 · 95번 지점", "Ananda Bhavan Vegetarian, 95 Syed Alwi Road"), "komala": ("코말라 빌라스", "Komala Vilas, 76 Serangoon Road"),
-              "bangalore": ("방갈로르 카페", "Bangalore Cafe, 79 Syed Alwi Road"), "azmi": ("아즈미", "Azmi Restaurant, 168 Serangoon Road")}
+              "bangalore": ("방갈로르 카페", "Bangalore Cafe, 79 Syed Alwi Road"), "azmi": ("아즈미", "Azmi Restaurant, 168 Serangoon Road"), "tekka": ("테카센터 · 1층 호커센터", "Tekka Centre")}
         async def breakfast_state(pg):
             h = await hero(pg); htag = await pg.evaluate("(document.querySelector('#hero .hero-tag')||{}).textContent || ''"); await day(pg, 2)
             note = await pg.evaluate("((document.querySelector('#ev-d3-13 .instant-note svg')||{}).getAttribute||(()=>'')).call(document.querySelector('#ev-d3-13 .instant-note svg'), 'aria-label') || ''")
@@ -156,11 +162,11 @@ async def main():
             await choose(pg, "@breakfast", "breakfast:" + k); s = await breakfast_state(pg)
             ok = (s["hero"][0] == title and s["hero"][1].startswith(mapq) and s["row"] == title and s["all"] == title and s["det"][0] == title and s["det"][1].endswith(title)
                   and s["first"][0].startswith("lyf Funan") and s["first"][1].startswith(mapq) and ("리프 푸난" in s["first"][2] and title in s["first"][2])
-                  and s["toM"][0].startswith(mapq) and s["toM"][1].startswith("Mustafa Centre") and not s["photo"][1] and "테카" not in s["cap"][0])
+                  and s["toM"][0].startswith(mapq) and s["toM"][1].startswith("Mustafa Centre") and (k == "tekka" or (not s["photo"][1] and "테카" not in s["cap"][0])))
             check("6 일요일 아침", f"{title}: 홈·수첩·전체·상세 이름, 숙소→식당·식당→무스타파 길찾기", ok, s)
-            want = f"photos/web/bf-{k}.webp"
+            want = "photos/book/b53-tekkahall.webp" if k == "tekka" else f"photos/web/bf-{k}.webp"
             pok = (s["heroImg"][0] == want and s["heroImg"][1] and s["photo"][0] == want and s["photo"][2] and s["allph"] == [want, True] and s["cap"][1] == want and s["cap"][2]
-                   and "사진 ·" in s["cap"][3] and ("메뉴 예시" in s["cap"][0] or title.split(" ·")[0] in s["cap"][0]) and s["photo"][3] == "prata")
+                   and ("사진 ·" in s["cap"][3] or k == "tekka") and ("메뉴 예시" in s["cap"][0] or title.split(" ·")[0] in s["cap"][0]) and s["photo"][3] == "prata")
             check("6 일요일 아침", f"{title}: 대표사진이 홈·수첩·전체 보기·상세에서 실제로 열리고 캡션·출처가 맞음, 프라타 스티커 유지", pok, (s["heroImg"], s["photo"], s["allph"], s["cap"]))
             ex = "메뉴 예시" in s["cap"][0]
             old = "예전 모습" in s["cap"][0]
@@ -187,7 +193,7 @@ async def main():
         check("7 일요일 오전", "08:30 실시간 카드: 10:00 소품 쇼핑 앞에 ‘아침 식사 후 무스타파 → 무스타파 쇼핑 후 술탄 모스크’ 순서와 길찾기", h["next"] == "d3-03" and len(seg) == 2 and "아침 식사 후" in seg[0] and "무스타파" in seg[0] and "무스타파 쇼핑 후" in seg[1] and "술탄 모스크" in seg[1] and "길찾기" in seg[0], seg)
         await pg.clock.set_fixed_time(datetime.datetime.fromisoformat("2027-02-28T10:30:00+08:00")); await pg.evaluate("tick()")
         seg2 = await pg.evaluate("[...document.querySelectorAll('#hero .segment li')].map(l => l.innerText.replace(/\\s+/g,' '))"); h2 = await hero(pg)
-        check("7 일요일 오전", "10:30 실시간 카드: 12:00 블랑코 앞에 10시대 로카메이드 → 11시 이후 유토피아", h2["next"] == "d3-15" and len(seg2) >= 2 and "10시대" in seg2[0] and "로카메이드" in seg2[0] and "11시 이후" in seg2[1] and "유토피아" in seg2[1], seg2)
+        check("7 일요일 오전", "10:30 실시간 카드: 12:00 블랑코 앞, 로카메이드 안내 없음", h2["next"] == "d3-15" and not any("로카" in x for x in seg2), seg2)
         await day(pg, 2)
         order = await pg.evaluate("[...document.querySelectorAll('#day-3 .stop')].map(b => b.dataset.id + ' ' + b.querySelector('time').textContent)")
         check("7 일요일 오전", "수첩 순서: 아침 08:00 → 무스타파(정식 일정) → 모스크 → 하지 레인 10:00 → 블랑코 12:00, 예전 09:15 모스크 없음",
@@ -195,11 +201,11 @@ async def main():
         u1, _, _ = await leg_url(pg, "d3-14>d3-02")
         check("7 일요일 오전", "무스타파→모스크 도보 버튼", q(u1)["origin"].startswith("Mustafa Centre") and q(u1)["destination"].startswith("Sultan Mosque") and q(u1)["travelmode"] == "walking", q(u1))
         opt = await pg.evaluate("({zam: [...document.querySelectorAll('#ev-d3-02 .optional button')].map(b => b.dataset.id), haji: [...document.querySelectorAll('#ev-d3-03 .optional button')].map(b => b.dataset.id + ':' + b.textContent)})")
-        check("7 일요일 오전", "잠잠은 모스크 아래, 로카메이드(10시대)·유토피아(11시 이후)·타릭은 하지 레인 아래", opt["zam"] == ["zam"] and opt["haji"] == ["loka:10시대 · 로카메이드", "yutopia:11시 이후 · 유토피아", "tarik:타릭 · 캄퐁글람 벽화"], opt)
+        check("7 일요일 오전", "잠잠은 모스크 아래, 유토피아·타릭은 하지 레인 아래(로카메이드 삭제)", opt["zam"] == ["zam"] and [x.split(":")[0] for x in opt["haji"]] == ["yutopia", "tarik"], opt)
         maps = []
-        for sid in ("loka", "yutopia"):
+        for sid in ("yutopia",):
             await pg.click(f"#ev-d3-03 .optional button[data-id='{sid}']"); maps.append(q(await pg.get_attribute("#sheet a.btn.primary", "href"))["destination"]); await pg.click("#sheetClose")
-        check("7 일요일 오전", "하지 레인 두 매장은 지점별 지도", maps == ["Loka Made, 46 Haji Lane, Singapore", "Yutopia, 74 Haji Lane, Singapore"], maps)
+        check("7 일요일 오전", "하지 레인 유토피아는 지점 지도", maps == ["Yutopia, 74 Haji Lane, Singapore"], maps)
         await pg.click("#ev-d3-02 .optional button[data-id='zam']"); home_zam = await pg.inner_text("#sheetBody"); await pg.click("#sheetClose")
         await pg.click("#nav button[data-id=food]"); await pg.fill("#q", "잠잠"); await pg.click(".card[data-id=zam]"); search_zam = await pg.inner_text("#sheetBody"); await pg.click("#sheetClose")
         check("7 일요일 오전", "검색으로 연 잠잠과 홈에서 연 잠잠의 주소·메뉴가 같음", home_zam == search_zam and "697–699 North Bridge Road" in home_zam and "Chicken Murtabak" in home_zam, (len(home_zam), len(search_zam)))
@@ -237,7 +243,7 @@ async def main():
         await pg.evaluate("openPlace('mustafa')"); await pg.wait_for_timeout(300); mud = await pg.evaluate("(() => { const i = document.querySelector('#sheet .detail-photo img'); return i ? [i.getAttribute('src'), i.naturalWidth > 0] : ['icon', false]; })()"); await pg.click("#sheetClose")
         check("기록 정정", "무스타파 센터: 3일차 카드와 장소 상세 모두 photos/web/mustafa.webp 표시", mu == ["photos/web/mustafa.webp", True] and mud == mu, (mu, mud))
         await pg.evaluate("openPlace('library')"); await pg.wait_for_timeout(300); lib = await pg.evaluate("(() => { const i = document.querySelector('#sheet .detail-photo img'); return i ? [i.alt, i.naturalWidth > 0] : ['icon', false]; })()"); await pg.click("#sheetClose")
-        check("기록 정정", "중앙공공도서관: 기존 책 사진 유지, 캡션 ‘중앙공공도서관 지하 1층 해양 어린이 도서관’", lib == ["중앙공공도서관 지하 1층 해양 어린이 도서관", True], lib)
+        check("기록 정정", "중앙공공도서관: 대표사진은 업로드 43번(해양 어린이 서가), 캡션은 배치표대로", lib == ["물고기 장식과 바다 그림으로 꾸민 어린이 서가예요.", True], lib)
         await day(pg, 3); await pg.wait_for_timeout(300)
         lunch = []
         for opt in ("", "park:zoo", "park:river"):
@@ -265,8 +271,8 @@ async def main():
             for line in md[md.index("## 표3_출처목록"):].split("\n"):
                 m = re.match(r"\|\s*([ROL]\d{2})\s*\|.*?\((?:<)?(https?://[^>)\s]+)", line)
                 if m: t3[m.group(1)] = m.group(2)
-            src = await pg.evaluate("D.sources"); mism = [k for k in t3 if src.get(k, {}).get("url") != t3[k]]
-            check("9 출처·선택", f"R·O·L 번호 {len(t3)}건이 표 3의 실제 URL과 일치", len(t3) == 102 and not mism, mism[:5])
+            src = await pg.evaluate("D.sources"); mism = [k for k in t3 if k != "O27" and src.get(k, {}).get("url") != t3[k]]
+            check("9 출처·선택", f"R·O·L 번호 {len(t3)}건이 표 3의 실제 URL과 일치(로카메이드 전용 O27은 삭제)", len(t3) == 102 and not mism and "O27" not in src, mism[:5])
         homes = []
         for d in range(4):
             await day(pg, d); homes.append(await pg.inner_text("#content"))
@@ -309,24 +315,24 @@ async def main():
         man = await pg.evaluate("fetch('manifest.webmanifest').then(r => r.json())")
         check("10 모바일", "설치 아이콘 머라이언 v2·앱 ID 유지", man["id"] == "singapore-family-2027-02-26" and [i["src"] for i in man["icons"]][:1] == ["icons/merlion-v2-any-192.png"], man["icons"])
         # 기존 바우처를 넣어 두고 오프라인으로 다시 열기
-        await pg.click("#nav button[data-id=wallet]"); await pg.click(".slot[data-id='air-icn']")
+        await pg.click("#nav button[data-id=settings]"); await pg.click(".setwallet"); await pg.click("#sheet .slot[data-id='air-icn']")
         await pg.set_input_files("#voucherFile", [str(HERE / "fixtures" / "sample-voucher.pdf"), str(HERE / "fixtures" / "sample-qr.png")])
-        await pg.wait_for_function("document.querySelectorAll('#sheet .files li').length===2"); await pg.fill("#memo", "TEST-MEMO"); await pg.click("#sheetClose")
-        st1 = await pg.inner_text(".slot[data-id='air-icn'] .slot-state"); st2 = await pg.inner_text(".slot[data-id='hotel'] .slot-state"); await pg.click(".slot[data-id='cruise']"); st3 = await pg.inner_text("#sheetBody"); await pg.click("#sheetClose")
+        await pg.wait_for_function("document.querySelectorAll('#sheet .files li').length===2"); await pg.fill("#memo", "TEST-MEMO"); await pg.click("#sheetBack")
+        st1 = await pg.inner_text("#sheet .slot[data-id='air-icn'] .slot-state"); st2 = await pg.inner_text("#sheet .slot[data-id='hotel'] .slot-state"); await pg.click("#sheet .slot[data-id='cruise']"); st3 = await pg.inner_text("#sheetBody"); await pg.click("#sheetBack")
         check("10 바우처", "항공(인천): 파일 2개 넣은 뒤 ‘예약 근거 있음 · 파일 2개 보관’, 숙소는 ‘예약 근거 있음 · 보관한 파일 없음’", st1 == "예약 근거 있음 · 파일 2개 보관" and st2 == "예약 근거 있음 · 보관한 파일 없음" and "운영사 미정" in st3, (st1, st2))
         VS = lambda sid: pg.inner_text(f".slot[data-id='{sid}'] .slot-state")
         e0 = await VS("embu")
-        await pg.click(".slot[data-id='embu']"); await pg.set_input_files("#voucherFile", [str(HERE / "fixtures" / "sample-qr.png")]); await pg.wait_for_function("document.querySelectorAll('#sheet .files li').length===1"); await pg.click("#sheetClose")
+        await pg.click("#sheet .slot[data-id='embu']"); await pg.set_input_files("#voucherFile", [str(HERE / "fixtures" / "sample-qr.png")]); await pg.wait_for_function("document.querySelectorAll('#sheet .files li').length===1"); await pg.click("#sheetBack")
         e1 = await VS("embu")
-        await pg.click(".slot[data-id='embu']"); await pg.click("#sheet button[data-act='fileAsk']"); await pg.click("#sheet button[data-act='fileDelete']"); await pg.wait_for_function("document.querySelectorAll('#sheet .files li').length===0"); await pg.click("#sheetClose")
+        await pg.click("#sheet .slot[data-id='embu']"); await pg.click("#sheet button[data-act='fileAsk']"); await pg.click("#sheet button[data-act='fileDelete']"); await pg.wait_for_function("document.querySelectorAll('#sheet .files li').length===0"); await pg.click("#sheetBack")
         e2 = await VS("embu")
         check("10 바우처", f"엠부: 메뉴판 넣기 전 ‘{e0}’ → 넣은 뒤 ‘{e1}’ → 지운 뒤 ‘{e2}’ (예약 상태는 그대로)", e0 == "예약 예정 · 보관한 파일 없음" and e1 == "예약 예정 · 파일 1개 보관" and e2 == e0, (e0, e1, e2))
         c0 = await VS("cruise")
-        await pg.click(".slot[data-id='cruise']"); await pg.set_input_files("#voucherFile", [str(HERE / "fixtures" / "sample-voucher.pdf")]); await pg.wait_for_function("document.querySelectorAll('#sheet .files li').length===1"); await pg.click("#sheetClose")
+        await pg.click("#sheet .slot[data-id='cruise']"); await pg.set_input_files("#voucherFile", [str(HERE / "fixtures" / "sample-voucher.pdf")]); await pg.wait_for_function("document.querySelectorAll('#sheet .files li').length===1"); await pg.click("#sheetBack")
         c1 = await VS("cruise"); picked = await pg.evaluate("state.choice.cruise || ''")
         check("10 바우처", f"크루즈: 파일을 넣어도 ‘{c1}’, 운영사·선착장 자동 확정 없음", c0 == "현장 선택 · 보관한 파일 없음" and c1 == "현장 선택 · 파일 1개 보관" and picked == "", (c0, c1, picked))
-        await pg.click(".slot[data-id='cruise']"); await pg.click("#sheet button[data-act='fileAsk']"); await pg.click("#sheet button[data-act='fileDelete']"); await pg.wait_for_function("document.querySelectorAll('#sheet .files li').length===0"); await pg.click("#sheetClose")
-        check("10 바우처", "목록에 ‘예약 완료’라는 말이 쓰이지 않음", "예약 완료" not in await pg.inner_text("#content"))
+        await pg.click("#sheet .slot[data-id='cruise']"); await pg.click("#sheet button[data-act='fileAsk']"); await pg.click("#sheet button[data-act='fileDelete']"); await pg.wait_for_function("document.querySelectorAll('#sheet .files li').length===0"); await pg.click("#sheetBack")
+        check("10 바우처", "목록에 ‘예약 완료’라는 말이 쓰이지 않음", "예약 완료" not in await pg.inner_text("#sheetBody"))
         await pg.click("#nav button[data-id=settings]")
         await pg.wait_for_function("document.querySelector('#offlineState') && document.querySelector('#offlineState').dataset.state==='ready'", timeout=120000)
         cnt = await pg.inner_text("#offlineCount"); caches = await pg.evaluate("caches.keys()")
@@ -335,16 +341,16 @@ async def main():
         pg2 = await ctx.new_page(); pg2.on("pageerror", lambda e: errors.append(str(e)))
         await pg2.goto(BASE); await pg2.wait_for_selector("#hero"); await pg2.click("button[data-act='allDays']"); await pg2.wait_for_timeout(2500)
         info = await pg2.evaluate("({ stops: document.querySelectorAll('.stop').length, merlion: !!document.querySelector('#ev-d2-12'), imgs: [...document.querySelectorAll('.instant-photo img')].filter(i => i.complete && i.naturalWidth > 0).length, icons: document.querySelectorAll('.instant-photo .nophoto').length, stickers: document.querySelectorAll('button.stop[data-journal-sticker]').length })")
-        check("10 오프라인", f"네트워크를 끄고 다시 열기: 새 일정(머라이언 포함) 38개, 사진 {info['imgs']}장·사진 없는 곳 아이콘 {info['icons']}곳·스티커 {info['stickers']}곳", info["stops"] == 38 and info["merlion"] and info["imgs"] + info["icons"] == 38 and info["stickers"] == 13, info)
+        check("10 오프라인", f"네트워크를 끄고 다시 열기: 새 일정(머라이언 포함, 오전 선택 장소는 고르기 전이라 제외) 37개, 사진 {info['imgs']}장·사진 없는 곳 아이콘 {info['icons']}곳·스티커 {info['stickers']}곳", info["stops"] == 37 and info["merlion"] and info["imgs"] + info["icons"] == 37 and info["stickers"] == 13, info)
         await pg2.evaluate("openChoose('@breakfast')"); await pg2.click("#sheet button[data-id='breakfast:komala']"); await pg2.click("#sheetClose"); await pg2.wait_for_timeout(300)
         t = await pg2.evaluate("document.querySelector('#ev-d3-13 .album-caption strong').textContent")
         await pg2.evaluate("openPlace('waterfront')"); hist = await pg2.inner_text("#sheetBody"); await pg2.click("#sheetClose")
         check("10 오프라인", "오프라인에서 선택 변경(아침 식당 → 코말라)·역사 문답 열림", t == "코말라 빌라스" and "알고 보면 더 재미있어요" in hist and "쌍용건설" in hist, (t, "쌍용건설" in hist))
-        await pg2.click("#nav button[data-id=wallet]"); await pg2.click(".slot[data-id='air-icn']")
+        await pg2.click("#nav button[data-id=settings]"); await pg2.click(".setwallet"); await pg2.click("#sheet .slot[data-id='air-icn']")
         nfile = await pg2.locator("#sheet .files li").count(); memo = await pg2.input_value("#memo")
         await pg2.click("#sheet .files li:has-text('sample-qr.png') button[data-act='fileOpen']"); await pg2.wait_for_timeout(400); w = await pg2.evaluate("(document.querySelector('#sheet .viewer img')||{}).naturalWidth || 0")
         check("10 오프라인", "오프라인·다시 실행 뒤 기존 바우처 파일 2개·메모·이미지 열림", nfile == 2 and memo == "TEST-MEMO" and w == 300, (nfile, memo, w))
-        await pg2.click("#sheetClose"); st_off = await pg2.inner_text(".slot[data-id='air-icn'] .slot-state")
+        await pg2.click("#sheetBack"); await pg2.click("#sheetBack"); st_off = await pg2.inner_text(".slot[data-id='air-icn'] .slot-state")
         check("10 오프라인", "다시 연 뒤에도 ‘예약 근거 있음 · 파일 2개 보관’", st_off == "예약 근거 있음 · 파일 2개 보관", st_off)
         await pg2.click("#nav button[data-id=home]"); await day(pg2, 2)
         bf = await pg2.evaluate("(() => { const i = document.querySelector('#ev-d3-13 .instant-photo img'); return i ? [i.getAttribute('src'), i.naturalWidth > 0] : ['icon', false]; })()")
