@@ -4,7 +4,7 @@
 import hashlib, json, pathlib
 root = pathlib.Path(__file__).resolve().parent.parent
 paths = ["index.html", "manifest.webmanifest", "css/app.css", "css/leaflet.css", "maps/NOTICE.txt", "maps/leaflet-copyright.txt"]
-paths += sorted(str(p.relative_to(root)) for d in ("js", "js/vendor", "icons", "photos/web", "photos/book", "photos/family", "photos/extra", "photos/guide") for p in (root / d).glob("*") if p.is_file())
+paths += sorted(str(p.relative_to(root)) for d in ("js", "js/vendor", "icons", "photos/web", "photos/book", "photos/family", "photos/extra", "photos/guide", "photos/little-india") for p in (root / d).glob("*") if p.is_file())
 files = []
 for rel in paths:
     b = (root / rel).read_bytes()

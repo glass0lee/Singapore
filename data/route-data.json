@@ -559,6 +559,33 @@
       "note": "베이프런트역 C·D 출구와 연결된 쇼핑몰이에요. 매장별 영업시간을 확인해 주세요.",
       "officialSource": "https://www.marinabaysands.com/shopping.html",
       "directionsSource": "https://www.marinabaysands.com/company-information/directions-to-marina-bay-sands.html"
+    },
+    "sri_srinivasa_perumal": {
+      "label": "스리 스리니바사 페루말 사원",
+      "lat": 1.313481,
+      "lon": 103.856033,
+      "source": "https://www.openstreetmap.org/way/686747406",
+      "note": "무스타파보다 북쪽에 있어요. 아난다 바반에서 무스타파를 보고 캄퐁글람으로 바로 갈 때는 이 사원 쪽으로 따로 다녀오는 동선이에요.",
+      "detailId": "sri_srinivasa_perumal",
+      "search": "Sri Srinivasa Perumal Temple, 397 Serangoon Road, Singapore 218123"
+    },
+    "sri_veeramakaliamman": {
+      "label": "스리 비라마칼리암만 사원",
+      "lat": 1.307932,
+      "lon": 103.852397,
+      "source": "https://www.openstreetmap.org/way/155991884",
+      "note": "테카센터·탄텡니아 가옥과 무스타파 사이의 세랑군 로드에 있어요. 테카센터에서 아침을 먹고 무스타파 쪽으로 걸을 때 들르기 좋아요.",
+      "detailId": "sri_veeramakaliamman",
+      "search": "Sri Veeramakaliamman Temple, 141 Serangoon Road, Singapore 218042"
+    },
+    "tan_teng_niah": {
+      "label": "탄텡니아 가옥",
+      "lat": 1.307072,
+      "lon": 103.850961,
+      "source": "https://commons.wikimedia.org/wiki/Category:Residence_of_Tan_Teng_Niah,_Singapore",
+      "note": "테카센터에서 가까운 케르바우 로드에 있어요. 테카센터에서 아침을 먹는 날에는 식사 전후에 외관 사진을 찍기 편해요.",
+      "detailId": "tan_teng_niah",
+      "search": "Former House of Tan Teng Niah, 37 Kerbau Road, Singapore 219168"
     }
   },
   "choices": {
@@ -707,7 +734,10 @@
         "tarik",
         "yutopia",
         "mustafa_cafe",
-        "mustard"
+        "mustard",
+        "sri_srinivasa_perumal",
+        "sri_veeramakaliamman",
+        "tan_teng_niah"
       ],
       "blurb": "아침은 아난다 바반이 기본이에요. 아즈미·코말라 빌라스·방갈로르 카페·테카센터 중 한 곳으로 바꿀 수 있어요. 식사 후 무스타파 센터로 가요.",
       "choice": "breakfast",

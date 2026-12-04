@@ -77,6 +77,11 @@ for st in stories["stories"]:
     for k in st.get("sourceKeys", []):
         if k not in stories["sources"]: errors.append(f"이야기 {st['id']}: 출처 {k}가 없어요")
 route = J("route-data.json")
+for sec in route["sections"]:
+    for k in sec["route"] + sec["near"] + sec["extra"]:
+        if k[0] != "@" and k not in route["places"]: errors.append(f"지도 {sec['id']}: 장소 {k}의 좌표가 없어요")
+for p in J("little-india.json")["places"]:
+    if p["id"] not in places["places"]: errors.append(f"리틀인디아 {p['id']}: 장소가 없어요")
 waiting = []
 for pid, p in places["places"].items():
     if p.get("web") and p["web"] not in WEB_OK: waiting.append(f"{pid}→{p['web']}")  # 사진이 들어오기 전에는 선 아이콘으로 보여요
@@ -97,7 +102,7 @@ data = {
     "fam": [{k: r[k] for k in ("id", "targets", "caption", "width", "height", "attribution", "file", "origin", "small", "hide", "no") if k in r} for r in fam],
     "web": {k: {**web[k], "file": f"photos/web/{k}.webp"} for k in WEB_OK},
     "copy": copy, "food": food, "fieldNotes": J("field-notes.json"), "research": research["notes"], "sources": research["sources"], "art": art, **places,
-    "phr": phr, "air": air, "stories": stories, "massage": J("massage-prices.json"), "guide": J("guide.json"), "route": route,
+    "phr": phr, "air": air, "stories": stories, "massage": J("massage-prices.json"), "guide": J("guide.json"), "route": route, "li": J("little-india.json"), "mustafaShop": J("mustafa-shopping.json"),
 }
 out = "/* tools/build-data.py가 만든 파일이에요. 직접 고치지 말고 data/*.json을 고친 뒤 다시 만드세요. */\nwindow.SG=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n"
 (root / "js" / "data.js").write_text(out, encoding="utf-8")

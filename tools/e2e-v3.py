@@ -169,7 +169,7 @@ async def main():
         check("동선지도", "2·3일차는 지도 안에서 오전·점심 / 오후·저녁 전환, 1일차는 한 장", info["d2am"]["slots"] == ["오전·점심", "오후·저녁"] and info["d3pm"]["slots"] == ["오전·점심", "오후·저녁"] and info["d1pm"]["slots"] == [], {k: v["slots"] for k, v in info.items()})
         check("동선지도", "숙소는 지도 화면 안에 있을 때만 집 모양(번호 없음), 지도 출처 표시", all((v["hotel"] == "1") == v["house"] and v["credit"] for v in info.values()) and any(v["house"] for v in info.values()), {k: (v["hotel"], v["house"]) for k, v in info.items()})
         total = await pg.evaluate("new Set(D.route.sections.flatMap(s => [...s.route.filter(k => k[0] !== '@'), ...s.near, ...s.extra])).size + ' / ' + Object.keys(D.route.places).length")
-        check("동선지도", f"5개 지도에 방문·주변 장소 {total}곳(숙소 기준점 별도)", total.endswith("/ 61"), total)
+        check("동선지도", f"5개 지도에 방문·주변 장소 {total}곳(지시서 61곳 + 후속01 리틀인디아 3곳, 숙소 기준점 별도)", total == "64 / 64", total)
         # 선택 동작
         await pg.click(".daytabs button[data-id='2']"); await pg.click(".dayhead button[data-act=mapDay]"); await pg.wait_for_selector("#sheet .leaflet-container")
         if (await pg.evaluate("document.querySelector('.daymap').dataset.sid")) != "d3am": await pg.click("#sheet button[data-act=mapSlot][data-id='d3am']"); await pg.wait_for_selector("#sheet .leaflet-container")
@@ -307,8 +307,84 @@ async def main():
         check("비행기 모드", "오프라인 싱가포르 소개 국기 이미지", fl > 0, fl)
         check("비행기 모드", "오프라인 3일차 동선지도: 바탕·핀·고른 아침 식당(코말라)이 1번", mp[0] and mp[1] >= 6 and mp[2] == "1 코말라 빌라스", mp)
         check("비행기 모드", "갱신 전부터 저장한 예약 파일·메모가 같은 내용으로 열리고, 미리보기에서 하단 홈", vf == [1, "예약번호 메모"] and img == 300 and home_good(h2), (vf, img, h2))
+        lio = {}
+        for k in ("sri_srinivasa_perumal", "sri_veeramakaliamman", "tan_teng_niah"):
+            await pg2.evaluate(f"openPlace('{k}')"); await pg2.wait_for_timeout(400); lio[k] = await pg2.evaluate("(document.querySelector('#sheet .detail-photo img')||{}).naturalWidth || 0"); await pg2.click("#sheetClose")
+        await pg2.evaluate("openPlace('mustafa')"); mo = await pg2.evaluate("!!document.querySelector('#sheet .mustafa-shop .floors')"); await pg2.click("#sheetClose")
+        await pg2.click(".daytabs button[data-id='2']"); await pg2.click(".dayhead button[data-act=mapDay]"); await pg2.wait_for_selector("#sheet .leaflet-container")
+        if (await pg2.evaluate("document.querySelector('.daymap').dataset.sid")) != "d3am": await pg2.click("#sheet button[data-act=mapSlot][data-id='d3am']"); await pg2.wait_for_selector("#sheet .leaflet-container")
+        await pg2.wait_for_timeout(400); lipins = await pg2.evaluate("[...document.querySelectorAll('.leaflet-marker-icon')].filter(m => /페루말|비라마칼리암만|탄텡니아/.test(m.title || '')).length"); await pg2.click("#sheetClose")
+        check("비행기 모드", "후속01: 오프라인에서 세 장소 실사진·3일차 오전 지도 핀 세 개·무스타파 층별 안내", all(v > 0 for v in lio.values()) and lipins == 3 and mo, (lio, lipins, mo))
         await ctx.close()
 
+
+        # ═══ 13. 후속 01: 리틀인디아 선택 관광지 · 무스타파 ═══
+        LI3 = ["sri_srinivasa_perumal", "sri_veeramakaliamman", "tan_teng_niah"]
+        PH = {"sri_srinivasa_perumal": "sri-srinivasa-perumal.webp", "sri_veeramakaliamman": "sri-veeramakaliamman.webp", "tan_teng_niah": "tan-teng-niah.webp"}
+        ctx, pg = await page_at("2027-02-28T07:40:00+08:00")
+        await pg.click(".daytabs button[data-id='2']"); await pg.wait_for_timeout(200)
+        opt = await pg.evaluate("[document.querySelector('#ev-d3-13 .optional small').textContent, [...document.querySelectorAll('#ev-d3-13 .optional button')].map(b => b.dataset.id)]")
+        check("후속01 리틀인디아", "3일차 아침 아래 ‘리틀인디아의 다른 선택’에 세 곳이 한 번씩(테카센터는 식당 선택에만)", opt[0] == "리틀인디아의 다른 선택" and opt[1] == LI3, opt)
+        before = await pg.evaluate("[document.querySelector('#hero').dataset.next, JSON.stringify(state.choice), JSON.stringify(state.visited), document.querySelector('.daytabs button[aria-pressed=true]').dataset.id]")
+        det = {}
+        for k in LI3:
+            await pg.evaluate("document.querySelector('#ev-d3-13').scrollIntoView({block:'center'})"); y0 = await pg.evaluate("Math.round(scrollY)")
+            await pg.click(f"#ev-d3-13 .optional button[data-id='{k}']"); await pg.wait_for_timeout(250)
+            det[k] = await pg.evaluate("""() => { const i = document.querySelector('#sheet .detail-photo img'); const t = document.querySelector('#sheetBody').innerText;
+              return { src: i.getAttribute('src'), ok: i.naturalWidth > 0, addr: (document.querySelector('#sheet .addr')||{}).textContent || '', dir: !!document.querySelector('#sheet a.btn.primary[href*="google.com/maps/dir"]'),
+                order: ['역사', '눈여겨볼 점', '어느 동선에서 들를까요?', '방문할 때'].map(h => t.indexOf(h)), credit: (document.querySelector('#sheet .credit')||{}).innerText || '', visitedBtn: !!document.querySelector('#sheet button[data-act=visited]') }; }""")
+            await pg.click("#sheetClose"); await pg.wait_for_timeout(200)
+            det[k]["back"] = [await pg.evaluate("Math.round(scrollY)") == y0, await pg.evaluate("document.querySelector('.daytabs button[aria-pressed=true]').dataset.id")]
+        ok = all(v["src"].endswith(PH[k]) and v["ok"] and v["addr"] and v["dir"] and v["order"] == sorted(v["order"]) and v["order"][0] >= 0 and "CC BY-SA 4.0" in v["credit"] and "Wikimedia Commons" in v["credit"] and not v["visitedBtn"] and v["back"] == [True, "2"] for k, v in det.items())
+        check("후속01 리틀인디아", "세 곳: 실사진·주소·길찾기, 상세는 역사→볼거리→동선→방문 팁, 사진 크레디트(작가·위키미디어 공용·CC BY-SA 4.0), 닫으면 3일차·같은 스크롤", ok, det)
+        after = await pg.evaluate("[document.querySelector('#hero').dataset.next, JSON.stringify(state.choice), JSON.stringify(state.visited), document.querySelector('.daytabs button[aria-pressed=true]').dataset.id]")
+        check("후속01 리틀인디아", "세 곳을 열어 본 뒤에도 다음 일정·아침 식당·다녀왔어요 상태가 그대로", before == after, (before, after))
+        await tab(pg, "places"); found = {}
+        for qy in ("페루말", "비라마칼리암만", "탄텡니아", "Tan Teng Niah", "Srinivasa"):
+            await pg.fill("#q", qy); found[qy] = await pg.evaluate("[...document.querySelectorAll('#list .card')].map(c => c.dataset.id)")
+        await pg.fill("#q", "리틀인디아"); li_all = await pg.evaluate("[...document.querySelectorAll('#list .card')].map(c => c.dataset.id)")
+        await pg.click(".card[data-id='sri_veeramakaliamman']"); same = await pg.evaluate("[document.querySelector('#sheet .detail-photo img').getAttribute('src'), document.querySelector('#sheet .when').textContent]"); await pg.click("#sheetClose")
+        check("후속01 리틀인디아", "장소 검색(한글·별칭·영문·‘리틀인디아’)으로 각 장소, ‘선택 관광지’ 표시, 같은 상세", found["페루말"][:1] == ["sri_srinivasa_perumal"] and found["비라마칼리암만"][:1] == ["sri_veeramakaliamman"] and found["탄텡니아"][:1] == ["tan_teng_niah"] and found["Tan Teng Niah"][:1] == ["tan_teng_niah"] and set(LI3) <= set(li_all) and same[0].endswith(PH["sri_veeramakaliamman"]) and "선택 관광지" in same[1], (found, li_all, same))
+        await tab(pg, "home")
+        for bfk, first in (("ananda", "1 아난다 바반"), ("tekka", "1 테카센터 · 1층 호커센터")):
+            await pg.evaluate(f"setChoice('breakfast', '{bfk}'); render()"); await pg.click(".daytabs button[data-id='2']"); await pg.click(".dayhead button[data-act=mapDay]"); await pg.wait_for_selector("#sheet .leaflet-container")
+            if (await pg.evaluate("document.querySelector('.daymap').dataset.sid")) != "d3am": await pg.click("#sheet button[data-act=mapSlot][data-id='d3am']"); await pg.wait_for_selector("#sheet .leaflet-container")
+            await pg.evaluate("ACT.mapFit()"); await pg.wait_for_timeout(300)
+            m = await pg.evaluate("""() => ({ route: [...document.querySelectorAll('.maplist .maprow.route')].map(r => r.innerText.replace(/\s+/g, ' ')).slice(0, 2), near: [...document.querySelectorAll('.maplist .maprow.near')].map(r => r.dataset.id),
+              inView: ['sri_srinivasa_perumal', 'sri_veeramakaliamman', 'tan_teng_niah'].every(k => dayMap.getBounds().contains([D.route.places[k].lat, D.route.places[k].lon])), lines: document.querySelectorAll('.leaflet-overlay-pane path, .leaflet-overlay-pane canvas').length })""")
+            check("후속01 지도", f"3일차 오전 지도({bfk}): 1·2번은 아침 식당·무스타파, 세 곳은 주변 핀이고 기본 범위 안에 보임", m["route"] == [first, "2 무스타파 센터"] and set(LI3) <= set(m["near"]) and m["inView"], m)
+            if bfk == "tekka":
+                for k in LI3:
+                    await pg.click(f"#sheet .maprow[data-id='{k}']"); await pg.click("#mapSel button[data-act=place]"); await pg.wait_for_timeout(250)
+                    src = await pg.evaluate("document.querySelector('#sheet .detail-photo img').getAttribute('src')")
+                    await pg.click("#sheetBack"); await pg.wait_for_selector("#sheet .leaflet-container"); sid = await pg.evaluate("document.querySelector('.daymap').dataset.sid")
+                    check("후속01 지도", f"{k}: 핀 목록 → ‘장소 보기’ 실사진 상세 → 돌아가기 = 3일차 오전 지도", src.endswith(PH[k]) and sid == "d3am", (src, sid))
+                pin = await pg.evaluate("(() => { const el = [...document.querySelectorAll('.leaflet-marker-icon')].find(m => (m.title || '').includes('탄텡니아')); if (!el) return 'none'; el.dispatchEvent(new MouseEvent('click', {bubbles: true})); return document.querySelector('#mapSel').innerText.includes('탄텡니아') ? 'ok' : 'nosel'; })()")
+                check("후속01 지도", "지도 핀(탄텡니아)을 눌러 같은 장소 선택 상자", pin == "ok", pin)
+            await pg.click("#sheetClose")
+        other = await pg.evaluate("['d3pm', 'd2am', 'd2pm', 'd1pm'].map(s => D.route.sections.find(x => x.id === s)).some(s => [...s.near, ...s.extra, ...s.route].some(k => ['sri_srinivasa_perumal', 'sri_veeramakaliamman', 'tan_teng_niah'].includes(k)))")
+        check("후속01 지도", "세 곳은 다른 날짜·오후 지도에 나오지 않고, 순서선·식당 선택 목록에도 없음", not other and await pg.evaluate("!D.choices['@breakfast'].options.some(k => k.startsWith('sri') || k === 'tan_teng_niah')"))
+        await pg.evaluate("setChoice('breakfast', '')")
+        await pg.click(".daytabs button[data-id='2']"); await pg.click(".stop[data-id='d3-14']"); await pg.wait_for_timeout(250)
+        mu = await pg.evaluate("""() => { const t = document.querySelector('#sheetBody').innerText, sec = document.querySelector('#sheet .mustafa-shop');
+          return { titles: (t.match(/무스타파에서 고를 선물/g) || []).length, intro: sec.querySelector('.opinion').innerText, first: [...sec.querySelectorAll(':scope > .gifts li b')].map(b => b.textContent),
+            more: sec.querySelectorAll('.more-gifts li').length, floors: [...sec.querySelectorAll('.floors th')].map(x => x.textContent), key: [...sec.querySelectorAll('.floors tr.key th')].map(x => x.textContent),
+            asof: !!sec.querySelector('.asof') && sec.innerText.includes('11A'), srcs: sec.querySelectorAll('.srclist li b').length, price: /S\$|\d+\s?달러|원\b/.test(sec.innerText), floorHead: sec.innerText.includes('[방문자 의견] 2026년 방문 후기 기준'),
+            official: t.includes('24시간'), cafe: t.includes('무스타파 카페') }; }""")
+        check("후속01 무스타파", "선물: 첫 화면 [방문자 의견] 2층·1층 안내, 카야잼·해피히포·칠리크랩 소스 기본 + 6가지 펼쳐보기(9종), 제목 한 번", mu["titles"] == 1 and "2층부터" in mu["intro"] and mu["first"] == ["작은 카야잼", "킨더 해피히포", "프리마 테이스트 칠리크랩 소스"] and mu["more"] == 6, mu)
+        check("후속01 무스타파", "층별 6행(B2~L4, 1·2층 강조)·‘2026년 방문 후기 기준’·구역 번호에 ‘방문 당시 정보’·후기 4건, 가격 표시 없음, 공식 24시간 안내 유지", mu["floors"] == ["B2", "B1", "L1", "L2", "L3", "L4"] and mu["key"] == ["L1", "L2"] and mu["floorHead"] and mu["asof"] and mu["srcs"] == 4 and not mu["price"] and mu["official"], mu)
+        await pg.click("#sheetClose"); await ctx.close()
+        for label, w, h, big in (("휴대폰 360 큰 글씨", 360, 780, True), ("태블릿 세로", 820, 1180, False), ("태블릿 가로 큰 글씨", 1180, 820, True)):
+            ctx, pg = await page_at(vw=w, vh=h)
+            if big: await pg.click("#bigBtn")
+            res = {}
+            for k in LI3 + ["mustafa"]:
+                await pg.evaluate(f"openPlace('{k}')"); await pg.wait_for_timeout(200); res[k] = await pg.evaluate(OVER)
+                if k in ("tan_teng_niah", "mustafa") and w == 360: await pg.screenshot(path=str(SHOTS / f"f01-{k}-360big.png"), full_page=False)
+                await pg.click("#sheetClose")
+            bad = {k: v for k, v in res.items() if v["over"] > 0 or v["clip"] or v["nav"] or not v["navVisible"]}
+            check("후속01 화면", f"{label} {w}×{h}: 세 장소·무스타파 상세 잘림·넘침 없음, 하단 메뉴 보임", not bad, bad)
+            await ctx.close()
         check("기본", "브라우저 콘솔 오류 없음", not errors, errors[:5])
         await browser.close()
     bad = [r for r in results if not r[2]]

@@ -56,6 +56,7 @@ python3 -m http.server 8765 --bind 127.0.0.1     # 이 폴더에서
 - 하단 메뉴 장소 · 식당 · 홈 · 기초회화 · 설정. 메뉴 요소 하나(`#nav`)를 상세 화면(`dialog#sheet`) 안으로 옮겼다가 닫으면 되돌려요.
 - 새 데이터: `data/phrasebook.json`·`inflight.json`(회화·기내 카드), `place-stories.json`(이야기 31편), `massage-prices.json`, `guide.json`(싱가포르 소개·푸난몰 안내), `route-data.json`(동선지도 5장), `family-photos.json`(업로드 50장·공개 자료 사진).
 - 새 화면 코드: `js/guide.js`. 동선지도는 `js/vendor/leaflet.js`·`css/leaflet.css`·`js/map-base.js`(OSM 바탕, `maps/NOTICE.txt`)를 지도를 처음 열 때 읽고, 오프라인 목록에 들어 있어요.
+- 후속 01: `data/little-india.json`(리틀인디아 세 곳), `data/mustafa-shopping.json`(무스타파 선물·층별 안내), 사진 `photos/little-india/`.
 - 검수: `python3 tools/e2e-v3.py <캡처 폴더>` + 기존 `tools/e2e-test.py`, `tools/test-time.js`.
 
 ## 시험

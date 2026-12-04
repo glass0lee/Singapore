@@ -294,7 +294,7 @@ function placeBody(id, e) {
     btn("copy", (p.english ? p.english.split(" / ")[0] : p.title) + (p.address ? ", " + p.address : ""), ICON.copy + "영문 이름·주소 복사") + "</div>" : (p.link ? '<div class="acts">' + ext(p.link[1], esc(p.link[0]) + " ↗", "btn") + "</div>" : "");
   const isFood = categoryOf(id) === 2;
   return (p.english ? '<p class="english" lang="en">' + esc(p.english) + "</p>" : "") + (p.address ? '<p class="addr" lang="en">' + esc(p.address) + "</p>" : "") + actions +
-    (isFood ? foodHTML(id) + researchHTML(id) : researchHTML(id)) + fieldNotesHTML(id) + (isFood ? "" : foodHTML(id)) + shopsHTML(id) +
+    (isFood ? foodHTML(id) + researchHTML(id) : researchHTML(id)) + (id === "mustafa" ? mustafaShopHTML() : "") + liHTML(id) + fieldNotesHTML(id) + (isFood ? "" : foodHTML(id)) + shopsHTML(id) +
     (kidKey && state.kid ? '<button type="button" class="play" data-act="color" data-id="' + kidKey + '"><span aria-hidden="true">' + D.art.places[kidKey] + "</span><b>색칠하기<small>눌러서 색을 칠해요</small></b><i aria-hidden=\"true\">›</i></button>" : "") +
     placeStoriesHTML(id) + (id === "funan" ? '<div class="acts">' + btn("funanGuide", "", "푸난몰 안내 열기 ›", "btn") + "</div>" : "") +
     albumHTML(p.albums);
@@ -324,7 +324,7 @@ function openEvent(id) {
   }
   const c = cover(v.r.id), p = v.p, flight = p.noMap && /plane|airport/.test(p.icon);
   const cardText = p.adult && !v.r.choiceKey && place(e.place).adult !== v.desc ? (state.kid && p.child ? p.child : p.adult) : "";
-  const html = (c ? '<button type="button" class="detail-photo" data-act="photo" data-id="' + esc(p.albums.join(",") + "#0") + '" aria-label="사진 크게 보기"' + (p.albums.length && famRows(p.albums).length ? "" : " disabled") + '><img src="' + esc(c.src) + '" alt="' + esc(c.caption) + '"></button>' : '<div class="detail-icon" aria-hidden="true">' + ICON[p.icon] + "</div>") +
+  const html = (c ? '<button type="button" class="detail-photo" data-act="photo" data-id="' + esc(p.albums.join(",") + "#0") + '" aria-label="사진 크게 보기"' + (p.albums.length && famRows(p.albums).length ? "" : " disabled") + '><img src="' + esc(c.src) + '" alt="' + esc(c.caption) + '"' + (c.fam && FAM[c.fam].height > FAM[c.fam].width ? ' class="portrait"' : "") + '><span class="photo-all">전체 사진 보기</span></button>' : '<div class="detail-icon" aria-hidden="true">' + ICON[p.icon] + "</div>") +
     '<div class="pad"><p class="when">' + esc(whenText(e)) + (v.note ? " · " + esc(v.note) : "") + "</p><h2 id=\"sheetTitle\">" + esc(v.title) + "</h2>" + creditHTML(c) + (c ? "" : '<p class="hint">이 장소를 보여 줄 실제 사진은 아직 없어요.</p>') +
     '<p class="lead" id="sheetDesc">' + esc(v.desc) + "</p>" + (cardText && cardText !== v.desc ? '<p class="more">' + esc(cardText) + "</p>" : "") +
     choiceHTML(v.r) + (D.optional[id] ? '<div class="opt-in-detail">' + optionalHTML(id) + "</div>" : "") +
@@ -336,7 +336,7 @@ function openEvent(id) {
 function openPlace(id) {
   const p = place(id), c = cover(id);
   const isChoice = Object.values(D.choices).find(ch => ch.options && ch.options.includes(id));
-  const html = (c ? '<button type="button" class="detail-photo" data-act="photo" data-id="' + esc(p.albums.join(",") + "#0") + '" aria-label="사진 크게 보기"' + (p.albums.length && famRows(p.albums).length ? "" : " disabled") + '><img src="' + esc(c.src) + '" alt="' + esc(c.caption) + '"></button>' : '<div class="detail-icon" aria-hidden="true">' + ICON[p.icon] + "</div>") +
+  const html = (c ? '<button type="button" class="detail-photo" data-act="photo" data-id="' + esc(p.albums.join(",") + "#0") + '" aria-label="사진 크게 보기"' + (p.albums.length && famRows(p.albums).length ? "" : " disabled") + '><img src="' + esc(c.src) + '" alt="' + esc(c.caption) + '"' + (c.fam && FAM[c.fam].height > FAM[c.fam].width ? ' class="portrait"' : "") + '><span class="photo-all">전체 사진 보기</span></button>' : '<div class="detail-icon" aria-hidden="true">' + ICON[p.icon] + "</div>") +
     '<div class="pad"><p class="when">' + esc(p.category) + "</p><h2 id=\"sheetTitle\">" + esc(p.title) + "</h2>" + creditHTML(c) + (c ? "" : '<p class="hint">이 장소를 보여 줄 실제 사진은 아직 없어요.</p>') + '<p class="lead" id="sheetDesc">' + esc(state.kid && p.child ? p.child : p.adult) + "</p>" +
     (isChoice ? choiceHTML({ choiceKey: "x", picker: Object.keys(D.choices).find(k => D.choices[k] === isChoice) }) : "") + (D.choices["@breakfast"].options.includes(id) ? '<p class="hint">3일차 아침 식당은 홈의 ‘아침 식당 바꾸기’에서도 고를 수 있어요.</p>' : "") + placeBody(id) + "</div>";
   openSheet("장소 안내", html, "place:" + id);

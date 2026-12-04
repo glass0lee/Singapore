@@ -1,6 +1,6 @@
 /* tools/build-precache.py가 만든 파일이에요. 직접 고치지 마세요. */
 self.PRECACHE = {
- "version": "sg1-1f25854108",
+ "version": "sg1-ba242c52c8",
  "files": [
   {
    "path": "index.html",
@@ -14,8 +14,8 @@ self.PRECACHE = {
   },
   {
    "path": "css/app.css",
-   "size": 60955,
-   "sha256": "62d748bec4868361a3af9844abcf13e93a63d9f25ee086c391cb1bbd9ea3adf2"
+   "size": 62496,
+   "sha256": "4bbe7eb8a11788cdc98d38ea8f54908f7d561da2486f1609071ab651eafabf00"
   },
   {
    "path": "css/leaflet.css",
@@ -54,8 +54,8 @@ self.PRECACHE = {
   },
   {
    "path": "js/app.js",
-   "size": 294249,
-   "sha256": "e6a8820907750b2757bb6e0e8e3c56fbe82d977390848eaf71a0230f98fcb74a"
+   "size": 294574,
+   "sha256": "e1f910798e47dddb23dabccde86a9421e2976f542be95f6cbb61290cd7fb547e"
   },
   {
    "path": "js/core.js",
@@ -64,13 +64,13 @@ self.PRECACHE = {
   },
   {
    "path": "js/data.js",
-   "size": 299202,
-   "sha256": "913135e0246505c7c13ed008d273905ca8823f731cd52701d688bb2ffb46b89e"
+   "size": 315562,
+   "sha256": "04e81e4f19393915916d16e76735de1de006590bdec8f7bb46441c1faa746b7f"
   },
   {
    "path": "js/guide.js",
-   "size": 29340,
-   "sha256": "fc3f637298caa8516623f770ebb856132473326c6e5d501c29c2e139616278c8"
+   "size": 32684,
+   "sha256": "040e3ba5a2acd6c89b0ef1552116dac38d601ddab6d1dfd69cfd71120356ce4c"
   },
   {
    "path": "js/map-base.js",
@@ -776,6 +776,21 @@ self.PRECACHE = {
    "path": "photos/guide/flag-singapore.svg",
    "size": 591,
    "sha256": "261a4507c08c834e8e335ae147bde951010d92ef05330ff39f0d0eb713d2f617"
+  },
+  {
+   "path": "photos/little-india/sri-srinivasa-perumal.webp",
+   "size": 250556,
+   "sha256": "0af7b42384f1a8540ec53a285a171184e63bb792f6b19987b3e406958d52bb7a"
+  },
+  {
+   "path": "photos/little-india/sri-veeramakaliamman.webp",
+   "size": 320626,
+   "sha256": "a6964294c41066bd026e991974cb0fb3975119abf9ee229672b79e317217e4ec"
+  },
+  {
+   "path": "photos/little-india/tan-teng-niah.webp",
+   "size": 342896,
+   "sha256": "0d8af3f18c5fdca74d5490308e6dd989ce42fc20316113fa59117c62a9224d12"
   },
   {
    "path": "photos/web/arab.webp",

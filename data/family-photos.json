@@ -1,914 +1,971 @@
 {
- "_comment": "2026-12-05 업로드 사진 50장(가족이 앱 게시 권한 확인, 촬영자·라이선스 추정 금지)과 공개 자료 사진. 13번(코피 주문표 참고)·34번(휴장 중인 트리하우스 미끄럼틀)은 보관만 하고 화면에 내지 않아요. 원본 드라이브 주소는 넣지 않아요.",
- "photos": [
-  {
-   "id": "fp-owl",
-   "no": 1,
-   "file": "photos/family/owl.webp",
-   "targets": [
-    "stop:gifts",
-    "stop:drinks"
-   ],
-   "caption": "OWL 인스턴트 커피 포장이에요.",
-   "role": "상세",
-   "note": "",
-   "width": 492,
-   "height": 492,
-   "origin": "upload",
-   "sha256": "b72cb693273c941af62e2a1d24c93f5d049b6b64aa631cab7268c8a77eed29f9"
-  },
-  {
-   "id": "fp-irvins",
-   "no": 2,
-   "file": "photos/family/irvins.webp",
-   "targets": [
-    "stop:gifts"
-   ],
-   "caption": "어빈스의 솔티드 에그 생선껍질 스낵이에요.",
-   "role": "상세",
-   "note": "",
-   "width": 1070,
-   "height": 1070,
-   "origin": "upload",
-   "sha256": "5a4f09b97aabf01aa57fb3709493a228c6af3c6932bb067540ad839f7119670f"
-  },
-  {
-   "id": "fp-bengawan-display",
-   "no": 3,
-   "file": "photos/family/bengawan-display.webp",
-   "targets": [
-    "stop:gifts",
-    "stop:jewel"
-   ],
-   "caption": "벵가완 솔로의 알록달록한 과자와 케이크 진열대예요.",
-   "role": "상세",
-   "note": "선물 상자가 아닌 진열대",
-   "width": 1000,
-   "height": 750,
-   "origin": "upload",
-   "sha256": "ba04bfac080cdaab5525d701f657ff5becfd13fc4231fb0bf44ea1feababd57b"
-  },
-  {
-   "id": "fp-bengawan-shop",
-   "no": 4,
-   "file": "photos/family/bengawan-shop.webp",
-   "targets": [
-    "stop:gifts",
-    "stop:jewel"
-   ],
-   "caption": "벵가완 솔로 매장 간판이에요.",
-   "role": "보조",
-   "note": "공항 지점으로 특정하지 않음",
-   "width": 1000,
-   "height": 1000,
-   "origin": "upload",
-   "sha256": "fca8e3974bae82f783618461ecdafb2710bc81703dc9eb2429922ea1f68119bf"
-  },
-  {
-   "id": "fp-chilli-crab-sauce",
-   "no": 5,
-   "file": "photos/family/chilli-crab-sauce.webp",
-   "targets": [
-    "stop:gifts"
-   ],
-   "caption": "집에서 조리하는 칠리크랩 소스 포장이에요.",
-   "role": "상세",
-   "note": "제품·선물 예시. 매장 재고 미확인",
-   "width": 463,
-   "height": 463,
-   "origin": "upload",
-   "sha256": "7a0083dba00111f2fd3d8ac839e54882d2cfd15123d1f01920095d1bebab5cf4"
-  },
-  {
-   "id": "fp-twg",
-   "no": 6,
-   "file": "photos/family/twg.webp",
-   "targets": [
-    "stop:gifts",
-    "stop:jewel"
-   ],
-   "caption": "TWG 차가 담긴 선물 세트예요.",
-   "role": "상세",
-   "note": "",
-   "width": 693,
-   "height": 519,
-   "origin": "upload",
-   "sha256": "51b5a1a00bff2f7f49f63c22051cadd52d04956c6ca733c903ee0b7e4198c62f"
-  },
-  {
-   "id": "fp-heytea-cup",
-   "no": 7,
-   "file": "photos/family/heytea-cup.webp",
-   "targets": [
-    "stop:drinks"
-   ],
-   "caption": "헤이티의 음료 한 잔이에요.",
-   "role": "상세",
-   "note": "음료 종류·차지 제품으로 오인 금지",
-   "width": 362,
-   "height": 403,
-   "origin": "upload",
-   "sha256": "d63ccdbb39ad8871f90806575be6b438ccf9d70ac62fe3787e833b89b29dae83",
-   "small": true
-  },
-  {
-   "id": "fp-heytea-shop",
-   "no": 8,
-   "file": "photos/family/heytea-shop.webp",
-   "targets": [
-    "stop:drinks"
-   ],
-   "caption": "헤이티 매장 간판이에요.",
-   "role": "보조",
-   "note": "지점 미확인, 차지 외관 대용 금지",
-   "width": 404,
-   "height": 561,
-   "origin": "upload",
-   "sha256": "3534c2236ab8a7a1d3f5b48fc9cd2cab62bdadb3f9dfe5d3be1fc3d6da60f927"
-  },
-  {
-   "id": "fp-kaya",
-   "no": 9,
-   "file": "photos/family/kaya.webp",
-   "targets": [
-    "stop:gifts",
-    "stop:yakun"
-   ],
-   "caption": "야쿤의 카야잼 병과 토스트예요.",
-   "role": "상세",
-   "note": "",
-   "width": 874,
-   "height": 704,
-   "origin": "upload",
-   "sha256": "ef5c74803be5b4fa92ce022391c116dc34c6bb45a5b290e55114dcc4846816e7"
-  },
-  {
-   "id": "fp-yakun-breakfast",
-   "no": 10,
-   "file": "photos/family/yakun-breakfast.webp",
-   "targets": [
-    "stop:yakun"
-   ],
-   "caption": "카야 토스트와 따뜻한 음료를 함께 주문할 수 있어요.",
-   "role": "음식 대표",
-   "note": "브랜드 음식 예시. 사진의 촬영 지점 미확인",
-   "width": 1168,
-   "height": 581,
-   "origin": "upload",
-   "sha256": "7dff6675d2e953e7db4c0db8ac02a97201fdb7e4a81584cfc912d42b3ed9cd41"
-  },
-  {
-   "id": "fp-bakery-pastries",
-   "no": 11,
-   "file": "photos/family/bakery-pastries.webp",
-   "targets": [
-    "stop:snacks"
-   ],
-   "caption": "진열대에 놓인 페이스트리예요.",
-   "role": "보조",
-   "note": "빵 진열 예시. 래플스 시티 실사진이라고 단정하지 않음",
-   "width": 881,
-   "height": 661,
-   "origin": "upload",
-   "sha256": "818a3e152d20151813a80e970237db91639144d07961779de40329e738bced1d"
-  },
-  {
-   "id": "fp-bakery-croissants",
-   "no": 12,
-   "file": "photos/family/bakery-croissants.webp",
-   "targets": [
-    "stop:snacks"
-   ],
-   "caption": "버터 크루아상을 비롯한 여러 가지 빵이에요.",
-   "role": "음식 대표",
-   "note": "푸난몰 빵집 연결 제거. 래플스 시티의 실물 진열이라고 단정하지 않음",
-   "width": 881,
-   "height": 657,
-   "origin": "upload",
-   "sha256": "1f4ad256a0b4539ac57f285f1f2bf671b665fc16c6c7fc2fe0057c0f779df098"
-  },
-  {
-   "id": "fp-kopi-menu-reference",
-   "no": 13,
-   "file": "photos/family/kopi-menu-reference.webp",
-   "targets": [
-    "stop:drinks"
-   ],
-   "caption": "코피와 테의 조합을 컵 그림으로 나타낸 음료 주문표예요.",
-   "role": "참고 보관",
-   "note": "원래 파일명 b38-bakery.PNG와 피사체 불일치. 공개판은 기존 자체 제작 b21-kopi 도안과 텍스트 표 우선.",
-   "width": 870,
-   "height": 645,
-   "origin": "upload",
-   "sha256": "e7cf3f674527f51065b230a8c53d815e38252736ee9c05763701058ec4d789ef",
-   "hide": true
-  },
-  {
-   "id": "fp-fairprice-sign",
-   "no": 14,
-   "file": "photos/family/fairprice-sign.webp",
-   "targets": [
-    "stop:funan",
-    "stop:market"
-   ],
-   "caption": "페어프라이스 파이니스트 간판이에요.",
-   "role": "브랜드 참고",
-   "note": "브랜드 간판만 식별. 푸난점과 클락키점 지도 핀을 분리하고 어느 한 지점 실사진이라고 쓰지 않음.",
-   "width": 1042,
-   "height": 704,
-   "origin": "upload",
-   "sha256": "f3eb1a3db03b9b501350f23f617b52b2951c34417898a63fff1d44cc3d4ddac1"
-  },
-  {
-   "id": "fp-trapizza-pizza",
-   "no": 15,
-   "file": "photos/family/trapizza-pizza.webp",
-   "targets": [
-    "stop:trapizza"
-   ],
-   "caption": "잎채소를 올린 얇은 피자예요.",
-   "role": "메뉴 대표",
-   "note": "",
-   "width": 714,
-   "height": 805,
-   "origin": "upload",
-   "sha256": "0ee78ce4c5fb3010c84e42a697b23562daac5c6aaacfec2217a0d56be181beee"
-  },
-  {
-   "id": "fp-trapizza-front",
-   "no": 16,
-   "file": "photos/family/trapizza-front.webp",
-   "targets": [
-    "stop:trapizza"
-   ],
-   "caption": "야자수 아래 트라피자 간판을 찾아보세요.",
-   "role": "입구",
-   "note": "",
-   "width": 1067,
-   "height": 643,
-   "origin": "upload",
-   "sha256": "226405b0cc0056cdbf54e50df459921fd9973e30b210681a2bc2dcc5456d3164"
-  },
-  {
-   "id": "fp-yakun-sign",
-   "no": 17,
-   "file": "photos/family/yakun-sign.webp",
-   "targets": [
-    "stop:yakun",
-    "stop:funan"
-   ],
-   "caption": "야쿤 카야 토스트 간판이에요.",
-   "role": "브랜드 참고",
-   "note": "브랜드 매장 간판. 푸난점 실사진으로 확정하지 않음",
-   "width": 887,
-   "height": 777,
-   "origin": "upload",
-   "sha256": "c16f65934db01feed390c2013774d113179e1447ff03ce20cd9127093b4f8a41"
-  },
-  {
-   "id": "fp-yakun-toast",
-   "no": 18,
-   "file": "photos/family/yakun-toast.webp",
-   "targets": [
-    "stop:yakun"
-   ],
-   "caption": "바삭하게 구운 토스트를 반으로 잘라 내요.",
-   "role": "보조",
-   "note": "",
-   "width": 1080,
-   "height": 628,
-   "origin": "upload",
-   "sha256": "89bd8cf68cbff911b1b5c2446333696261f813d7c677703f5819675de22eb54a"
-  },
-  {
-   "id": "fp-wings-bird",
-   "no": 19,
-   "file": "photos/family/wings-bird.webp",
-   "targets": [
-    "stop:wings"
-   ],
-   "caption": "윙즈 오브 타임에서 새 모양 영상이 무대를 채워요.",
-   "role": "작은 보조",
-   "note": "불꽃이 아니라 무대 영상",
-   "width": 400,
-   "height": 267,
-   "origin": "upload",
-   "sha256": "0bde564e5b70bd6ba888514f5d9c7701d32c817ceb304db3bd1aacc0690e4f93",
-   "small": true
-  },
-  {
-   "id": "fp-wings-lasers",
-   "no": 20,
-   "file": "photos/family/wings-lasers.webp",
-   "targets": [
-    "stop:wings"
-   ],
-   "caption": "윙즈 오브 타임 무대의 레이저와 조명이에요.",
-   "role": "작은 보조",
-   "note": "불꽃이 아니라 레이저 조명",
-   "width": 400,
-   "height": 267,
-   "origin": "upload",
-   "sha256": "20dc1467ff4af76c1a5886dc060e8931f28ba5caf469dcc812506e82663887ad",
-   "small": true
-  },
-  {
-   "id": "fp-supertree-show",
-   "no": 21,
-   "file": "photos/family/supertree-show.webp",
-   "targets": [
-    "stop:supertree"
-   ],
-   "caption": "밤이 되면 슈퍼트리에 색색의 조명이 켜져요.",
-   "role": "작은 보조",
-   "note": "",
-   "width": 400,
-   "height": 242,
-   "origin": "upload",
-   "sha256": "0def81d27d8eb751c3242342e326671d274dc7a8f66a5ba515c84041bf26a38a",
-   "small": true
-  },
-  {
-   "id": "fp-sentosa-luge-track",
-   "no": 22,
-   "file": "photos/family/sentosa-luge-track.webp",
-   "targets": [
-    "stop:siloso"
-   ],
-   "caption": "센토사 루지 카트가 굽은 트랙을 내려와요.",
-   "role": "선택 체험 작은 사진",
-   "note": "새 고정 일정 없음. 실로소 상세 안에서만 센토사 루지 참고 사진으로 사용.",
-   "width": 400,
-   "height": 267,
-   "origin": "upload",
-   "sha256": "3dcb4184001df14fb531f6c3a92dfe6a54c59ab2a074838c02a05fcd32252a2c",
-   "small": true
-  },
-  {
-   "id": "fp-sentosa-luge-carts",
-   "no": 23,
-   "file": "photos/family/sentosa-luge-carts.webp",
-   "targets": [
-    "stop:siloso"
-   ],
-   "caption": "루지 카트와 머리 위를 지나는 리프트예요.",
-   "role": "선택 체험 작은 사진",
-   "note": "모노레일/스카이헬릭스 사진으로 연결 금지. 탑승 가능 연령·키 임의 표기 금지.",
-   "width": 400,
-   "height": 299,
-   "origin": "upload",
-   "sha256": "bef1a86d3bbb6354e63cc82b1fc095d690681dca970a4ed3ea2451ab22c05e6f",
-   "small": true
-  },
-  {
-   "id": "fp-sentosa-coast-islands",
-   "no": 24,
-   "file": "photos/family/sentosa-coast-islands.webp",
-   "targets": [
-    "stop:siloso"
-   ],
-   "caption": "높은 곳에서 본 센토사 해변 일대예요.",
-   "role": "작은 보조",
-   "note": "파일명은 실로소. 촬영 지점 근거가 없어 센토사 해변 일대로 안내.",
-   "width": 400,
-   "height": 267,
-   "origin": "upload",
-   "sha256": "fa9f75348e9769bdf1b8e467b5594b224398e0259ef1174d5fe9435430258b31",
-   "small": true
-  },
-  {
-   "id": "fp-sentosa-coast-beach",
-   "no": 25,
-   "file": "photos/family/sentosa-coast-beach.webp",
-   "targets": [
-    "stop:siloso"
-   ],
-   "caption": "센토사 해안의 모래사장과 작은 섬들이에요.",
-   "role": "작은 보조",
-   "note": "파일명은 실로소. 촬영 지점 근거가 없어 센토사 해변 일대로 안내.",
-   "width": 400,
-   "height": 225,
-   "origin": "upload",
-   "sha256": "1985a6c62f3e375b9048befa0aafe3510c65159a3a1a423ff1fba3b25dd26a55",
-   "small": true
-  },
-  {
-   "id": "fp-merlion-photo-pose",
-   "no": 26,
-   "file": "photos/family/merlion-photo-pose.webp",
-   "targets": [
-    "stop:merlion"
-   ],
-   "caption": "머라이언 물줄기를 입으로 받는 듯한 사진을 찍어 보세요.",
-   "role": "작은 보조",
-   "note": "",
-   "width": 400,
-   "height": 267,
-   "origin": "upload",
-   "sha256": "d68249308274a5ae88c8cc86793be3625c70e9e52a877d3a9358a19863fb6b94",
-   "small": true
-  },
-  {
-   "id": "fp-merlion-night",
-   "no": 27,
-   "file": "photos/family/merlion-night.webp",
-   "targets": [
-    "stop:merlion"
-   ],
-   "caption": "밤에 조명을 밝힌 머라이언이에요.",
-   "role": "작은 보조",
-   "note": "가족 방문은 오전. 야간 별도 일정 없음.",
-   "width": 400,
-   "height": 267,
-   "origin": "upload",
-   "sha256": "a741f96ad3064b3079c52baf89b2554eafd6037ef07916917761de1d3e6f0e3d",
-   "small": true
-  },
-  {
-   "id": "fp-merlion-bay",
-   "no": 28,
-   "file": "photos/family/merlion-bay.webp",
-   "targets": [
-    "stop:merlion",
-    "stop:waterfront"
-   ],
-   "caption": "머라이언 너머로 마리나 베이 샌즈가 보여요.",
-   "role": "작은 보조",
-   "note": "",
-   "width": 400,
-   "height": 267,
-   "origin": "upload",
-   "sha256": "5dfdafbabc0dc581f9fd5443829bd6c51adcad5e2de620db4cea11c1ba028ef3",
-   "small": true
-  },
-  {
-   "id": "fp-arab-mosque-day",
-   "no": 29,
-   "file": "photos/family/arab-mosque-day.webp",
-   "targets": [
-    "stop:arab"
-   ],
-   "caption": "야자수 사이로 술탄 모스크의 금빛 돔이 보여요.",
-   "role": "작은 보조",
-   "note": "",
-   "width": 400,
-   "height": 267,
-   "origin": "upload",
-   "sha256": "d39627943d902d218d00a8ac93a484f0836bbfbd36dff6a1bb8b50a373020cee",
-   "small": true
-  },
-  {
-   "id": "fp-arab-mosque-dusk",
-   "no": 30,
-   "file": "photos/family/arab-mosque-dusk.webp",
-   "targets": [
-    "stop:arab"
-   ],
-   "caption": "아치 너머로 보이는 해 질 무렵의 술탄 모스크예요.",
-   "role": "작은 보조",
-   "note": "골목명 추정 금지, 술탄 모스크 주변 전경으로 표시",
-   "width": 400,
-   "height": 267,
-   "origin": "upload",
-   "sha256": "5ed68e14fe2ce5d2c79d5df79c2ffe0f7e2dd7ff1dc5e360b83adc85e8b27a3a",
-   "small": true
-  },
-  {
-   "id": "fp-haji-shophouses",
-   "no": 31,
-   "file": "photos/family/haji-shophouses.webp",
-   "targets": [
-    "stop:haji"
-   ],
-   "caption": "하지 레인에는 낮은 상점들이 골목 양옆으로 이어져요.",
-   "role": "작은 보조",
-   "note": "",
-   "width": 400,
-   "height": 267,
-   "origin": "upload",
-   "sha256": "25751c5441712246bbbdc291e801c0801462fb23589516d65103f2c8e77e9d44",
-   "small": true
-  },
-  {
-   "id": "fp-haji-colour",
-   "no": 32,
-   "file": "photos/family/haji-colour.webp",
-   "targets": [
-    "stop:haji"
-   ],
-   "caption": "하지 레인의 알록달록한 가게와 벽화예요.",
-   "role": "작은 보조",
-   "note": "",
-   "width": 400,
-   "height": 266,
-   "origin": "upload",
-   "sha256": "d40d558a884afe7783cb18244cd4b6dc2e9c1f4b951e57fd8a25b0e24e4f0641",
-   "small": true
-  },
-  {
-   "id": "fp-skyhelix",
-   "no": 33,
-   "file": "photos/family/skyhelix.webp",
-   "targets": [
-    "stop:skyhelix"
-   ],
-   "caption": "전망 기구 스카이헬릭스와 센토사 앞바다예요.",
-   "role": "장소 대표",
-   "note": "",
-   "width": 954,
-   "height": 635,
-   "origin": "upload",
-   "sha256": "4b2535dca4f42cddebf13b85a31ef8f9590d099258ec31d4ee8376e6500e49bd"
-  },
-  {
-   "id": "fp-jacob-slides",
-   "no": 34,
-   "file": "photos/family/jacob-slides.webp",
-   "targets": [
-    "stop:jacob_ballas"
-   ],
-   "caption": "나무 놀이터의 빨간 미끄럼틀이에요.",
-   "role": "참고 보관",
-   "note": "트리하우스 휴장 공지. 여행일 이용 가능 여부 확인 전 체험을 권하는 사진으로 노출하지 않음.",
-   "width": 1200,
-   "height": 900,
-   "origin": "upload",
-   "sha256": "8dfa8bf000166bcc023f476c9a2163bd4b196b8e9a553cccbb1ffe1b5ac0e9dd",
-   "hide": true
-  },
-  {
-   "id": "fp-jacob-waterplay",
-   "no": 35,
-   "file": "photos/family/jacob-waterplay.webp",
-   "targets": [
-    "stop:jacob_ballas"
-   ],
-   "caption": "어린이 정원의 물놀이터예요.",
-   "role": "장소 대표",
-   "note": "",
-   "width": 703,
-   "height": 528,
-   "origin": "upload",
-   "sha256": "5c4e52d080c026b15ff40c1f2b82b2f345de96cffeaa1f7eee739423ba12bba9"
-  },
-  {
-   "id": "fp-yy-sign",
-   "no": 36,
-   "file": "photos/family/yy-sign.webp",
-   "targets": [
-    "stop:yy_kafei"
-   ],
-   "caption": "YY 카페이 디엔의 한자와 영문 간판이에요.",
-   "role": "입구",
-   "note": "",
-   "width": 937,
-   "height": 723,
-   "origin": "upload",
-   "sha256": "7f0fe57b0df246cd0e842277a65651ab93423432eeeff0bc0454351d845f230d"
-  },
-  {
-   "id": "fp-yy-bun",
-   "no": 37,
-   "file": "photos/family/yy-bun.webp",
-   "targets": [
-    "stop:yy_kafei"
-   ],
-   "caption": "도톰한 빵을 잘라 낸 모습이에요.",
-   "role": "메뉴 대표",
-   "note": "원본 하단 글씨 보존. 실제 메뉴명 확정 전 빵으로만 안내.",
-   "width": 663,
-   "height": 442,
-   "origin": "upload",
-   "sha256": "c0649f3fb904f8c793fdaaec2e2e98a1b70c9e3cf2c5025107dbed9dc13425e7"
-  },
-  {
-   "id": "fp-mustard-meal",
-   "no": 38,
-   "file": "photos/family/mustard-meal.webp",
-   "targets": [
-    "stop:mustard"
-   ],
-   "caption": "밥과 여러 가지 인도 요리를 한 상에 차렸어요.",
-   "role": "메뉴",
-   "note": "",
-   "width": 1018,
-   "height": 706,
-   "origin": "upload",
-   "sha256": "c08e30dace85678862b85c3c49e8ba9077707bf9bfc37a582482ac3ebbb2edb6"
-  },
-  {
-   "id": "fp-mustard-front",
-   "no": 39,
-   "file": "photos/family/mustard-front.webp",
-   "targets": [
-    "stop:mustard"
-   ],
-   "caption": "머스타드의 노란 입구와 간판이에요.",
-   "role": "입구",
-   "note": "",
-   "width": 804,
-   "height": 696,
-   "origin": "upload",
-   "sha256": "6082bdc4f9da01944e50637ad1469c0c064586a73771c8a8e68a02a9879b0e0b"
-  },
-  {
-   "id": "fp-blanco-prawn-mee",
-   "no": 40,
-   "file": "photos/family/blanco-prawn-mee.webp",
-   "targets": [
-    "stop:blanco"
-   ],
-   "caption": "새우국수와 곁들임을 담은 그릇들이에요.",
-   "role": "메뉴 대표",
-   "note": "",
-   "width": 1200,
-   "height": 800,
-   "origin": "upload",
-   "sha256": "d3cf01fc6b0deec6622b6875f909b7109f9dd8dccd1f99781a53c6a28e24ed17"
-  },
-  {
-   "id": "fp-blanco-front",
-   "no": 41,
-   "file": "photos/family/blanco-front.webp",
-   "targets": [
-    "stop:blanco"
-   ],
-   "caption": "블랑코 코트 프론 미의 빨간 간판이에요.",
-   "role": "입구",
-   "note": "",
-   "width": 1200,
-   "height": 800,
-   "origin": "upload",
-   "sha256": "c48b5fe47317a62bb5fa4518e33f40396c329c8fe92687c5c67aa7d005fadea4"
-  },
-  {
-   "id": "fp-blanco-order",
-   "no": 42,
-   "file": "photos/family/blanco-order.webp",
-   "targets": [
-    "stop:blanco"
-   ],
-   "caption": "사진 메뉴판 아래에서 주문해요.",
-   "role": "보조",
-   "note": "옛 메뉴판의 가격을 2027년 가격으로 옮기지 않음.",
-   "width": 1200,
-   "height": 800,
-   "origin": "upload",
-   "sha256": "06d5f8fc3d3c7f093168824d42c47f6654bbcbeb62bbb879092fcd5eb6ea16b2"
-  },
-  {
-   "id": "fp-library-marine",
-   "no": 43,
-   "file": "photos/family/library-marine.webp",
-   "targets": [
-    "stop:library"
-   ],
-   "caption": "물고기 장식과 바다 그림으로 꾸민 어린이 서가예요.",
-   "role": "장소 대표",
-   "note": "중앙공공도서관 B1 어린이 영역. 건물 외관과 구분.",
-   "width": 669,
-   "height": 446,
-   "origin": "upload",
-   "sha256": "02e72ad6b735f1b6cd37b66a01a3d479e87b3054a5701787201668a5e4136887"
-  },
-  {
-   "id": "fp-library-coral",
-   "no": 44,
-   "file": "photos/family/library-coral.webp",
-   "targets": [
-    "stop:library"
-   ],
-   "caption": "산호 모양 기둥을 둘러싼 어린이 독서 공간이에요.",
-   "role": "보조",
-   "note": "산호 모양 기둥. 나무 테마 도서관으로 표시하지 않음.",
-   "width": 669,
-   "height": 446,
-   "origin": "upload",
-   "sha256": "84d32a93dbf5871d8635d25abd3461e5c2bc80ce3fc5b1c64a860529ffcd4353"
-  },
-  {
-   "id": "fp-yutopia-front",
-   "no": 45,
-   "file": "photos/family/yutopia-front.webp",
-   "targets": [
-    "stop:yutopia"
-   ],
-   "caption": "분홍색 유토피아 간판이 보이는 가게 입구예요.",
-   "role": "입구",
-   "note": "",
-   "width": 718,
-   "height": 773,
-   "origin": "upload",
-   "sha256": "ce474d2afdbd2e0f6c972fd9bfcf31ac43250d88400006dd06d2e4a57f4f2b4e"
-  },
-  {
-   "id": "fp-old-hill-police-day",
-   "no": 46,
-   "file": "photos/family/old-hill-police-day.webp",
-   "targets": [
-    "stop:oldHillStreetPolice"
-   ],
-   "caption": "낮에 본 옛 힐 스트리트 경찰서의 무지개 덧창이에요.",
-   "role": "장소·숙소 대표",
-   "note": "장소·숙소에서 같은 상세 사용",
-   "width": 678,
-   "height": 626,
-   "origin": "upload",
-   "sha256": "c7a0afe1a8b066ae9c6512493f2a54cfd33490042f1bdbdbe9dca388e22ea6dc"
-  },
-  {
-   "id": "fp-old-hill-police-night",
-   "no": 47,
-   "file": "photos/family/old-hill-police-night.webp",
-   "targets": [
-    "stop:oldHillStreetPolice"
-   ],
-   "caption": "밤이 되면 창문마다 다른 색의 불빛이 보여요.",
-   "role": "상세 보조",
-   "note": "낮·밤 사진 비교, 야간 방문 일정 미추가",
-   "width": 715,
-   "height": 849,
-   "origin": "upload",
-   "sha256": "05a2b185e7eef8b673a1c7d5945270e3113aa13f16a7a3d194b4fd9b7c7b71cd"
-  },
-  {
-   "id": "fp-waterb-dusk",
-   "no": 48,
-   "file": "photos/family/waterb-dusk.webp",
-   "targets": [
-    "stop:cruiseWaterB"
-   ],
-   "caption": "해질 무렵 마리나베이 스카이라인을 지나는 워터비 선박이에요.",
-   "role": "워터비 대표",
-   "note": "운영사 미선택 시 ‘워터비 선박 예시’, 워터비 선택 시 일정과 상세의 대표",
-   "width": 1295,
-   "height": 863,
-   "origin": "upload",
-   "sha256": "d30f23d5bceeb377da6e3253b3fe6500a98e49e220de5697af6ccefffc0eb755"
-  },
-  {
-   "id": "fp-waterb-quay",
-   "no": 49,
-   "file": "photos/family/waterb-quay.webp",
-   "targets": [
-    "stop:cruiseWaterB"
-   ],
-   "caption": "클락키 강변 건물 앞을 지나는 붉은 워터비 배예요.",
-   "role": "상세 보조",
-   "note": "선체 RC281 표시 확인. 사진 속 배나 탑승 선착장 확정 금지",
-   "width": 1295,
-   "height": 863,
-   "origin": "upload",
-   "sha256": "f525ee26dc1d39ff8f06c0fc0f24914814233055d894ddd84492c80390a063e2"
-  },
-  {
-   "id": "fp-waterb-merlion",
-   "no": 50,
-   "file": "photos/family/waterb-merlion.webp",
-   "targets": [
-    "stop:cruiseWaterB"
-   ],
-   "caption": "머라이언이 물을 뿜는 앞쪽으로 워터비 배가 지나가요.",
-   "role": "상세 보조",
-   "note": "촬영 풍경 예시. 운항 경로·관람 시각 확정 금지",
-   "width": 1295,
-   "height": 827,
-   "origin": "upload",
-   "sha256": "74c7be85ccb024cc2a190195bf397d40224705ae44f785c65dcb2aea5557437f"
-  },
-  {
-   "id": "px-library-alcove",
-   "file": "photos/extra/library-alcove.webp",
-   "targets": [
-    "stop:library"
-   ],
-   "caption": "중앙공공도서관 실내 · 싱가포르 알코브 앞",
-   "width": 1800,
-   "height": 589,
-   "sha256": "179adec36e73c051c766587f0d85ca2aed5a2990f2d115b9ad0d4ff866721229",
-   "attribution": {
-    "page": "https://commons.wikimedia.org/wiki/File:CLib-pano.jpg",
-    "credit": "NoPhysicist",
-    "license": "CC0 1.0",
-    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "title": "CLib-pano.jpg",
-    "changes": "가로 또는 긴 변을 1800px 이내로 축소하고 WebP로 변환"
-   }
-  },
-  {
-   "id": "px-library-building",
-   "file": "photos/extra/library-building.webp",
-   "targets": [
-    "stop:library"
-   ],
-   "caption": "빅토리아 스트리트의 국립도서관 건물 외관 · 예전 모습",
-   "width": 1800,
-   "height": 1202,
-   "sha256": "926fd07bb621b01dabc46c10f15785c61a22b522a32e2de2bd5857d470c176c9",
-   "attribution": {
-    "page": "https://commons.wikimedia.org/wiki/File:National_Library,_Singapore,_2008.jpg",
-    "credit": "Kojach",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
-    "title": "National Library, Singapore, 2008.jpg",
-    "changes": "가로 또는 긴 변을 1800px 이내로 축소하고 WebP로 변환"
-   }
-  },
-  {
-   "id": "px-haji-lane-street",
-   "file": "photos/extra/haji-lane-street.webp",
-   "targets": [
-    "stop:haji"
-   ],
-   "caption": "하지 레인 거리 풍경 · 2018년 촬영",
-   "width": 1800,
-   "height": 1013,
-   "sha256": "332016e94093b066e77341bce469d2367700b9d37418be22cdf8e311c8b653b7",
-   "attribution": {
-    "page": "https://commons.wikimedia.org/wiki/File:Haji_Lane,_Arab_Street_Area,_Singapore_(44102902322).jpg",
-    "credit": "Fabio Achilli",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
-    "title": "Haji Lane, Arab Street Area, Singapore (44102902322).jpg",
-    "changes": "가로 또는 긴 변을 1800px 이내로 축소하고 WebP로 변환"
-   }
-  },
-  {
-   "id": "px-arab-street-lamps",
-   "file": "photos/extra/arab-street-lamps.webp",
-   "targets": [
-    "stop:arab"
-   ],
-   "caption": "아랍 스트리트의 조명 가게 · 2018년 촬영",
-   "width": 1800,
-   "height": 1013,
-   "sha256": "e5796231df33e11581541b64798b90850a6f6b401fab999f28eeb320da4696b2",
-   "attribution": {
-    "page": "https://commons.wikimedia.org/wiki/File:Arab_Street,_Singapore_(44150846751).jpg",
-    "credit": "Fabio Achilli",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
-    "title": "Arab Street, Singapore (44150846751).jpg",
-    "changes": "가로 또는 긴 변을 1800px 이내로 축소하고 WebP로 변환"
-   }
-  },
-  {
-   "id": "px-funan-urban-farm",
-   "file": "photos/extra/funan-urban-farm.webp",
-   "targets": [
-    "stop:farm",
-    "stop:funan"
-   ],
-   "caption": "푸난 어번 팜의 입구 표지예요.",
-   "width": 1024,
-   "height": 577,
-   "sha256": "c6027c5c741a4336e2ea9355335d0c0934a14cf8fb184a81b01c1ea1b4489718",
-   "attribution": {
-    "page": "https://www.flickr.com/photos/j0035002_2/48167192617",
-    "credit": "GT#2...Off permanently",
-    "license": "Public Domain Mark 1.0",
-    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-    "title": "Funan IT mall - urban farm to bring a dash of green into the city",
-    "changes": "1024px 공개 사진을 자르거나 확대하지 않고 WebP로 변환"
-   }
-  },
-  {
-   "id": "px-funan-urban-farm-hydroponics",
-   "file": "photos/extra/funan-urban-farm-hydroponics.webp",
-   "targets": [
-    "stop:farm"
-   ],
-   "caption": "층층이 놓인 재배대에서 식물이 자라요.",
-   "width": 1024,
-   "height": 512,
-   "sha256": "61a8e6a3bbe6058962b146d909531cfb8fd6c71e53e9201b15dce003f9aa7e0a",
-   "attribution": {
-    "page": "https://www.flickr.com/photos/j0035002_2/48167117166",
-    "credit": "GT#2...Off permanently",
-    "license": "Public Domain Mark 1.0",
-    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-    "title": "Funan IT mall - urban farm hydroponic system",
-    "changes": "1024px 공개 사진을 자르거나 확대하지 않고 WebP로 변환"
-   }
-  },
-  {
-   "id": "px-funan-rooftop-view",
-   "file": "photos/extra/funan-rooftop-view.webp",
-   "targets": [
-    "stop:roof"
-   ],
-   "caption": "푸난 옥상에서 내려다본 싱가포르 시내예요.",
-   "width": 1024,
-   "height": 683,
-   "sha256": "b371a34f9a6f44f9bf26b574bad11183dd03bf5bf9a8df1eab5b5c5b110e5049",
-   "attribution": {
-    "page": "https://www.flickr.com/photos/25802865@N08/53058189061",
-    "credit": "Choo Yut Shing",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
-    "title": "City Skyline",
-    "changes": "1024px 공개 사진을 자르거나 확대하지 않고 WebP로 변환"
-   }
-  }
- ]
+  "_comment": "2026-12-05 업로드 사진 50장(가족이 앱 게시 권한 확인, 촬영자·라이선스 추정 금지)과 공개 자료 사진. 13번(코피 주문표 참고)·34번(휴장 중인 트리하우스 미끄럼틀)은 보관만 하고 화면에 내지 않아요. 원본 드라이브 주소는 넣지 않아요.",
+  "photos": [
+    {
+      "id": "fp-owl",
+      "no": 1,
+      "file": "photos/family/owl.webp",
+      "targets": [
+        "stop:gifts",
+        "stop:drinks"
+      ],
+      "caption": "OWL 인스턴트 커피 포장이에요.",
+      "role": "상세",
+      "note": "",
+      "width": 492,
+      "height": 492,
+      "origin": "upload",
+      "sha256": "b72cb693273c941af62e2a1d24c93f5d049b6b64aa631cab7268c8a77eed29f9"
+    },
+    {
+      "id": "fp-irvins",
+      "no": 2,
+      "file": "photos/family/irvins.webp",
+      "targets": [
+        "stop:gifts"
+      ],
+      "caption": "어빈스의 솔티드 에그 생선껍질 스낵이에요.",
+      "role": "상세",
+      "note": "",
+      "width": 1070,
+      "height": 1070,
+      "origin": "upload",
+      "sha256": "5a4f09b97aabf01aa57fb3709493a228c6af3c6932bb067540ad839f7119670f"
+    },
+    {
+      "id": "fp-bengawan-display",
+      "no": 3,
+      "file": "photos/family/bengawan-display.webp",
+      "targets": [
+        "stop:gifts",
+        "stop:jewel"
+      ],
+      "caption": "벵가완 솔로의 알록달록한 과자와 케이크 진열대예요.",
+      "role": "상세",
+      "note": "선물 상자가 아닌 진열대",
+      "width": 1000,
+      "height": 750,
+      "origin": "upload",
+      "sha256": "ba04bfac080cdaab5525d701f657ff5becfd13fc4231fb0bf44ea1feababd57b"
+    },
+    {
+      "id": "fp-bengawan-shop",
+      "no": 4,
+      "file": "photos/family/bengawan-shop.webp",
+      "targets": [
+        "stop:gifts",
+        "stop:jewel"
+      ],
+      "caption": "벵가완 솔로 매장 간판이에요.",
+      "role": "보조",
+      "note": "공항 지점으로 특정하지 않음",
+      "width": 1000,
+      "height": 1000,
+      "origin": "upload",
+      "sha256": "fca8e3974bae82f783618461ecdafb2710bc81703dc9eb2429922ea1f68119bf"
+    },
+    {
+      "id": "fp-chilli-crab-sauce",
+      "no": 5,
+      "file": "photos/family/chilli-crab-sauce.webp",
+      "targets": [
+        "stop:gifts"
+      ],
+      "caption": "집에서 조리하는 칠리크랩 소스 포장이에요.",
+      "role": "상세",
+      "note": "제품·선물 예시. 매장 재고 미확인",
+      "width": 463,
+      "height": 463,
+      "origin": "upload",
+      "sha256": "7a0083dba00111f2fd3d8ac839e54882d2cfd15123d1f01920095d1bebab5cf4"
+    },
+    {
+      "id": "fp-twg",
+      "no": 6,
+      "file": "photos/family/twg.webp",
+      "targets": [
+        "stop:gifts",
+        "stop:jewel"
+      ],
+      "caption": "TWG 차가 담긴 선물 세트예요.",
+      "role": "상세",
+      "note": "",
+      "width": 693,
+      "height": 519,
+      "origin": "upload",
+      "sha256": "51b5a1a00bff2f7f49f63c22051cadd52d04956c6ca733c903ee0b7e4198c62f"
+    },
+    {
+      "id": "fp-heytea-cup",
+      "no": 7,
+      "file": "photos/family/heytea-cup.webp",
+      "targets": [
+        "stop:drinks"
+      ],
+      "caption": "헤이티의 음료 한 잔이에요.",
+      "role": "상세",
+      "note": "음료 종류·차지 제품으로 오인 금지",
+      "width": 362,
+      "height": 403,
+      "origin": "upload",
+      "sha256": "d63ccdbb39ad8871f90806575be6b438ccf9d70ac62fe3787e833b89b29dae83",
+      "small": true
+    },
+    {
+      "id": "fp-heytea-shop",
+      "no": 8,
+      "file": "photos/family/heytea-shop.webp",
+      "targets": [
+        "stop:drinks"
+      ],
+      "caption": "헤이티 매장 간판이에요.",
+      "role": "보조",
+      "note": "지점 미확인, 차지 외관 대용 금지",
+      "width": 404,
+      "height": 561,
+      "origin": "upload",
+      "sha256": "3534c2236ab8a7a1d3f5b48fc9cd2cab62bdadb3f9dfe5d3be1fc3d6da60f927"
+    },
+    {
+      "id": "fp-kaya",
+      "no": 9,
+      "file": "photos/family/kaya.webp",
+      "targets": [
+        "stop:gifts",
+        "stop:yakun"
+      ],
+      "caption": "야쿤의 카야잼 병과 토스트예요.",
+      "role": "상세",
+      "note": "",
+      "width": 874,
+      "height": 704,
+      "origin": "upload",
+      "sha256": "ef5c74803be5b4fa92ce022391c116dc34c6bb45a5b290e55114dcc4846816e7"
+    },
+    {
+      "id": "fp-yakun-breakfast",
+      "no": 10,
+      "file": "photos/family/yakun-breakfast.webp",
+      "targets": [
+        "stop:yakun"
+      ],
+      "caption": "카야 토스트와 따뜻한 음료를 함께 주문할 수 있어요.",
+      "role": "음식 대표",
+      "note": "브랜드 음식 예시. 사진의 촬영 지점 미확인",
+      "width": 1168,
+      "height": 581,
+      "origin": "upload",
+      "sha256": "7dff6675d2e953e7db4c0db8ac02a97201fdb7e4a81584cfc912d42b3ed9cd41"
+    },
+    {
+      "id": "fp-bakery-pastries",
+      "no": 11,
+      "file": "photos/family/bakery-pastries.webp",
+      "targets": [
+        "stop:snacks"
+      ],
+      "caption": "진열대에 놓인 페이스트리예요.",
+      "role": "보조",
+      "note": "빵 진열 예시. 래플스 시티 실사진이라고 단정하지 않음",
+      "width": 881,
+      "height": 661,
+      "origin": "upload",
+      "sha256": "818a3e152d20151813a80e970237db91639144d07961779de40329e738bced1d"
+    },
+    {
+      "id": "fp-bakery-croissants",
+      "no": 12,
+      "file": "photos/family/bakery-croissants.webp",
+      "targets": [
+        "stop:snacks"
+      ],
+      "caption": "버터 크루아상을 비롯한 여러 가지 빵이에요.",
+      "role": "음식 대표",
+      "note": "푸난몰 빵집 연결 제거. 래플스 시티의 실물 진열이라고 단정하지 않음",
+      "width": 881,
+      "height": 657,
+      "origin": "upload",
+      "sha256": "1f4ad256a0b4539ac57f285f1f2bf671b665fc16c6c7fc2fe0057c0f779df098"
+    },
+    {
+      "id": "fp-kopi-menu-reference",
+      "no": 13,
+      "file": "photos/family/kopi-menu-reference.webp",
+      "targets": [
+        "stop:drinks"
+      ],
+      "caption": "코피와 테의 조합을 컵 그림으로 나타낸 음료 주문표예요.",
+      "role": "참고 보관",
+      "note": "원래 파일명 b38-bakery.PNG와 피사체 불일치. 공개판은 기존 자체 제작 b21-kopi 도안과 텍스트 표 우선.",
+      "width": 870,
+      "height": 645,
+      "origin": "upload",
+      "sha256": "e7cf3f674527f51065b230a8c53d815e38252736ee9c05763701058ec4d789ef",
+      "hide": true
+    },
+    {
+      "id": "fp-fairprice-sign",
+      "no": 14,
+      "file": "photos/family/fairprice-sign.webp",
+      "targets": [
+        "stop:funan",
+        "stop:market"
+      ],
+      "caption": "페어프라이스 파이니스트 간판이에요.",
+      "role": "브랜드 참고",
+      "note": "브랜드 간판만 식별. 푸난점과 클락키점 지도 핀을 분리하고 어느 한 지점 실사진이라고 쓰지 않음.",
+      "width": 1042,
+      "height": 704,
+      "origin": "upload",
+      "sha256": "f3eb1a3db03b9b501350f23f617b52b2951c34417898a63fff1d44cc3d4ddac1"
+    },
+    {
+      "id": "fp-trapizza-pizza",
+      "no": 15,
+      "file": "photos/family/trapizza-pizza.webp",
+      "targets": [
+        "stop:trapizza"
+      ],
+      "caption": "잎채소를 올린 얇은 피자예요.",
+      "role": "메뉴 대표",
+      "note": "",
+      "width": 714,
+      "height": 805,
+      "origin": "upload",
+      "sha256": "0ee78ce4c5fb3010c84e42a697b23562daac5c6aaacfec2217a0d56be181beee"
+    },
+    {
+      "id": "fp-trapizza-front",
+      "no": 16,
+      "file": "photos/family/trapizza-front.webp",
+      "targets": [
+        "stop:trapizza"
+      ],
+      "caption": "야자수 아래 트라피자 간판을 찾아보세요.",
+      "role": "입구",
+      "note": "",
+      "width": 1067,
+      "height": 643,
+      "origin": "upload",
+      "sha256": "226405b0cc0056cdbf54e50df459921fd9973e30b210681a2bc2dcc5456d3164"
+    },
+    {
+      "id": "fp-yakun-sign",
+      "no": 17,
+      "file": "photos/family/yakun-sign.webp",
+      "targets": [
+        "stop:yakun",
+        "stop:funan"
+      ],
+      "caption": "야쿤 카야 토스트 간판이에요.",
+      "role": "브랜드 참고",
+      "note": "브랜드 매장 간판. 푸난점 실사진으로 확정하지 않음",
+      "width": 887,
+      "height": 777,
+      "origin": "upload",
+      "sha256": "c16f65934db01feed390c2013774d113179e1447ff03ce20cd9127093b4f8a41"
+    },
+    {
+      "id": "fp-yakun-toast",
+      "no": 18,
+      "file": "photos/family/yakun-toast.webp",
+      "targets": [
+        "stop:yakun"
+      ],
+      "caption": "바삭하게 구운 토스트를 반으로 잘라 내요.",
+      "role": "보조",
+      "note": "",
+      "width": 1080,
+      "height": 628,
+      "origin": "upload",
+      "sha256": "89bd8cf68cbff911b1b5c2446333696261f813d7c677703f5819675de22eb54a"
+    },
+    {
+      "id": "fp-wings-bird",
+      "no": 19,
+      "file": "photos/family/wings-bird.webp",
+      "targets": [
+        "stop:wings"
+      ],
+      "caption": "윙즈 오브 타임에서 새 모양 영상이 무대를 채워요.",
+      "role": "작은 보조",
+      "note": "불꽃이 아니라 무대 영상",
+      "width": 400,
+      "height": 267,
+      "origin": "upload",
+      "sha256": "0bde564e5b70bd6ba888514f5d9c7701d32c817ceb304db3bd1aacc0690e4f93",
+      "small": true
+    },
+    {
+      "id": "fp-wings-lasers",
+      "no": 20,
+      "file": "photos/family/wings-lasers.webp",
+      "targets": [
+        "stop:wings"
+      ],
+      "caption": "윙즈 오브 타임 무대의 레이저와 조명이에요.",
+      "role": "작은 보조",
+      "note": "불꽃이 아니라 레이저 조명",
+      "width": 400,
+      "height": 267,
+      "origin": "upload",
+      "sha256": "20dc1467ff4af76c1a5886dc060e8931f28ba5caf469dcc812506e82663887ad",
+      "small": true
+    },
+    {
+      "id": "fp-supertree-show",
+      "no": 21,
+      "file": "photos/family/supertree-show.webp",
+      "targets": [
+        "stop:supertree"
+      ],
+      "caption": "밤이 되면 슈퍼트리에 색색의 조명이 켜져요.",
+      "role": "작은 보조",
+      "note": "",
+      "width": 400,
+      "height": 242,
+      "origin": "upload",
+      "sha256": "0def81d27d8eb751c3242342e326671d274dc7a8f66a5ba515c84041bf26a38a",
+      "small": true
+    },
+    {
+      "id": "fp-sentosa-luge-track",
+      "no": 22,
+      "file": "photos/family/sentosa-luge-track.webp",
+      "targets": [
+        "stop:siloso"
+      ],
+      "caption": "센토사 루지 카트가 굽은 트랙을 내려와요.",
+      "role": "선택 체험 작은 사진",
+      "note": "새 고정 일정 없음. 실로소 상세 안에서만 센토사 루지 참고 사진으로 사용.",
+      "width": 400,
+      "height": 267,
+      "origin": "upload",
+      "sha256": "3dcb4184001df14fb531f6c3a92dfe6a54c59ab2a074838c02a05fcd32252a2c",
+      "small": true
+    },
+    {
+      "id": "fp-sentosa-luge-carts",
+      "no": 23,
+      "file": "photos/family/sentosa-luge-carts.webp",
+      "targets": [
+        "stop:siloso"
+      ],
+      "caption": "루지 카트와 머리 위를 지나는 리프트예요.",
+      "role": "선택 체험 작은 사진",
+      "note": "모노레일/스카이헬릭스 사진으로 연결 금지. 탑승 가능 연령·키 임의 표기 금지.",
+      "width": 400,
+      "height": 299,
+      "origin": "upload",
+      "sha256": "bef1a86d3bbb6354e63cc82b1fc095d690681dca970a4ed3ea2451ab22c05e6f",
+      "small": true
+    },
+    {
+      "id": "fp-sentosa-coast-islands",
+      "no": 24,
+      "file": "photos/family/sentosa-coast-islands.webp",
+      "targets": [
+        "stop:siloso"
+      ],
+      "caption": "높은 곳에서 본 센토사 해변 일대예요.",
+      "role": "작은 보조",
+      "note": "파일명은 실로소. 촬영 지점 근거가 없어 센토사 해변 일대로 안내.",
+      "width": 400,
+      "height": 267,
+      "origin": "upload",
+      "sha256": "fa9f75348e9769bdf1b8e467b5594b224398e0259ef1174d5fe9435430258b31",
+      "small": true
+    },
+    {
+      "id": "fp-sentosa-coast-beach",
+      "no": 25,
+      "file": "photos/family/sentosa-coast-beach.webp",
+      "targets": [
+        "stop:siloso"
+      ],
+      "caption": "센토사 해안의 모래사장과 작은 섬들이에요.",
+      "role": "작은 보조",
+      "note": "파일명은 실로소. 촬영 지점 근거가 없어 센토사 해변 일대로 안내.",
+      "width": 400,
+      "height": 225,
+      "origin": "upload",
+      "sha256": "1985a6c62f3e375b9048befa0aafe3510c65159a3a1a423ff1fba3b25dd26a55",
+      "small": true
+    },
+    {
+      "id": "fp-merlion-photo-pose",
+      "no": 26,
+      "file": "photos/family/merlion-photo-pose.webp",
+      "targets": [
+        "stop:merlion"
+      ],
+      "caption": "머라이언 물줄기를 입으로 받는 듯한 사진을 찍어 보세요.",
+      "role": "작은 보조",
+      "note": "",
+      "width": 400,
+      "height": 267,
+      "origin": "upload",
+      "sha256": "d68249308274a5ae88c8cc86793be3625c70e9e52a877d3a9358a19863fb6b94",
+      "small": true
+    },
+    {
+      "id": "fp-merlion-night",
+      "no": 27,
+      "file": "photos/family/merlion-night.webp",
+      "targets": [
+        "stop:merlion"
+      ],
+      "caption": "밤에 조명을 밝힌 머라이언이에요.",
+      "role": "작은 보조",
+      "note": "가족 방문은 오전. 야간 별도 일정 없음.",
+      "width": 400,
+      "height": 267,
+      "origin": "upload",
+      "sha256": "a741f96ad3064b3079c52baf89b2554eafd6037ef07916917761de1d3e6f0e3d",
+      "small": true
+    },
+    {
+      "id": "fp-merlion-bay",
+      "no": 28,
+      "file": "photos/family/merlion-bay.webp",
+      "targets": [
+        "stop:merlion",
+        "stop:waterfront"
+      ],
+      "caption": "머라이언 너머로 마리나 베이 샌즈가 보여요.",
+      "role": "작은 보조",
+      "note": "",
+      "width": 400,
+      "height": 267,
+      "origin": "upload",
+      "sha256": "5dfdafbabc0dc581f9fd5443829bd6c51adcad5e2de620db4cea11c1ba028ef3",
+      "small": true
+    },
+    {
+      "id": "fp-arab-mosque-day",
+      "no": 29,
+      "file": "photos/family/arab-mosque-day.webp",
+      "targets": [
+        "stop:arab"
+      ],
+      "caption": "야자수 사이로 술탄 모스크의 금빛 돔이 보여요.",
+      "role": "작은 보조",
+      "note": "",
+      "width": 400,
+      "height": 267,
+      "origin": "upload",
+      "sha256": "d39627943d902d218d00a8ac93a484f0836bbfbd36dff6a1bb8b50a373020cee",
+      "small": true
+    },
+    {
+      "id": "fp-arab-mosque-dusk",
+      "no": 30,
+      "file": "photos/family/arab-mosque-dusk.webp",
+      "targets": [
+        "stop:arab"
+      ],
+      "caption": "아치 너머로 보이는 해 질 무렵의 술탄 모스크예요.",
+      "role": "작은 보조",
+      "note": "골목명 추정 금지, 술탄 모스크 주변 전경으로 표시",
+      "width": 400,
+      "height": 267,
+      "origin": "upload",
+      "sha256": "5ed68e14fe2ce5d2c79d5df79c2ffe0f7e2dd7ff1dc5e360b83adc85e8b27a3a",
+      "small": true
+    },
+    {
+      "id": "fp-haji-shophouses",
+      "no": 31,
+      "file": "photos/family/haji-shophouses.webp",
+      "targets": [
+        "stop:haji"
+      ],
+      "caption": "하지 레인에는 낮은 상점들이 골목 양옆으로 이어져요.",
+      "role": "작은 보조",
+      "note": "",
+      "width": 400,
+      "height": 267,
+      "origin": "upload",
+      "sha256": "25751c5441712246bbbdc291e801c0801462fb23589516d65103f2c8e77e9d44",
+      "small": true
+    },
+    {
+      "id": "fp-haji-colour",
+      "no": 32,
+      "file": "photos/family/haji-colour.webp",
+      "targets": [
+        "stop:haji"
+      ],
+      "caption": "하지 레인의 알록달록한 가게와 벽화예요.",
+      "role": "작은 보조",
+      "note": "",
+      "width": 400,
+      "height": 266,
+      "origin": "upload",
+      "sha256": "d40d558a884afe7783cb18244cd4b6dc2e9c1f4b951e57fd8a25b0e24e4f0641",
+      "small": true
+    },
+    {
+      "id": "fp-skyhelix",
+      "no": 33,
+      "file": "photos/family/skyhelix.webp",
+      "targets": [
+        "stop:skyhelix"
+      ],
+      "caption": "전망 기구 스카이헬릭스와 센토사 앞바다예요.",
+      "role": "장소 대표",
+      "note": "",
+      "width": 954,
+      "height": 635,
+      "origin": "upload",
+      "sha256": "4b2535dca4f42cddebf13b85a31ef8f9590d099258ec31d4ee8376e6500e49bd"
+    },
+    {
+      "id": "fp-jacob-slides",
+      "no": 34,
+      "file": "photos/family/jacob-slides.webp",
+      "targets": [
+        "stop:jacob_ballas"
+      ],
+      "caption": "나무 놀이터의 빨간 미끄럼틀이에요.",
+      "role": "참고 보관",
+      "note": "트리하우스 휴장 공지. 여행일 이용 가능 여부 확인 전 체험을 권하는 사진으로 노출하지 않음.",
+      "width": 1200,
+      "height": 900,
+      "origin": "upload",
+      "sha256": "8dfa8bf000166bcc023f476c9a2163bd4b196b8e9a553cccbb1ffe1b5ac0e9dd",
+      "hide": true
+    },
+    {
+      "id": "fp-jacob-waterplay",
+      "no": 35,
+      "file": "photos/family/jacob-waterplay.webp",
+      "targets": [
+        "stop:jacob_ballas"
+      ],
+      "caption": "어린이 정원의 물놀이터예요.",
+      "role": "장소 대표",
+      "note": "",
+      "width": 703,
+      "height": 528,
+      "origin": "upload",
+      "sha256": "5c4e52d080c026b15ff40c1f2b82b2f345de96cffeaa1f7eee739423ba12bba9"
+    },
+    {
+      "id": "fp-yy-sign",
+      "no": 36,
+      "file": "photos/family/yy-sign.webp",
+      "targets": [
+        "stop:yy_kafei"
+      ],
+      "caption": "YY 카페이 디엔의 한자와 영문 간판이에요.",
+      "role": "입구",
+      "note": "",
+      "width": 937,
+      "height": 723,
+      "origin": "upload",
+      "sha256": "7f0fe57b0df246cd0e842277a65651ab93423432eeeff0bc0454351d845f230d"
+    },
+    {
+      "id": "fp-yy-bun",
+      "no": 37,
+      "file": "photos/family/yy-bun.webp",
+      "targets": [
+        "stop:yy_kafei"
+      ],
+      "caption": "도톰한 빵을 잘라 낸 모습이에요.",
+      "role": "메뉴 대표",
+      "note": "원본 하단 글씨 보존. 실제 메뉴명 확정 전 빵으로만 안내.",
+      "width": 663,
+      "height": 442,
+      "origin": "upload",
+      "sha256": "c0649f3fb904f8c793fdaaec2e2e98a1b70c9e3cf2c5025107dbed9dc13425e7"
+    },
+    {
+      "id": "fp-mustard-meal",
+      "no": 38,
+      "file": "photos/family/mustard-meal.webp",
+      "targets": [
+        "stop:mustard"
+      ],
+      "caption": "밥과 여러 가지 인도 요리를 한 상에 차렸어요.",
+      "role": "메뉴",
+      "note": "",
+      "width": 1018,
+      "height": 706,
+      "origin": "upload",
+      "sha256": "c08e30dace85678862b85c3c49e8ba9077707bf9bfc37a582482ac3ebbb2edb6"
+    },
+    {
+      "id": "fp-mustard-front",
+      "no": 39,
+      "file": "photos/family/mustard-front.webp",
+      "targets": [
+        "stop:mustard"
+      ],
+      "caption": "머스타드의 노란 입구와 간판이에요.",
+      "role": "입구",
+      "note": "",
+      "width": 804,
+      "height": 696,
+      "origin": "upload",
+      "sha256": "6082bdc4f9da01944e50637ad1469c0c064586a73771c8a8e68a02a9879b0e0b"
+    },
+    {
+      "id": "fp-blanco-prawn-mee",
+      "no": 40,
+      "file": "photos/family/blanco-prawn-mee.webp",
+      "targets": [
+        "stop:blanco"
+      ],
+      "caption": "새우국수와 곁들임을 담은 그릇들이에요.",
+      "role": "메뉴 대표",
+      "note": "",
+      "width": 1200,
+      "height": 800,
+      "origin": "upload",
+      "sha256": "d3cf01fc6b0deec6622b6875f909b7109f9dd8dccd1f99781a53c6a28e24ed17"
+    },
+    {
+      "id": "fp-blanco-front",
+      "no": 41,
+      "file": "photos/family/blanco-front.webp",
+      "targets": [
+        "stop:blanco"
+      ],
+      "caption": "블랑코 코트 프론 미의 빨간 간판이에요.",
+      "role": "입구",
+      "note": "",
+      "width": 1200,
+      "height": 800,
+      "origin": "upload",
+      "sha256": "c48b5fe47317a62bb5fa4518e33f40396c329c8fe92687c5c67aa7d005fadea4"
+    },
+    {
+      "id": "fp-blanco-order",
+      "no": 42,
+      "file": "photos/family/blanco-order.webp",
+      "targets": [
+        "stop:blanco"
+      ],
+      "caption": "사진 메뉴판 아래에서 주문해요.",
+      "role": "보조",
+      "note": "옛 메뉴판의 가격을 2027년 가격으로 옮기지 않음.",
+      "width": 1200,
+      "height": 800,
+      "origin": "upload",
+      "sha256": "06d5f8fc3d3c7f093168824d42c47f6654bbcbeb62bbb879092fcd5eb6ea16b2"
+    },
+    {
+      "id": "fp-library-marine",
+      "no": 43,
+      "file": "photos/family/library-marine.webp",
+      "targets": [
+        "stop:library"
+      ],
+      "caption": "물고기 장식과 바다 그림으로 꾸민 어린이 서가예요.",
+      "role": "장소 대표",
+      "note": "중앙공공도서관 B1 어린이 영역. 건물 외관과 구분.",
+      "width": 669,
+      "height": 446,
+      "origin": "upload",
+      "sha256": "02e72ad6b735f1b6cd37b66a01a3d479e87b3054a5701787201668a5e4136887"
+    },
+    {
+      "id": "fp-library-coral",
+      "no": 44,
+      "file": "photos/family/library-coral.webp",
+      "targets": [
+        "stop:library"
+      ],
+      "caption": "산호 모양 기둥을 둘러싼 어린이 독서 공간이에요.",
+      "role": "보조",
+      "note": "산호 모양 기둥. 나무 테마 도서관으로 표시하지 않음.",
+      "width": 669,
+      "height": 446,
+      "origin": "upload",
+      "sha256": "84d32a93dbf5871d8635d25abd3461e5c2bc80ce3fc5b1c64a860529ffcd4353"
+    },
+    {
+      "id": "fp-yutopia-front",
+      "no": 45,
+      "file": "photos/family/yutopia-front.webp",
+      "targets": [
+        "stop:yutopia"
+      ],
+      "caption": "분홍색 유토피아 간판이 보이는 가게 입구예요.",
+      "role": "입구",
+      "note": "",
+      "width": 718,
+      "height": 773,
+      "origin": "upload",
+      "sha256": "ce474d2afdbd2e0f6c972fd9bfcf31ac43250d88400006dd06d2e4a57f4f2b4e"
+    },
+    {
+      "id": "fp-old-hill-police-day",
+      "no": 46,
+      "file": "photos/family/old-hill-police-day.webp",
+      "targets": [
+        "stop:oldHillStreetPolice"
+      ],
+      "caption": "낮에 본 옛 힐 스트리트 경찰서의 무지개 덧창이에요.",
+      "role": "장소·숙소 대표",
+      "note": "장소·숙소에서 같은 상세 사용",
+      "width": 678,
+      "height": 626,
+      "origin": "upload",
+      "sha256": "c7a0afe1a8b066ae9c6512493f2a54cfd33490042f1bdbdbe9dca388e22ea6dc"
+    },
+    {
+      "id": "fp-old-hill-police-night",
+      "no": 47,
+      "file": "photos/family/old-hill-police-night.webp",
+      "targets": [
+        "stop:oldHillStreetPolice"
+      ],
+      "caption": "밤이 되면 창문마다 다른 색의 불빛이 보여요.",
+      "role": "상세 보조",
+      "note": "낮·밤 사진 비교, 야간 방문 일정 미추가",
+      "width": 715,
+      "height": 849,
+      "origin": "upload",
+      "sha256": "05a2b185e7eef8b673a1c7d5945270e3113aa13f16a7a3d194b4fd9b7c7b71cd"
+    },
+    {
+      "id": "fp-waterb-dusk",
+      "no": 48,
+      "file": "photos/family/waterb-dusk.webp",
+      "targets": [
+        "stop:cruiseWaterB"
+      ],
+      "caption": "해질 무렵 마리나베이 스카이라인을 지나는 워터비 선박이에요.",
+      "role": "워터비 대표",
+      "note": "운영사 미선택 시 ‘워터비 선박 예시’, 워터비 선택 시 일정과 상세의 대표",
+      "width": 1295,
+      "height": 863,
+      "origin": "upload",
+      "sha256": "d30f23d5bceeb377da6e3253b3fe6500a98e49e220de5697af6ccefffc0eb755"
+    },
+    {
+      "id": "fp-waterb-quay",
+      "no": 49,
+      "file": "photos/family/waterb-quay.webp",
+      "targets": [
+        "stop:cruiseWaterB"
+      ],
+      "caption": "클락키 강변 건물 앞을 지나는 붉은 워터비 배예요.",
+      "role": "상세 보조",
+      "note": "선체 RC281 표시 확인. 사진 속 배나 탑승 선착장 확정 금지",
+      "width": 1295,
+      "height": 863,
+      "origin": "upload",
+      "sha256": "f525ee26dc1d39ff8f06c0fc0f24914814233055d894ddd84492c80390a063e2"
+    },
+    {
+      "id": "fp-waterb-merlion",
+      "no": 50,
+      "file": "photos/family/waterb-merlion.webp",
+      "targets": [
+        "stop:cruiseWaterB"
+      ],
+      "caption": "머라이언이 물을 뿜는 앞쪽으로 워터비 배가 지나가요.",
+      "role": "상세 보조",
+      "note": "촬영 풍경 예시. 운항 경로·관람 시각 확정 금지",
+      "width": 1295,
+      "height": 827,
+      "origin": "upload",
+      "sha256": "74c7be85ccb024cc2a190195bf397d40224705ae44f785c65dcb2aea5557437f"
+    },
+    {
+      "id": "px-library-alcove",
+      "file": "photos/extra/library-alcove.webp",
+      "targets": [
+        "stop:library"
+      ],
+      "caption": "중앙공공도서관 실내 · 싱가포르 알코브 앞",
+      "width": 1800,
+      "height": 589,
+      "sha256": "179adec36e73c051c766587f0d85ca2aed5a2990f2d115b9ad0d4ff866721229",
+      "attribution": {
+        "page": "https://commons.wikimedia.org/wiki/File:CLib-pano.jpg",
+        "credit": "NoPhysicist",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "title": "CLib-pano.jpg",
+        "changes": "가로 또는 긴 변을 1800px 이내로 축소하고 WebP로 변환"
+      }
+    },
+    {
+      "id": "px-library-building",
+      "file": "photos/extra/library-building.webp",
+      "targets": [
+        "stop:library"
+      ],
+      "caption": "빅토리아 스트리트의 국립도서관 건물 외관 · 예전 모습",
+      "width": 1800,
+      "height": 1202,
+      "sha256": "926fd07bb621b01dabc46c10f15785c61a22b522a32e2de2bd5857d470c176c9",
+      "attribution": {
+        "page": "https://commons.wikimedia.org/wiki/File:National_Library,_Singapore,_2008.jpg",
+        "credit": "Kojach",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "title": "National Library, Singapore, 2008.jpg",
+        "changes": "가로 또는 긴 변을 1800px 이내로 축소하고 WebP로 변환"
+      }
+    },
+    {
+      "id": "px-haji-lane-street",
+      "file": "photos/extra/haji-lane-street.webp",
+      "targets": [
+        "stop:haji"
+      ],
+      "caption": "하지 레인 거리 풍경 · 2018년 촬영",
+      "width": 1800,
+      "height": 1013,
+      "sha256": "332016e94093b066e77341bce469d2367700b9d37418be22cdf8e311c8b653b7",
+      "attribution": {
+        "page": "https://commons.wikimedia.org/wiki/File:Haji_Lane,_Arab_Street_Area,_Singapore_(44102902322).jpg",
+        "credit": "Fabio Achilli",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "title": "Haji Lane, Arab Street Area, Singapore (44102902322).jpg",
+        "changes": "가로 또는 긴 변을 1800px 이내로 축소하고 WebP로 변환"
+      }
+    },
+    {
+      "id": "px-arab-street-lamps",
+      "file": "photos/extra/arab-street-lamps.webp",
+      "targets": [
+        "stop:arab"
+      ],
+      "caption": "아랍 스트리트의 조명 가게 · 2018년 촬영",
+      "width": 1800,
+      "height": 1013,
+      "sha256": "e5796231df33e11581541b64798b90850a6f6b401fab999f28eeb320da4696b2",
+      "attribution": {
+        "page": "https://commons.wikimedia.org/wiki/File:Arab_Street,_Singapore_(44150846751).jpg",
+        "credit": "Fabio Achilli",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "title": "Arab Street, Singapore (44150846751).jpg",
+        "changes": "가로 또는 긴 변을 1800px 이내로 축소하고 WebP로 변환"
+      }
+    },
+    {
+      "id": "px-funan-urban-farm",
+      "file": "photos/extra/funan-urban-farm.webp",
+      "targets": [
+        "stop:farm",
+        "stop:funan"
+      ],
+      "caption": "푸난 어번 팜의 입구 표지예요.",
+      "width": 1024,
+      "height": 577,
+      "sha256": "c6027c5c741a4336e2ea9355335d0c0934a14cf8fb184a81b01c1ea1b4489718",
+      "attribution": {
+        "page": "https://www.flickr.com/photos/j0035002_2/48167192617",
+        "credit": "GT#2...Off permanently",
+        "license": "Public Domain Mark 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "title": "Funan IT mall - urban farm to bring a dash of green into the city",
+        "changes": "1024px 공개 사진을 자르거나 확대하지 않고 WebP로 변환"
+      }
+    },
+    {
+      "id": "px-funan-urban-farm-hydroponics",
+      "file": "photos/extra/funan-urban-farm-hydroponics.webp",
+      "targets": [
+        "stop:farm"
+      ],
+      "caption": "층층이 놓인 재배대에서 식물이 자라요.",
+      "width": 1024,
+      "height": 512,
+      "sha256": "61a8e6a3bbe6058962b146d909531cfb8fd6c71e53e9201b15dce003f9aa7e0a",
+      "attribution": {
+        "page": "https://www.flickr.com/photos/j0035002_2/48167117166",
+        "credit": "GT#2...Off permanently",
+        "license": "Public Domain Mark 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "title": "Funan IT mall - urban farm hydroponic system",
+        "changes": "1024px 공개 사진을 자르거나 확대하지 않고 WebP로 변환"
+      }
+    },
+    {
+      "id": "px-funan-rooftop-view",
+      "file": "photos/extra/funan-rooftop-view.webp",
+      "targets": [
+        "stop:roof"
+      ],
+      "caption": "푸난 옥상에서 내려다본 싱가포르 시내예요.",
+      "width": 1024,
+      "height": 683,
+      "sha256": "b371a34f9a6f44f9bf26b574bad11183dd03bf5bf9a8df1eab5b5c5b110e5049",
+      "attribution": {
+        "page": "https://www.flickr.com/photos/25802865@N08/53058189061",
+        "credit": "Choo Yut Shing",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "title": "City Skyline",
+        "changes": "1024px 공개 사진을 자르거나 확대하지 않고 WebP로 변환"
+      }
+    },
+    {
+      "id": "pl-sri_srinivasa_perumal",
+      "file": "photos/little-india/sri-srinivasa-perumal.webp",
+      "targets": [
+        "stop:sri_srinivasa_perumal"
+      ],
+      "caption": "회청색 출입문 위로 여러 층의 신상이 솟아 있는 페루말 사원 정문",
+      "width": 925,
+      "height": 1600,
+      "sha256": "0af7b42384f1a8540ec53a285a171184e63bb792f6b19987b3e406958d52bb7a",
+      "attribution": {
+        "page": "https://commons.wikimedia.org/wiki/File:Templo_Sri_Srinivasa_Perumal,_Singapur,_2023-08-17,_DD_03.jpg",
+        "credit": "Diego Delso · Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "title": "Templo Sri Srinivasa Perumal, Singapur, 2023-08-17, DD 03.jpg",
+        "changes": "원본 비율 유지 · 긴 변 1,600픽셀 축소 · WebP 변환 · 변환본도 CC BY-SA 4.0 · 2023-08-17 촬영"
+      }
+    },
+    {
+      "id": "pl-sri_veeramakaliamman",
+      "file": "photos/little-india/sri-veeramakaliamman.webp",
+      "targets": [
+        "stop:sri_veeramakaliamman"
+      ],
+      "caption": "세랑군 로드에서 본 비라마칼리암만 사원의 정문과 붉고 흰 줄무늬 담장",
+      "width": 1600,
+      "height": 1067,
+      "sha256": "a6964294c41066bd026e991974cb0fb3975119abf9ee229672b79e317217e4ec",
+      "attribution": {
+        "page": "https://commons.wikimedia.org/wiki/File:Templo_Sri_Veeramakaliamman,_Singapur,_2023-08-17,_DD_01.jpg",
+        "credit": "Diego Delso · Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "title": "Templo Sri Veeramakaliamman, Singapur, 2023-08-17, DD 01.jpg",
+        "changes": "원본 비율 유지 · 긴 변 1,600픽셀 축소 · WebP 변환 · 변환본도 CC BY-SA 4.0 · 2023-08-17 촬영"
+      }
+    },
+    {
+      "id": "pl-tan_teng_niah",
+      "file": "photos/little-india/tan-teng-niah.webp",
+      "targets": [
+        "stop:tan_teng_niah"
+      ],
+      "caption": "낮에 보행로에서 본 탄텡니아 가옥의 색색 덧창과 초록·노란 외벽",
+      "width": 1067,
+      "height": 1600,
+      "sha256": "0d8af3f18c5fdca74d5490308e6dd989ce42fc20316113fa59117c62a9224d12",
+      "attribution": {
+        "page": "https://commons.wikimedia.org/wiki/File:Wikimania_2023-Singapore_today-Little_India-02574.jpg",
+        "credit": "Rainer Halama · Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "title": "Wikimania 2023-Singapore today-Little India-02574.jpg",
+        "changes": "원본 비율 유지 · 긴 변 1,600픽셀 축소 · WebP 변환 · 변환본도 CC BY-SA 4.0 · 2023-08-20 촬영"
+      }
+    }
+  ]
 }

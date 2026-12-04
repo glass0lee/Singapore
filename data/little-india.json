@@ -1,0 +1,138 @@
+{
+  "asOf": "2026-12-05",
+  "groupLabel": "리틀인디아의 다른 선택",
+  "stopId": "d3-13",
+  "appendPlaceIds": [
+    "sri_srinivasa_perumal",
+    "sri_veeramakaliamman",
+    "tan_teng_niah"
+  ],
+  "places": [
+    {
+      "id": "sri_srinivasa_perumal",
+      "name": "스리 스리니바사 페루말 사원",
+      "en": "Sri Srinivasa Perumal Temple",
+      "address": "397 Serangoon Road, Singapore 218123",
+      "aliases": [
+        "페루말 사원",
+        "스리니바사 페루말",
+        "Srinivasa Perumal"
+      ],
+      "lat": 1.313481,
+      "lon": 103.856033,
+      "coordinateSource": "https://www.openstreetmap.org/way/686747406",
+      "teaser": "무스타파 북쪽에서 비슈누를 모신 사원의 높은 문탑을 올려다봐요.",
+      "history": [
+        "1855년 이 자리에 사원이 세워졌어요. 힌두교에서 세상을 지키는 신인 비슈누를 스리 스리니바사 페루말이라는 이름으로 모셔요.",
+        "처음에는 나무와 석회 회반죽으로 지은 사원이었어요. 지금의 본당은 1966년에 완공됐고, 1978년 싱가포르 국가기념물로 지정됐어요. 거리에서 보이는 높은 문탑은 이듬해인 1979년에 더해졌어요."
+      ],
+      "look": "입구에서 탑 꼭대기까지 시선을 올려 보세요. 문 위에 크고 작은 신상들이 여러 층으로 포개져 있어요.",
+      "routeTip": "무스타파보다 북쪽에 있어요. 아난다 바반에서 무스타파를 보고 캄퐁글람으로 바로 갈 때는 이 사원 쪽으로 따로 다녀오는 동선이에요.",
+      "visit": "사원 홈페이지와 관리기관의 일요일 개방 안내가 달라요. 아침 관람을 원하시면 출발 전 사원 공지와 현장 안내를 확인해 주세요.",
+      "access": "입장 전 신발을 두는 곳과 유모차를 가지고 들어갈 수 있는지 확인해 주세요. 예배 중에는 입구 조각을 밖에서 보셔도 좋아요.",
+      "sources": [
+        "HEB",
+        "SSPT"
+      ],
+      "alt": "회청색 출입문 위로 여러 층의 신상이 솟아 있는 페루말 사원 정문",
+      "photo": "photos/little-india/sri-srinivasa-perumal.webp",
+      "creditId": "sri_srinivasa_perumal"
+    },
+    {
+      "id": "sri_veeramakaliamman",
+      "name": "스리 비라마칼리암만 사원",
+      "en": "Sri Veeramakaliamman Temple",
+      "address": "141 Serangoon Road, Singapore 218042",
+      "aliases": [
+        "비라마칼리암만",
+        "비라마칼리아만 사원",
+        "칼리 사원",
+        "Sri Veeramakaliamman"
+      ],
+      "lat": 1.307932,
+      "lon": 103.852397,
+      "coordinateSource": "https://www.openstreetmap.org/way/155991884",
+      "teaser": "세랑군 로드에서 칼리 여신 사원의 화려한 문탑과 줄무늬 담장을 만나요.",
+      "history": [
+        "19세기에 이곳에 정착한 타밀 노동자들이 작은 흙 사당에서 칼리 여신에게 안녕을 빌었어요. 목축과 건설 일을 하던 이주민들이 낯선 도시에서 모이던 곳이기도 해요.",
+        "제2차 세계대전 중 공습 때에는 주민들이 이 사원으로 대피했어요. 지금도 예배가 이어지고 있어요."
+      ],
+      "look": "정문 위의 신상과 붉고 흰 줄무늬 담장을 찾아보세요. 문 쪽으로 다가가면 신자들이 드나들 때 울리는 작은 종도 볼 수 있어요.",
+      "routeTip": "테카센터·탄텡니아 가옥과 무스타파 사이의 세랑군 로드에 있어요. 테카센터에서 아침을 먹고 무스타파 쪽으로 걸을 때 들르기 좋아요.",
+      "visit": "2월 28일 실내 관람 가능 시간은 확인되지 않았어요. 기도 중에는 예배하는 분들에게 카메라를 향하기 전에 먼저 허락을 구해 주세요.",
+      "access": "밖에서도 문탑을 볼 수 있어요. 내부를 보실 때는 신발과 유모차를 둘 곳을 현장에서 확인해 주세요.",
+      "sources": [
+        "URA",
+        "SVKT",
+        "STB-V"
+      ],
+      "alt": "세랑군 로드에서 본 비라마칼리암만 사원의 정문과 붉고 흰 줄무늬 담장",
+      "photo": "photos/little-india/sri-veeramakaliamman.webp",
+      "creditId": "sri_veeramakaliamman"
+    },
+    {
+      "id": "tan_teng_niah",
+      "name": "탄텡니아 가옥",
+      "en": "Former House of Tan Teng Niah",
+      "address": "37 Kerbau Road, Singapore 219168",
+      "aliases": [
+        "탄텡니아",
+        "탄 텡 니아",
+        "탄텡니아 하우스",
+        "House of Tan Teng Niah"
+      ],
+      "lat": 1.307072,
+      "lon": 103.850961,
+      "coordinateSource": "https://commons.wikimedia.org/wiki/Category:Residence_of_Tan_Teng_Niah,_Singapore",
+      "teaser": "테카센터 곁 골목에서 알록달록한 창문이 늘어선 2층 가옥을 만나요.",
+      "history": [
+        "1900년에 지은 이 집은 리틀인디아에 남은 마지막 중국식 별장이에요. 집주인 탄텡니아는 이 근처에서 사탕수수로 사탕을 만드는 공장을 운영했어요.",
+        "예전 사진 속 외벽은 흰색이고 창문은 초록색이에요. 지금의 다채로운 외관과 함께 보면 이 동네가 어떻게 바뀌었는지 알 수 있어요."
+      ],
+      "look": "길에서 2층 창문과 출입문 위의 금빛 한자 현판을 찾아보세요. 현판에는 우아한 소나무를 뜻하는 이름이 적혀 있어요.",
+      "routeTip": "테카센터에서 가까운 케르바우 로드에 있어요. 테카센터에서 아침을 먹는 날에는 식사 전후에 외관 사진을 찍기 편해요.",
+      "visit": "공공 보행로에서 외관을 감상하는 곳으로 안내해요. 통행하는 분들이 지나갈 자리를 남겨 주세요.",
+      "access": "유모차와 함께라면 보도에서 창문이 잘 보이는 쪽을 골라 보세요.",
+      "sources": [
+        "STB-T",
+        "NHB"
+      ],
+      "alt": "낮에 보행로에서 본 탄텡니아 가옥의 색색 덧창과 초록·노란 외벽",
+      "photo": "photos/little-india/tan-teng-niah.webp",
+      "creditId": "tan_teng_niah"
+    }
+  ],
+  "officialSources": {
+    "HEB": [
+      "싱가포르 힌두기금위원회 · 페루말 사원의 역사와 일요일 안내",
+      "https://heb.org.sg/sspt/"
+    ],
+    "SSPT": [
+      "스리 스리니바사 페루말 사원 · 운영 안내",
+      "https://sspt.org.sg/"
+    ],
+    "SVKT": [
+      "스리 비라마칼리암만 사원 · 사원 소개",
+      "https://www.srivkt.org/"
+    ],
+    "URA": [
+      "싱가포르 도시재개발청 · 141 Serangoon Road 보존 기록",
+      "https://www.ura.gov.sg/conservation/find-a-building/conservation-portal/ltin-01287/"
+    ],
+    "STB-V": [
+      "싱가포르관광청 · 스리 비라마칼리암만 사원",
+      "https://www.visitsingapore.com/neighbourhood/featured-neighbourhood/little-india/sri-veeramakaliamman-temple/"
+    ],
+    "STB-T": [
+      "싱가포르관광청 · 탄텡니아 가옥",
+      "https://www.visitsingapore.com/neighbourhood/featured-neighbourhood/little-india/tan-teng-niah-house/"
+    ],
+    "NHB": [
+      "싱가포르 국가유산위원회 · 리틀인디아 헤리티지 트레일, Former House of Tan Teng Niah",
+      "https://www.roots.gov.sg/~/media/Roots/Files/little-india-heritage-trail/nhb_littleindia_trail-booklet.pdf#page=8"
+    ]
+  },
+  "operatorHoursNote": {
+    "sri_srinivasa_perumal": "사원 자체 안내 06:00~12:00 및 18:00~21:00. 관리기관(HEB)의 일요일 안내 05:00~11:30 및 18:00~20:30. 두 안내가 달라 앱에서는 확정 시각으로 표시하지 않아요."
+  }
+}

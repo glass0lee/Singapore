@@ -290,3 +290,33 @@ function mapPick(k, quiet) {
     '<div class="acts tight">' + btn("place", did, "장소 보기", "chip") + ext(dir, ICON.dir + "길찾기", "chip") + ext(url, ICON.place + "구글 지도", "chip") + official + '</div><p class="hint">길찾기는 인터넷이 필요해요. 핀을 보는 것만으로 방문·예약 상태는 바뀌지 않아요.</p></div>';
   if (!quiet && dayMap) { try { dayMap.closePopup(); dayMap.panTo([a.lat, a.lon], { animate: false }); } catch { /* 그대로 */ } box.scrollIntoView({ block: "nearest" }); }
 }
+
+/* ───────── 후속 01: 리틀인디아 선택 관광지 세 곳 · 무스타파 선물과 층별 안내 ─────────
+   세 곳은 3일차 아침 아래 ‘리틀인디아의 다른 선택’과 오전 지도 주변 핀에서만 열려요. 시각·순번·다녀왔어요 표시는 없어요. */
+const LI = Object.fromEntries(D.li.places.map(p => [p.id, p]));
+function liHTML(id) {
+  const p = LI[id]; if (!p) return "";
+  const src = p.sources.map(k => D.li.officialSources[k]).filter(Boolean);
+  return '<section class="li-detail"><p class="tag-opt">선택 관광지 · 시간은 정하지 않았어요</p>' +
+    "<h3>역사</h3>" + p.history.map(x => "<p>" + esc(x) + "</p>").join("") +
+    '<h3>눈여겨볼 점</h3><p class="look">' + esc(p.look) + "</p>" +
+    "<h3>어느 동선에서 들를까요?</h3><p>" + esc(p.routeTip) + "</p>" +
+    "<h3>방문할 때</h3><p>" + esc(p.visit) + "</p><p>" + esc(p.access) + "</p>" +
+    '<details class="sources"><summary>출처 ' + src.length + "건 · 확인일 " + esc(D.li.asOf) + '</summary><ul class="srclist">' + src.map(([n, u]) => "<li>" + ext(u, esc(n), "textlink") + "</li>").join("") + '</ul><p class="hint">링크는 인터넷이 연결돼야 열려요.</p></details></section>';
+}
+function mustafaShopHTML() {
+  const m = D.mustafaShop, S = m.sources;
+  const main = ["작은 카야잼", "킨더 해피히포", "프리마 테이스트 칠리크랩 소스"];
+  const item = x => '<li><b>' + esc(x.name) + "</b><span>" + esc(x.copy) + '</span><small>근거 ' + esc(x.evidence) + "</small></li>";
+  const first = m.products.filter(x => main.includes(x.name)), rest = m.products.filter(x => !main.includes(x.name));
+  return '<section class="mustafa-shop"><h3>' + esc(m.sectionTitle) + '</h3><p class="opinion"><b>' + esc(m.evidenceLabel) + "</b> " + esc(m.intro) + "</p>" +
+    '<ul class="gifts">' + first.map(item).join("") + "</ul>" +
+    '<details class="more-gifts"><summary>다른 후보 ' + rest.length + "가지 더 보기</summary><ul class=\"gifts\">" + rest.map(item).join("") + "</ul></details>" +
+    '<p class="hint">' + esc(m.stockNote) + " 가격과 재고는 적지 않았어요.</p>" +
+    "<h3>" + esc(m.floorTitle) + '</h3><p class="opinion"><b>[방문자 의견] 2026년 방문 후기 기준</b> ' + esc(m.floorNote) + "</p>" +
+    '<table class="floors"><tbody>' + m.floors.map(f => '<tr class="' + (/^L[12]$/.test(f.floor) ? "key" : "") + '"><th>' + esc(f.floor) + "</th><td>" + esc(f.copy) + "<small>근거 " + esc(f.evidence) + "</small></td></tr>").join("") + "</tbody></table>" +
+    '<h3>매장 안에서 찾기</h3><p><span class="asof">방문 당시 정보 · 2026년 9월</span> ' + esc(m.sectionHint) + ' <small class="ev">(' + esc(m.sectionHintEvidence) + ")</small></p>" +
+    '<details class="sources"><summary>방문 후기 ' + Object.keys(S).length + "건 · 쪽수는 PDF 첫 페이지를 1쪽으로 셌어요</summary><ul class=\"srclist\">" +
+    Object.entries(S).map(([k, s]) => "<li><b>" + esc(k) + "</b> " + esc(s.date) + " · " + esc(s.author) + " · " + esc(s.publisher) + " · 「" + esc(s.title) + "」 · " + s.pdfPages + "쪽</li>").join("") +
+    (m.earlierSources || []).map(([n, u]) => "<li>" + ext(u, "이전 자료 · " + esc(n), "textlink") + "</li>").join("") + "</ul></details></section>";
+}

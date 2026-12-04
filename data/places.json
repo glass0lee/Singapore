@@ -1070,7 +1070,8 @@
         "페어프라이스 푸난",
         "FairPrice Funan",
         "마트"
-      ]
+      ],
+      "searchOnly": true
     },
     "green": {
       "title": "더 그린 컬렉티브 · 푸난 2층",
@@ -1087,7 +1088,8 @@
       "aliases": [
         "그린 컬렉티브",
         "The Green Collective"
-      ]
+      ],
+      "searchOnly": true
     },
     "roof": {
       "title": "푸난 루프 가든 · R층",
@@ -1107,7 +1109,8 @@
         "옥상 정원",
         "Rooftop Garden"
       ],
-      "famCover": "px-funan-rooftop-view"
+      "famCover": "px-funan-rooftop-view",
+      "searchOnly": true
     },
     "farm": {
       "title": "푸난 어번 팜 · 7층",
@@ -1127,7 +1130,8 @@
         "옥상 농장",
         "Urban Farm"
       ],
-      "famCover": "px-funan-urban-farm"
+      "famCover": "px-funan-urban-farm",
+      "searchOnly": true
     },
     "bakery": {
       "title": "티옹바루 베이커리 · 래플스 시티",
@@ -1146,7 +1150,8 @@
         "Tiong Bahru Bakery",
         "크루아상",
         "베이커리"
-      ]
+      ],
+      "searchOnly": true
     },
     "spaClarke": {
       "title": "네이처랜드 클락키",
@@ -1164,7 +1169,8 @@
         "Natureland Clarke Quay",
         "마사지"
       ],
-      "branch": "clarke"
+      "branch": "clarke",
+      "searchOnly": true
     },
     "spaChijmes": {
       "title": "네이처랜드 차임스",
@@ -1182,7 +1188,8 @@
         "Natureland CHIJMES",
         "마사지"
       ],
-      "branch": "chijmes"
+      "branch": "chijmes",
+      "searchOnly": true
     },
     "spaMarina": {
       "title": "켄코 마리나 스퀘어",
@@ -1200,7 +1207,8 @@
         "Kenko Wellness Marina Square",
         "마사지"
       ],
-      "branch": "kenko-marina"
+      "branch": "kenko-marina",
+      "searchOnly": true
     },
     "spaJewel": {
       "title": "네이처랜드 주얼 프리미엄",
@@ -1218,7 +1226,70 @@
         "Natureland Premium Jewel Changi Airport",
         "마사지"
       ],
-      "branch": "jewel"
+      "branch": "jewel",
+      "searchOnly": true
+    },
+    "sri_srinivasa_perumal": {
+      "title": "스리 스리니바사 페루말 사원",
+      "english": "Sri Srinivasa Perumal Temple",
+      "address": "397 Serangoon Road, Singapore 218123",
+      "map": "Sri Srinivasa Perumal Temple, 397 Serangoon Road, Singapore 218123",
+      "icon": "place",
+      "category": "선택 관광지 · 리틀인디아",
+      "adult": "무스타파 북쪽에서 비슈누를 모신 사원의 높은 문탑을 올려다봐요.",
+      "child": "",
+      "famCover": "pl-sri_srinivasa_perumal",
+      "albums": [],
+      "aliases": [
+        "페루말 사원",
+        "스리니바사 페루말",
+        "Srinivasa Perumal",
+        "리틀인디아",
+        "Little India",
+        "선택 관광지"
+      ]
+    },
+    "sri_veeramakaliamman": {
+      "title": "스리 비라마칼리암만 사원",
+      "english": "Sri Veeramakaliamman Temple",
+      "address": "141 Serangoon Road, Singapore 218042",
+      "map": "Sri Veeramakaliamman Temple, 141 Serangoon Road, Singapore 218042",
+      "icon": "place",
+      "category": "선택 관광지 · 리틀인디아",
+      "adult": "세랑군 로드에서 칼리 여신 사원의 화려한 문탑과 줄무늬 담장을 만나요.",
+      "child": "",
+      "famCover": "pl-sri_veeramakaliamman",
+      "albums": [],
+      "aliases": [
+        "비라마칼리암만",
+        "비라마칼리아만 사원",
+        "칼리 사원",
+        "Sri Veeramakaliamman",
+        "리틀인디아",
+        "Little India",
+        "선택 관광지"
+      ]
+    },
+    "tan_teng_niah": {
+      "title": "탄텡니아 가옥",
+      "english": "Former House of Tan Teng Niah",
+      "address": "37 Kerbau Road, Singapore 219168",
+      "map": "Former House of Tan Teng Niah, 37 Kerbau Road, Singapore 219168",
+      "icon": "place",
+      "category": "선택 관광지 · 리틀인디아",
+      "adult": "테카센터 곁 골목에서 알록달록한 창문이 늘어선 2층 가옥을 만나요.",
+      "child": "",
+      "famCover": "pl-tan_teng_niah",
+      "albums": [],
+      "aliases": [
+        "탄텡니아",
+        "탄 텡 니아",
+        "탄텡니아 하우스",
+        "House of Tan Teng Niah",
+        "리틀인디아",
+        "Little India",
+        "선택 관광지"
+      ]
     }
   },
   "choices": {
@@ -1325,6 +1396,14 @@
         "fire"
       ],
       "hideWhenChosen": true
+    },
+    "d3-13": {
+      "label": "리틀인디아의 다른 선택",
+      "places": [
+        "sri_srinivasa_perumal",
+        "sri_veeramakaliamman",
+        "tan_teng_niah"
+      ]
     }
   },
   "petShops": [
