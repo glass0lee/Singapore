@@ -172,6 +172,47 @@ html.kid .instant-photo{aspect-ratio:1.3}
 #toast{position:fixed;left:50%;bottom:5.2rem;transform:translateX(-50%);z-index:20;max-width:92%;background:#17305c;color:#fff;padding:.6rem 1rem;border-radius:10px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .15s}#toast.on{opacity:1}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
+
+/* ── 2026-12-04 수정: 항공 카드·시각 미정 경유지·고르기·조사 자료 ── */
+.flights{display:grid;gap:.45rem;margin:.55rem 0 .2rem;padding:0;list-style:none}
+.flight-row{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:.5rem .65rem}
+.flight-row.on{border:2.5px solid var(--cobalt);background:var(--lemon-soft)}
+.fr-team{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}.fr-team b{font-size:1.1rem;color:var(--navy)}.fr-team small{font-size:.85rem;color:var(--muted);font-weight:700}
+.fr-leg{display:flex;flex-direction:column;gap:.15rem;margin:.25rem 0 0;font-size:1rem;line-height:1.35}
+.fr-leg time{font:800 1.08rem/1.2 var(--mono);color:var(--navy);background:linear-gradient(transparent 55%,var(--lemon) 55%);padding:0 .1rem}
+.fr-leg i{font-style:normal;color:var(--cobalt);font-weight:800;line-height:1}
+.fr-act{margin-top:.35rem}
+.flight-card .flights{margin:.7rem .1rem .2rem}
+.hero.is-flight .flights{margin-top:.4rem}
+.album-caption time.when{font:800 .95rem/1.2 var(--sans);letter-spacing:0;background:#e4eaff;color:var(--cobalt)}
+.snap-row.untimed .instant{opacity:.97}
+.first-leg{margin-bottom:.35rem}
+.pickbar{display:flex;gap:.4rem;flex-wrap:wrap;justify-content:center;margin:.45rem 0 0}
+.pickbar .pick-open{background:var(--lemon-soft);border-color:var(--navy);color:var(--navy);font-weight:800}
+.acts.tight{margin:.1rem 0 .55rem}
+.segment{margin-top:.75rem;padding:.55rem .6rem;border:1.5px dashed var(--cobalt);border-radius:12px;background:#f5f7ff}
+.seg-head{font-weight:800;color:var(--cobalt);font-size:.95rem;margin-bottom:.35rem}
+.segment ol{display:grid;gap:.4rem;margin:0;padding:0;list-style:none;counter-reset:seg}
+.segment li{display:flex;align-items:center;justify-content:space-between;gap:.4rem;flex-wrap:wrap;counter-increment:seg}
+.segment li>div{flex:1 1 9rem;min-width:0}.segment li>div:before{content:counter(seg) ". ";font-weight:800;color:var(--cobalt)}
+.segment small{display:inline;font-size:.82rem;color:var(--muted);margin-right:.3rem}.segment b{font-size:1.02rem}.segment li>span{display:flex;gap:.3rem}
+.segment .tick{font-style:normal;margin-left:.3rem;background:var(--lemon);border-radius:4px;padding:0 .3rem;font-size:.8rem}
+.choose-list{display:grid;gap:.45rem;margin:.3rem 0;padding:0;list-style:none}
+.choose-list li{display:flex;align-items:center;justify-content:space-between;gap:.45rem;flex-wrap:wrap;padding:.45rem .5rem;border:1.5px solid var(--line);border-radius:10px;background:#fff}
+.choose-list li.on{border:2.5px solid var(--cobalt);background:var(--lemon-soft)}
+.choose-list li>div{flex:1 1 10rem;min-width:0}.choose-list b{display:block;font-size:1.05rem}.choose-list small{display:block;font-size:.82rem;color:var(--muted)}
+.choose-list li>span{display:flex;gap:.35rem}
+.research ul{display:grid;gap:.35rem;margin:.2rem 0 .4rem;padding-left:1.1rem;list-style:disc}
+.research .opinion{list-style:none;margin-left:-1.1rem;padding:.4rem .55rem;background:#fff7de;border-left:4px solid #e3b93c;border-radius:6px}
+.tip{padding:.5rem .65rem;background:#eef8f1;border-left:4px solid #2f8a57;border-radius:6px}
+.history{margin:.8rem 0;padding:.55rem .7rem;border:1.5px solid var(--line);border-radius:12px;background:#fff}
+.history .q{font-weight:800;color:var(--navy)}
+.history h3{margin-top:0}
+.sources{margin:.6rem 0;padding:.4rem .6rem;border:1px solid var(--line);border-radius:10px;background:#fff}
+.sources summary{min-height:44px;display:flex;align-items:center;font-weight:750;color:var(--cobalt);cursor:pointer}
+.srclist{display:grid;gap:.3rem;padding-left:0;list-style:none}.srclist a{display:block;min-height:44px;padding:.35rem 0;color:var(--ink);font-size:.88rem}.srclist b{color:var(--cobalt)}
+.opt-in-detail .optional{margin:.6rem 0}
+
 /* 스티커 자리에는 기존 아이콘 상자의 테두리를 그리지 않아요 */
 button.stop[data-journal-sticker] .album-caption .temp{outline:0}
 

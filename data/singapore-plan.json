@@ -3,45 +3,57 @@
     "day": 1,
     "stops": [
       {
-        "id": "d1-01",
-        "place": "fromBusan",
-        "name": "부산 김해공항 출발",
+        "id": "d1-air",
+        "type": "flights",
+        "place": "changi",
+        "name": "싱가포르로 가는 날",
+        "date": "2027-02-26",
+        "zone": "Asia/Seoul",
         "time": "07:45",
-        "date": "2027-02-26",
-        "zone": "Asia/Seoul",
-        "note": ""
-      },
-      {
-        "id": "d1-02",
-        "place": "fromIncheon",
-        "name": "인천공항 출발",
-        "time": "08:50",
-        "date": "2027-02-26",
-        "zone": "Asia/Seoul",
-        "note": ""
-      },
-      {
-        "id": "d1-03",
-        "place": "arriveBusan",
-        "name": "창이공항 도착 · 부산 출발편",
-        "time": "13:35",
-        "date": "2027-02-26",
-        "zone": "Asia/Singapore",
-        "note": ""
-      },
-      {
-        "id": "d1-04",
-        "place": "arriveIncheon",
-        "name": "창이공항 도착 · 인천 출발편",
-        "time": "14:25",
-        "date": "2027-02-26",
-        "zone": "Asia/Singapore",
-        "note": ""
+        "note": "",
+        "rows": [
+          {
+            "key": "pus",
+            "team": "부산팀",
+            "flight": "SQ615",
+            "slot": "air-pus",
+            "dep": {
+              "date": "2027-02-26",
+              "time": "07:45",
+              "zone": "Asia/Seoul",
+              "port": "부산 김해"
+            },
+            "arr": {
+              "date": "2027-02-26",
+              "time": "13:35",
+              "zone": "Asia/Singapore",
+              "port": "싱가포르 창이"
+            }
+          },
+          {
+            "key": "icn",
+            "team": "인천팀",
+            "flight": "SQ607",
+            "slot": "air-icn",
+            "dep": {
+              "date": "2027-02-26",
+              "time": "08:50",
+              "zone": "Asia/Seoul",
+              "port": "인천"
+            },
+            "arr": {
+              "date": "2027-02-26",
+              "time": "14:25",
+              "zone": "Asia/Singapore",
+              "port": "싱가포르 창이"
+            }
+          }
+        ]
       },
       {
         "id": "d1-05",
         "place": "changi",
-        "name": "창이공항에서 가족 합류",
+        "name": "창이공항에서 온 가족이 만나요",
         "time": "15:10",
         "date": "2027-02-26",
         "zone": "Asia/Singapore",
@@ -59,7 +71,7 @@
       {
         "id": "d1-07",
         "place": "jumbo",
-        "name": "점보 시푸드 · 칠리크랩",
+        "name": "점보 시푸드 리버사이드 포인트 · 칠리크랩",
         "time": "17:30",
         "date": "2027-02-26",
         "zone": "Asia/Singapore",
@@ -67,12 +79,12 @@
       },
       {
         "id": "d1-08",
-        "place": "cruise",
+        "place": "@cruise",
         "name": "클락키 리버크루즈",
         "time": "19:30",
         "date": "2027-02-26",
         "zone": "Asia/Singapore",
-        "note": ""
+        "note": "운영사·선착장 선택"
       },
       {
         "id": "d1-09",
@@ -85,30 +97,6 @@
       }
     ],
     "legs": [
-      {
-        "origin": "d1-01",
-        "destination": "d1-03",
-        "kind": "flight",
-        "note": "김해공항 국제선에서 SQ615편을 타고 창이공항에 도착해요."
-      },
-      {
-        "origin": "d1-02",
-        "destination": "d1-04",
-        "kind": "flight",
-        "note": "인천공항에서 SQ607편을 타고 창이공항에 도착해요."
-      },
-      {
-        "origin": "d1-03",
-        "destination": "d1-05",
-        "kind": "meet",
-        "note": "입국 심사와 수하물 수령을 마치면 가족에게 도착 위치를 알려 주세요."
-      },
-      {
-        "origin": "d1-04",
-        "destination": "d1-05",
-        "kind": "meet",
-        "note": "입국 심사와 수하물 수령을 마치면 가족에게 도착 위치를 알려 주세요."
-      },
       {
         "origin": "d1-05",
         "destination": "d1-06",
@@ -125,13 +113,13 @@
         "origin": "d1-07",
         "destination": "d1-08",
         "kind": "walk",
-        "note": "식사 후 클락키 블록 A 쪽 포트캐닝 선착장으로 걸어요."
+        "note": "식사 후 예약한 운영사의 선착장으로 걸어요. 운영사를 고르면 그 매표소로 길이 열려요."
       },
       {
         "origin": "d1-08",
         "destination": "d1-09",
         "kind": "walk",
-        "note": "크루즈에서 내린 뒤 강변에서 리프 푸난으로 돌아가요."
+        "note": "크루즈에서 내린 뒤 리프 푸난으로 돌아가요."
       }
     ]
   },
@@ -145,25 +133,34 @@
         "time": "08:00",
         "date": "2027-02-27",
         "zone": "Asia/Singapore",
-        "note": ""
+        "note": "08:00~08:35"
+      },
+      {
+        "id": "d2-12",
+        "place": "merlion",
+        "name": "머라이언 파크에서 가족사진",
+        "time": "09:00",
+        "date": "2027-02-27",
+        "zone": "Asia/Singapore",
+        "note": "09:00~09:30"
       },
       {
         "id": "d2-02",
         "place": "waterfront",
-        "name": "마리나베이 수변 산책",
-        "time": "09:00",
+        "name": "주빌리 브리지 · 마리나베이 수변 산책",
+        "time": "09:30",
         "date": "2027-02-27",
         "zone": "Asia/Singapore",
-        "note": ""
+        "note": "09:30~10:00"
       },
       {
         "id": "d2-03",
-        "place": "marinamalls",
-        "name": "마리나 스퀘어",
+        "place": "@morning",
+        "name": "오전 선택 시간",
         "time": "10:00",
         "date": "2027-02-27",
         "zone": "Asia/Singapore",
-        "note": ""
+        "note": "10:00~11:40 · 선택"
       },
       {
         "id": "d2-04",
@@ -181,16 +178,16 @@
         "time": "14:00",
         "date": "2027-02-27",
         "zone": "Asia/Singapore",
-        "note": "16:30까지"
+        "note": "16:00까지"
       },
       {
         "id": "d2-06",
         "place": "gallery",
         "name": "지속가능 싱가포르 갤러리",
-        "time": "17:00",
+        "time": "16:30",
         "date": "2027-02-27",
         "zone": "Asia/Singapore",
-        "note": ""
+        "note": "16:00 숙소 출발 · 16:30~17:15 관람"
       },
       {
         "id": "d2-07",
@@ -241,21 +238,31 @@
     "legs": [
       {
         "origin": "d2-01",
+        "destination": "d2-12",
+        "kind": "walk",
+        "note": "아침을 먹고 푸난에서 머라이언 파크까지 함께 걸어요. 유모차를 포함한 가족 걸음의 여유를 둔 시간이에요.",
+        "duration": "약 25분"
+      },
+      {
+        "origin": "d2-12",
         "destination": "d2-02",
         "kind": "walk",
-        "note": "푸난에서 에스플러네이드 야외극장 앞 수변으로 걸어요."
+        "note": "머라이언 파크에서 주빌리 브리지를 건너 에스플러네이드 앞 수변으로 걸어요. 마리나 베이 샌즈 호텔 쪽으로 건너가지 않아요.",
+        "via": [
+          "jubilee"
+        ]
       },
       {
         "origin": "d2-02",
         "destination": "d2-03",
         "kind": "walk",
-        "note": "수변 산책을 마치고 에스플러네이드에서 마리나 스퀘어로 걸어요."
+        "note": "수변 산책을 마치고 가족이 고른 오전 장소로 가요."
       },
       {
         "origin": "d2-03",
         "destination": "d2-04",
         "kind": "walk",
-        "note": "마리나 스퀘어에서 만다린 오리엔탈 호텔의 엠부로 이동해요."
+        "note": "가족이 고른 오전 장소에서 만다린 오리엔탈 호텔의 엠부로 이동해요. 11:40은 마리나 스퀘어에서 출발할 때의 계획이에요."
       },
       {
         "origin": "d2-04",
@@ -267,7 +274,7 @@
         "origin": "d2-05",
         "destination": "d2-06",
         "kind": "car",
-        "note": "휴식 후 마리나 배리지에 내려 지속가능 싱가포르 갤러리로 가요."
+        "note": "16:00에 숙소에서 출발해 마리나 배리지에 내려요. 갤러리 관람은 16:30~17:15예요."
       },
       {
         "origin": "d2-06",
@@ -306,45 +313,47 @@
     "day": 3,
     "stops": [
       {
-        "id": "d3-01",
-        "place": "tekka",
-        "name": "리틀인디아 · 테카센터 조식",
+        "id": "d3-13",
+        "place": "@breakfast",
+        "name": "리틀인디아에서 아침 식사",
         "time": "08:00",
         "date": "2027-02-28",
         "zone": "Asia/Singapore",
-        "note": ""
+        "note": "아침 식당 선택"
+      },
+      {
+        "id": "d3-14",
+        "place": "mustafa",
+        "name": "무스타파 센터 쇼핑",
+        "time": "",
+        "date": "2027-02-28",
+        "zone": "Asia/Singapore",
+        "note": "",
+        "when": "아침 식사 후"
       },
       {
         "id": "d3-02",
         "place": "arab",
         "name": "술탄 모스크 · 아랍 스트리트",
-        "time": "09:15",
+        "time": "",
         "date": "2027-02-28",
         "zone": "Asia/Singapore",
-        "note": "도보 이동"
+        "note": "",
+        "when": "무스타파 쇼핑 후"
       },
       {
         "id": "d3-03",
         "place": "haji",
-        "name": "하지 레인 · 타릭",
+        "name": "하지 레인 소품 쇼핑",
         "time": "10:00",
         "date": "2027-02-28",
         "zone": "Asia/Singapore",
-        "note": ""
+        "note": "10시대 로카메이드 · 11시 이후 유토피아"
       },
       {
-        "id": "d3-04",
-        "place": "bugis",
-        "name": "부기스 스트리트 · 부기스 정션",
-        "time": "11:00",
-        "date": "2027-02-28",
-        "zone": "Asia/Singapore",
-        "note": ""
-      },
-      {
-        "id": "d3-05",
-        "place": "albert",
-        "name": "앨버트 센터 또는 몰 식당가",
+        "id": "d3-15",
+        "place": "blanco",
+        "name": "블랑코 코트 새우국수",
         "time": "12:00",
         "date": "2027-02-28",
         "zone": "Asia/Singapore",
@@ -416,11 +425,22 @@
     ],
     "legs": [
       {
-        "origin": "d3-01",
+        "from": "funan",
+        "destination": "d3-13",
+        "kind": "go",
+        "note": "리프 푸난에서 가족이 고른 리틀인디아 아침 식당으로 가요. 08:00은 식사 계획 시각이에요."
+      },
+      {
+        "origin": "d3-13",
+        "destination": "d3-14",
+        "kind": "walk",
+        "note": "아침을 먹고 무스타파 센터 백화점까지 걸어요."
+      },
+      {
+        "origin": "d3-14",
         "destination": "d3-02",
         "kind": "walk",
-        "note": "테카센터에서 술탄 모스크로 바로 걸어요. 가족 걸음과 횡단보도 대기를 고려한 예상 시간이에요.",
-        "duration": "약 20~25분"
+        "note": "무스타파 센터에서 술탄 모스크까지 걸어요."
       },
       {
         "origin": "d3-02",
@@ -430,21 +450,15 @@
       },
       {
         "origin": "d3-03",
-        "destination": "d3-04",
+        "destination": "d3-15",
         "kind": "walk",
-        "note": "하지 레인에서 부기스 스트리트와 부기스 정션 쪽으로 이동해요."
+        "note": "하지 레인에서 비치 로드의 블랑코 코트 새우국수로 걸어요."
       },
       {
-        "origin": "d3-04",
-        "destination": "d3-05",
-        "kind": "walk",
-        "note": "부기스 정션에서 앨버트 센터로 걸어요. 몰 식당가를 고르면 건물 안에서 식사해요."
-      },
-      {
-        "origin": "d3-05",
+        "origin": "d3-15",
         "destination": "d3-06",
         "kind": "car",
-        "note": "점심 후 가족이 함께 리프 푸난으로 돌아가 쉬어요. 몰 식당가에서 먹었다면 지도에서 출발지를 바꿔 주세요."
+        "note": "점심 후 가족이 함께 리프 푸난으로 돌아가 쉬어요."
       },
       {
         "origin": "d3-06",
@@ -456,7 +470,7 @@
         "origin": "d3-07",
         "destination": "d3-08",
         "kind": "inside",
-        "note": "비보시티에서 엘리베이터를 타고 3층 로비 L의 센토사 익스프레스 승강장으로 가요."
+        "note": "비보시티에서 엘리베이터를 타고 3층 로비 L의 센토사 익스프레스 승강장으로 가요. 센토사(비치역) 방향 열차를 타요."
       },
       {
         "origin": "d3-08",
@@ -494,7 +508,7 @@
         "origin": "d3-11",
         "destination": "d3-12",
         "kind": "rail",
-        "note": "공연장에서 비치역으로 걸어가 모노레일로 비보시티까지 돌아와요. 숙소까지는 차량으로 이동해요.",
+        "note": "공연장에서 비치역으로 걸어가 비보시티 방향 모노레일을 타요. 비보시티에서 숙소까지는 차량으로 이동해요.",
         "segments": [
           [
             "wings",
@@ -585,22 +599,52 @@
         "note": ""
       },
       {
-        "id": "d4-08",
-        "place": "pus",
-        "name": "부산행 출발",
-        "time": "23:25",
+        "id": "d4-air",
+        "type": "flights",
+        "place": "terminal",
+        "name": "한국으로 돌아가는 날",
         "date": "2027-03-01",
         "zone": "Asia/Singapore",
-        "note": ""
-      },
-      {
-        "id": "d4-09",
-        "place": "icn",
-        "name": "인천행 출발",
-        "time": "00:10",
-        "date": "2027-03-02",
-        "zone": "Asia/Singapore",
-        "note": "다음 날 3월 2일"
+        "time": "23:25",
+        "note": "",
+        "rows": [
+          {
+            "key": "pus",
+            "team": "부산팀",
+            "flight": "SQ616",
+            "slot": "air-pus",
+            "dep": {
+              "date": "2027-03-01",
+              "time": "23:25",
+              "zone": "Asia/Singapore",
+              "port": "싱가포르 창이"
+            },
+            "arr": {
+              "date": "2027-03-02",
+              "time": "06:45",
+              "zone": "Asia/Seoul",
+              "port": "부산 김해"
+            }
+          },
+          {
+            "key": "icn",
+            "team": "인천팀",
+            "flight": "SQ608",
+            "slot": "air-icn",
+            "dep": {
+              "date": "2027-03-02",
+              "time": "00:10",
+              "zone": "Asia/Singapore",
+              "port": "싱가포르 창이"
+            },
+            "arr": {
+              "date": "2027-03-02",
+              "time": "07:25",
+              "zone": "Asia/Seoul",
+              "port": "인천"
+            }
+          }
+        ]
       }
     ],
     "legs": [
@@ -640,18 +684,6 @@
         "kind": "inside",
         "note": "주얼에서 탑승권에 적힌 출발 터미널로 이동해요. 공항 안내 표지를 따라가세요.",
         "skipMap": true
-      },
-      {
-        "origin": "d4-07",
-        "destination": "d4-08",
-        "kind": "board",
-        "note": "부산행 SQ616편의 탑승구와 탑승 마감 시각은 탑승권에서 확인해요."
-      },
-      {
-        "origin": "d4-07",
-        "destination": "d4-09",
-        "kind": "board",
-        "note": "인천행 SQ608편은 자정을 넘긴 3월 2일에 출발해요. 탑승권에서 탑승구를 확인해요."
       }
     ]
   }

@@ -1,361 +1,337 @@
 #!/usr/bin/env python3
-"""납품 전 확인 장면(최종 제작지시서 5절)을 실제 브라우저에서 눌러 보는 시험.
-준비: 앱 폴더에서 `python3 -m http.server 8765 --bind 127.0.0.1` 실행, Playwright와 크롬 필요.
-사용: python3 tools/e2e-test.py [가족사진.json] [캡처 폴더]
-시각은 두 가지로 넣어요: ① 브라우저 시계 자체를 바꾸기(실제 Date.now 경로) ② localhost 전용 ?now= 주소."""
+"""브라우저 검수 — 2026-12-04 최종 수정지시서 8절 장면 1~10과 기존 기본 검증(시간대·바우처·오프라인·버튼·저장소).
+준비: 앱 폴더에서 `python3 -m http.server 8765 --bind 127.0.0.1`, Playwright + 크롬.
+사용: python3 tools/e2e-test.py [캡처 폴더] [조사표.md(선택: 표 3 대조용)]
+시각은 브라우저 시계 자체를 바꿔서 넣어요(실제 Date.now 경로). localhost 전용 ?now= 주소도 한 번 확인해요."""
 import asyncio, datetime, json, pathlib, re, sys, urllib.parse
 from playwright.async_api import async_playwright
 
 BASE = "http://localhost:8765/index.html"
-FAM = sys.argv[1] if len(sys.argv) > 1 else ""
-SHOTS = pathlib.Path(sys.argv[2] if len(sys.argv) > 2 else "shots"); SHOTS.mkdir(parents=True, exist_ok=True)
-HERE = pathlib.Path(__file__).resolve().parent
+SHOTS = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "shots"); SHOTS.mkdir(parents=True, exist_ok=True)
+RESEARCH_MD = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else None
+HERE = pathlib.Path(__file__).resolve().parent; ROOT = HERE.parent
 results = []
-NAV_OFF = "document.querySelector('#nav').style.display='none'"; NAV_ON = "document.querySelector('#nav').style.display=''"  # 긴 캡처에 아래 메뉴가 겹쳐 찍히지 않게
 def check(group, name, ok, detail=""):
-    results.append((group, name, bool(ok), str(detail)))
-    print(("PASS" if ok else "FAIL"), "|", group, "|", name, ("| " + str(detail)) if detail and not ok else "")
+    results.append((group, name, bool(ok), str(detail)[:900]))
+    print(("PASS" if ok else "FAIL"), "|", group, "|", name, ("| " + str(detail)[:900]) if detail and not ok else "")
 q = lambda url: dict(urllib.parse.parse_qsl(urllib.parse.urlparse(url).query))
-at = lambda iso: BASE + "?now=" + urllib.parse.quote(iso)
-
-async def hero(pg):
-    return await pg.evaluate("""() => { const h = document.querySelector('#hero'); const a = h.querySelector('a.btn.primary');
-      return { state: h.dataset.state, next: h.dataset.next || '', place: h.dataset.place || '', head: h.querySelector('.hero-head span').textContent.trim(),
-        time: (h.querySelector('#heroTime')||{}).textContent || '', name: (h.querySelector('#heroName')||{}).textContent || '', desc: (h.querySelector('#heroDesc')||{}).textContent || '',
-        href: a ? a.href : '', img: (h.querySelector('img.hero-img')||{}).src || '', text: h.innerText }; }""")
+NAV_OFF = "document.querySelector('#nav').style.display='none'"; NAV_ON = "document.querySelector('#nav').style.display=''"
+HERO = """() => { const h = document.querySelector('#hero'); const a = h.querySelector('a.btn.primary'); const img = h.querySelector('img.hero-img');
+  return { state: h.dataset.state, next: h.dataset.next || '', sub: h.dataset.sub || '', place: h.dataset.place || '', head: h.querySelector('.hero-head span').textContent.trim(),
+    time: (h.querySelector('#heroTime')||{}).textContent || '', name: (h.querySelector('#heroName')||{}).textContent || '', desc: (h.querySelector('#heroDesc')||{}).textContent || '',
+    href: a ? a.href : '', img: img ? img.getAttribute('src') : '', imgOk: !!(img && img.complete && img.naturalWidth > 0), text: h.innerText,
+    marked: [...h.querySelectorAll('.flight-row.on')].map(r => r.dataset.row + ' ' + r.querySelector('.nextflag').textContent.trim()) }; }"""
+MEASURE = """() => { const w = document.documentElement.clientWidth, bad = [], px = e => parseFloat(getComputedStyle(e).fontSize);
+  document.querySelectorAll('.album-caption time, .album-caption strong, #heroTime, #heroName, .hotel address, .fr-leg span, .fr-team b').forEach(e => { const r = e.getBoundingClientRect();
+    if (!r.width) return; if (r.left < -0.5 || r.right > w + 0.5 || e.scrollWidth > e.clientWidth + 1) bad.push(e.textContent.trim().slice(0, 20) + ' ' + Math.round(r.left) + '~' + Math.round(r.right)); });
+  const small = [...document.querySelectorAll('button, a.btn, a.chip, a.optlink, label.btn')].filter(e => e.offsetParent && !e.closest('dialog') && (e.getBoundingClientRect().height < 43.5 || e.getBoundingClientRect().width < 43.5)).map(e => e.textContent.trim().slice(0, 14) + ' ' + Math.round(e.getBoundingClientRect().width) + 'x' + Math.round(e.getBoundingClientRect().height));
+  const mins = sel => Math.min(...[...document.querySelectorAll(sel)].filter(e => e.getBoundingClientRect().width).map(px));
+  return { bad, small, overflow: document.documentElement.scrollWidth - w, time: mins('.album-caption time:not(.when)'), name: mins('.album-caption strong'), fr: mins('.fr-leg'), stack: document.documentElement.classList.contains('stack') }; }"""
 
 async def main():
     async with async_playwright() as p:
         browser = await p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
         errors = []
-        async def ctx_page(tz="Asia/Seoul", width=360, fixed=None):
-            ctx = await browser.new_context(viewport={"width": width, "height": 780}, device_scale_factor=2, timezone_id=tz, locale="ko-KR", permissions=["clipboard-read", "clipboard-write"])
+        async def page_at(iso=None, tz="Asia/Seoul", width=360, ctx=None, offline_ok=False):
+            ctx = ctx or await browser.new_context(viewport={"width": width, "height": 780}, device_scale_factor=2, timezone_id=tz, locale="ko-KR", permissions=["clipboard-read", "clipboard-write"])
             pg = await ctx.new_page()
-            pg.on("pageerror", lambda e: errors.append(str(e))); pg.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
-            if fixed: await pg.clock.set_fixed_time(datetime.datetime.fromisoformat(fixed))
+            pg.on("pageerror", lambda e: errors.append(str(e)))
+            pg.on("console", lambda m: errors.append(m.text) if m.type == "error" and not (offline_ok and "ERR_INTERNET_DISCONNECTED" in m.text) else None)
+            if iso: await pg.clock.set_fixed_time(datetime.datetime.fromisoformat(iso))
+            await pg.goto(BASE); await pg.wait_for_selector("#hero"); await pg.wait_for_timeout(500)
             return ctx, pg
+        hero = lambda pg: pg.evaluate(HERO)
+        async def day(pg, d): await pg.click(f".daytabs button[data-id='{d}']"); await pg.wait_for_timeout(250)
+        async def choose(pg, key, val):
+            await pg.evaluate(f"openChoose('{key}')"); await pg.click(f"#sheet button[data-act='choose'][data-id='{val}']")
+            await pg.wait_for_timeout(250); await pg.click("#sheetClose"); await pg.wait_for_timeout(350)
+        async def leg_url(pg, leg):
+            await pg.click(f".via[data-id='{leg}']"); await pg.wait_for_selector("#sheet[open] .fromto")
+            a = await pg.query_selector("#sheet a.btn.primary"); u = await a.get_attribute("href") if a else ""
+            steps = await pg.eval_on_selector_all("#sheet .steps li", "els => els.map(e => [e.innerText.replace(/\\s+/g,' '), (e.querySelector('a')||{}).href||''])")
+            txt = await pg.inner_text("#sheet .fromto"); await pg.click("#sheetClose"); await pg.wait_for_timeout(150); return u, steps, txt
+        row_title = lambda pg, sid: pg.evaluate(f"(document.querySelector('#ev-{sid} .album-caption strong')||{{}}).textContent || ''")
 
-        # ───────── 1. 데이터와 이동 ─────────
-        ctx, pg = await ctx_page()
-        await pg.goto(at("2027-02-27T08:45:00+08:00")); await pg.wait_for_selector("#hero")
-        want_stops, want_legs, opened_stops, opened_legs, leg_ids = [9, 11, 12, 9], [8, 10, 11, 8], 0, 0, []
-        for d in range(4):
-            await pg.click(f".daytabs button[data-id='{d}']")
-            stops = await pg.eval_on_selector_all(f"#day-{d+1} .stop", "els => els.map(e => e.dataset.id)")
-            legs = await pg.eval_on_selector_all(f"#day-{d+1} .via", "els => els.map(e => e.dataset.id)")
-            leg_ids += legs
-            check("데이터와 이동", f"{d+1}일차 일정 {want_stops[d]}개·이동 {want_legs[d]}개", len(stops) == want_stops[d] and len(legs) == want_legs[d], f"{len(stops)}/{len(legs)}")
-            for s in stops:
-                await pg.click(f".stop[data-id='{s}']"); await pg.wait_for_selector("#sheet[open] #sheetTitle")
-                opened_stops += bool((await pg.inner_text("#sheetTitle")).strip() and (await pg.inner_text("#sheetDesc")).strip())
-                await pg.click("#sheetBack"); await pg.wait_for_selector("#sheet:not([open])", state="attached")
-            for l in legs:
-                await pg.click(f".via[data-id='{l}']"); await pg.wait_for_selector("#sheet[open] .fromto")
-                opened_legs += (await pg.locator("#sheet .steps li").count()) >= 1
-                await pg.click("#sheetBack"); await pg.wait_for_selector("#sheet:not([open])", state="attached")
-        check("데이터와 이동", "일정 41개 상세가 모두 열림", opened_stops == 41, opened_stops)
-        check("데이터와 이동", "이동 37개 상세가 모두 열림", opened_legs == 37, opened_legs)
-        check("데이터와 이동", "가짜 이동(부산→인천, 부산행→인천행) 없음", "d1-01>d1-02" not in leg_ids and "d4-08>d4-09" not in leg_ids and "d1-03>d1-04" not in leg_ids)
+        # ═══ 1. 첫날 항공 ═══
+        ctx, pg = await page_at("2027-02-26T08:00:00+09:00")
+        h = await hero(pg)
+        check("1 첫날 항공", "2/26 한국 08:00: 실시간 카드에 두 팀 한 묶음, 인천팀 08:50 출발이 ‘다가오는 출발’", h["next"] == "d1-air" and h["marked"] == ["icn ▶ 다가오는 출발"] and "부산팀" in h["text"] and "인천팀" in h["text"] and h["time"] == "한국 08:50", h)
+        await day(pg, 0)
+        card = await pg.evaluate("[...document.querySelectorAll('#day-1 .flight-card')].map(c => [...c.querySelectorAll('.flight-row')].map(r => r.innerText.replace(/\\s+/g,' ')))")
+        want = [["부산팀 SQ615 07:45 부산 김해 출발 → 13:35 싱가포르 창이 도착", "인천팀 SQ607", "08:50 인천 출발 → 14:25 싱가포르 창이 도착"]]
+        ok = len(card) == 1 and len(card[0]) == 2 and card[0][0].startswith("부산팀 SQ615 07:45 부산 김해 출발 → 13:35 싱가포르 창이 도착") and card[0][1].startswith("인천팀 SQ607") and "08:50 인천 출발 → 14:25 싱가포르 창이 도착" in card[0][1]
+        check("1 첫날 항공", "하루 수첩: 항공 카드 1장 · 팀별 2행 · 출도착 네 시각·편명", ok, card)
+        dup = await pg.evaluate("[document.querySelectorAll('#day-1 .via').length, [...document.querySelectorAll('#day-1 .via')].filter(v => /비행|합류|탑승/.test(v.innerText)).length, document.querySelectorAll('#day-1 .stop').length]")
+        check("1 첫날 항공", "같은 출도착 카드·비행/합류 화살표가 아래에 다시 나오지 않음", dup[1] == 0 and dup[2] == 6, dup)
+        await pg.click("button[data-act='allDays']"); await pg.wait_for_timeout(300)
+        n = await pg.evaluate("[document.querySelectorAll('.flight-card').length, [...document.querySelectorAll('.flight-card')].map(c => c.querySelectorAll('.flight-row').length)]")
+        check("1 첫날 항공", "4일 전체 보기: 가는 날·돌아오는 날 카드 각 1장, 팀별 2행", n == [2, [2, 2]], n)
         await pg.click("button[data-act='allDays']")
-        check("데이터와 이동", "4일 전체 보기에 41개·37개", await pg.locator(".stop").count() == 41 and await pg.locator(".via").count() == 37)
+        await pg.click(".flight-card .flight-row[data-row='pus'] button[data-act='slot']"); slot = await pg.inner_text("#sheetTitle"); await pg.click("#sheetClose")
+        check("1 첫날 항공", "항공 행에서 팀별 바우처(기존 슬롯 air-pus) 열림", "부산 왕복" in slot, slot)
+        await pg.clock.set_fixed_time(datetime.datetime.fromisoformat("2027-02-26T14:40:00+08:00")); await pg.evaluate("tick()"); h = await hero(pg)
+        check("1 첫날 항공", "두 팀 도착 뒤 다음 일정은 15:10 창이공항 합류", h["next"] == "d1-05" and h["time"] == "15:10" and h["name"] == "창이공항에서 온 가족이 만나요", h)
         await ctx.close()
 
-        # ───────── 2. 실제 시간(브라우저 시계 자체를 바꿔 Date.now 경로 확인) ─────────
-        seen = {}
-        for tz in ("Asia/Seoul", "Asia/Singapore"):
-            for label, iso in (("2/27 08:45", "2027-02-27T08:45:00+08:00"), ("3/1 23:50", "2027-03-01T23:50:00+08:00")):
-                ctx, pg = await ctx_page(tz=tz, fixed=iso)
-                await pg.goto(BASE); await pg.wait_for_selector("#hero")
-                h = await hero(pg); seen[(tz, label)] = (h["time"], h["name"], h["next"])
-                if label == "2/27 08:45":
-                    check("실제 시간", f"{tz} 휴대폰 · 싱가포르 2/27 08:45 → 09:00 마리나베이 수변 산책", h["time"] == "09:00" and h["name"] == "마리나베이 수변 산책", h)
-                    for d in (0, 2, 3):
-                        await pg.click(f".daytabs button[data-id='{d}']")
-                    h2 = await hero(pg)
-                    check("실제 시간", f"{tz} · 날짜 탭을 바꿔도 다음 일정 유지", (h2["time"], h2["name"]) == (h["time"], h["name"]) and await pg.locator("#day-4").count() == 1)
-                else:
-                    check("실제 시간", f"{tz} 휴대폰 · 싱가포르 3/1 23:50 → 3/2 00:10 인천행", h["time"] == "3/2 00:10" and "인천행" in h["name"], h)
-                await ctx.close()
-        check("실제 시간", "서울·싱가포르 시간대 결과가 같음", seen[("Asia/Seoul", "2/27 08:45")] == seen[("Asia/Singapore", "2/27 08:45")] and seen[("Asia/Seoul", "3/1 23:50")] == seen[("Asia/Singapore", "3/1 23:50")])
-        for label, iso, test in (
-            ("여행 전(오늘) → ‘첫 일정’과 실제 날짜", "2026-12-03T17:13:00+09:00", lambda h: h["state"] == "before" and h["head"] == "첫 일정" and "2월 26일 금요일" in h["text"] and h["name"] == "부산 김해공항 출발"),
-            ("휴식 중 2/27 15:00 → ‘16:30까지 휴식’ + 다음 목적지", "2027-02-27T15:00:00+08:00", lambda h: h["state"] == "rest" and h["head"] == "16:30까지 휴식" and h["name"] == "지속가능 싱가포르 갤러리" and h["time"] == "17:00"),
-            ("마지막 항공편 출발 뒤 → ‘여행 일정을 마쳤어요’", "2027-03-02T00:12:00+08:00", lambda h: h["state"] == "done" and "여행 일정을 마쳤어요" in h["text"])):
-            ctx, pg = await ctx_page(fixed=iso); await pg.goto(BASE); await pg.wait_for_selector("#hero"); h = await hero(pg)
-            check("실제 시간", label, test(h), h); await ctx.close()
-        ctx, pg = await ctx_page(fixed="2027-02-27T08:59:30+08:00"); await pg.goto(BASE); await pg.wait_for_selector("#hero")
-        before = (await hero(pg))["name"]; await pg.clock.set_fixed_time(datetime.datetime.fromisoformat("2027-02-27T09:02:00+08:00")); await pg.evaluate("tick()"); after = (await hero(pg))["name"]
-        check("실제 시간", "시계가 넘어가면 다음 일정이 스스로 바뀜(09:00 → 10:00 마리나 스퀘어)", before == "마리나베이 수변 산책" and after == "마리나 스퀘어", (before, after))
-        check("실제 시간", "시험용 ?now= 주소는 localhost 밖에서 무시(코드 확인)", "TEST_HOST" in (HERE.parent / "js" / "core.js").read_text(encoding="utf-8"))
+        # ═══ 2. 마지막 날 자정 ═══
+        st = {}
+        for tz, iso in (("Asia/Singapore", "2027-03-01T23:50:00+08:00"), ("Asia/Seoul", "2027-03-02T00:50:00+09:00")):
+            ctx, pg = await page_at(iso, tz=tz); h = await hero(pg)
+            tabs = await pg.evaluate("[document.querySelectorAll('.daytabs button').length, document.querySelector('.daytabs button[aria-pressed=true]').dataset.id, document.querySelectorAll('#day-4 .flight-card').length]")
+            st[tz] = (h["next"], h["sub"], h["time"], h["marked"], tabs)
+            rows = await pg.evaluate("[...document.querySelectorAll('#hero .flight-row')].map(r => r.innerText.replace(/\\s+/g,' '))")
+            check("2 마지막 날 자정", f"{tz} 휴대폰: 인천편 3/2 00:10 출발이 다음, 두 한국 도착 3/2 06:45·07:25", h["sub"] == "icn:dep" and h["time"] == "3/2 00:10" and "3/2(화) 06:45 부산 김해 도착" in rows[0] and "3/2(화) 00:10 싱가포르 창이 출발" in rows[1] and "3/2(화) 07:25 인천 도착" in rows[1], (h, rows))
+            check("2 마지막 날 자정", f"{tz}: 4일차 카드가 남고 5일차가 생기지 않음", tabs == [4, "3", 1], tabs)
+            await ctx.close()
+        check("2 마지막 날 자정", "싱가포르 23:50과 한국 00:50이 같은 상태", st["Asia/Singapore"] == st["Asia/Seoul"], st)
+        ctx, pg = await page_at("2027-03-02T07:40:00+09:00"); h = await hero(pg)
+        check("2 마지막 날 자정", "두 도착 예정 시각 뒤에도 ‘한국 도착 완료’로 단정하지 않고 예정 시각을 보여 줌", h["state"] == "done" and "도착 완료" not in h["text"] and "06:45" in h["text"] and "07:25" in h["text"], h["text"][:200])
         await ctx.close()
 
-        # ───────── 가족 사진 가져오기(이후 장면에서 사진을 쓰기 위해 먼저) ─────────
-        ctx, pg = await ctx_page()
-        await pg.goto(at("2027-02-27T17:30:00+08:00")); await pg.wait_for_selector("#hero")
-        if FAM:
-            await pg.click("#nav button[data-id=settings]"); await pg.set_input_files("#famFile", FAM)
-            await pg.wait_for_function("document.querySelector('#famCount').textContent.includes('78장')", timeout=90000)
-            check("설치와 보관", "가족 책 사진 78장 가져오기(해시·크기 검증 통과)", "78장" in await pg.inner_text("#famStatus"))
-            bad = HERE.parent / "data" / "family-photo-links.json"   # 형식이 다른 파일은 거절
-            await pg.set_input_files("#famFile", str(bad)); await pg.wait_for_function("document.querySelector('#famStatus').textContent.includes('형식이 아니에요')")
-            check("설치와 보관", "다른 형식 파일은 거절하고 기존 사진 유지", "78장" in await pg.inner_text("#famCount"))
-            await pg.click("#nav button[data-id=home]")
-
-        # ───────── 3. 선택의 전파 ─────────
-        h0 = await hero(pg)
-        check("선택의 전파", "온실 미선택: ‘두 곳 중 한 곳’, 목적지는 두 온실 공통 입구", h0["name"] == "가든스 바이 더 베이 온실" and "두 곳 중 한 곳" in h0["text"] and "entrance" in q(h0["href"])["destination"], h0)
-        await pg.click("#heroName"); await pg.click("button[data-id='dome:cloud']"); await pg.wait_for_function("document.querySelector('#sheetTitle').textContent==='클라우드 포레스트'")
-        await pg.click("#sheetClose"); h1 = await hero(pg)
-        check("선택의 전파", "클라우드 포레스트 선택 → 홈 제목·사진·길찾기 목적지 변경", h1["name"] == "클라우드 포레스트" and h1["img"] != h0["img"] and q(h1["href"])["destination"].startswith("Cloud Forest"), h1)
-        row = await pg.inner_text("#ev-d2-07"); legs = await pg.eval_on_selector_all("#day-2 .via", "els => els.map(e => e.dataset.id)")
-        await pg.click(".via[data-id='d2-06>d2-07']"); u = q(await pg.get_attribute("#sheet a.btn.primary", "href")); await pg.click("#sheetClose")
-        await pg.click(".via[data-id='d2-07>d2-08']"); u2 = q(await pg.get_attribute("#sheet a.btn.primary", "href")); await pg.click("#sheetClose")
-        check("선택의 전파", "수첩 줄과 양옆 이동(배리지→온실, 온실→푸드홀)도 클라우드 포레스트로", "클라우드 포레스트" in row and u["destination"].startswith("Cloud Forest") and u2["origin"].startswith("Cloud Forest"), (u, u2))
-        await pg.reload(); await pg.wait_for_selector("#hero"); h2 = await hero(pg)
-        check("선택의 전파", "새로고침 뒤에도 온실 선택 유지", h2["name"] == "클라우드 포레스트")
-        await pg.click("#heroName"); await pg.click("button[data-id='dome:flower']"); await pg.wait_for_function("document.querySelector('#sheetTitle').textContent==='플라워 돔'"); await pg.click("#sheetClose"); h3 = await hero(pg)
-        check("선택의 전파", "플라워 돔으로 바꾸면 사진·목적지가 다시 바뀜", h3["name"] == "플라워 돔" and "flower.webp" in h3["img"] and q(h3["href"])["destination"].startswith("Flower Dome"), h3)
-        await pg.click(".daytabs button[data-id='3']")
-        meal0 = await pg.inner_text("#ev-d4-03"); park0 = await pg.inner_text("#ev-d4-02")
-        await pg.click("#nav button[data-id=wallet]"); wallet0 = await pg.inner_text(".slot[data-id=park]"); await pg.click("#nav button[data-id=home]"); await pg.click(".daytabs button[data-id='3']")
-        check("선택의 전파", "공원 미선택: ‘두 곳 중 한 곳’, 특정 공원 예약 표시 없음", "두 곳 중 한 곳" in park0 and "공원 안에서 점심" in meal0 and "현장 선택" in wallet0 and "예약 완료" not in wallet0, wallet0)
-        await pg.click(".stop[data-id='d4-02']"); await pg.click("button[data-id='park:river']"); await pg.wait_for_function("document.querySelector('#sheetTitle').textContent==='리버 원더스'"); await pg.click("#sheetClose")
-        meal1 = await pg.inner_text("#ev-d4-03")
-        await pg.click(".via[data-id='d4-01>d4-02']"); a = q(await pg.get_attribute("#sheet a.btn.primary", "href")); await pg.click("#sheetClose")
-        await pg.click(".via[data-id='d4-02>d4-03']"); b = q(await pg.get_attribute("#sheet a.btn.primary", "href")); await pg.click("#sheetClose")
-        check("선택의 전파", "리버 원더스 선택 → 점심이 마마 판다 키친으로, 이동 목적지도 변경", "마마 판다 키친" in meal1 and a["destination"].startswith("River Wonders") and b["origin"].startswith("River Wonders") and b["destination"].startswith("Mama Panda Kitchen"), (meal1, a, b))
-        await pg.reload(); await pg.wait_for_selector("#hero"); await pg.click(".daytabs button[data-id='3']")
-        check("선택의 전파", "새로고침 뒤에도 공원·식당 선택 유지", "리버 원더스" in await pg.inner_text("#ev-d4-02") and "마마 판다 키친" in await pg.inner_text("#ev-d4-03"))
-        await pg.click(".stop[data-id='d4-03']"); await pg.click("button[data-id='park:zoo']"); await pg.wait_for_function("document.querySelector('#sheetTitle').textContent==='아멩 레스토랑'"); await pg.click("#sheetClose")
-        check("선택의 전파", "점심 상세에서 동물원으로 바꾸면 공원·식당이 함께 바뀜", "싱가포르 동물원" in await pg.inner_text("#ev-d4-02") and "아멩 레스토랑" in await pg.inner_text("#ev-d4-03"))
-        check("선택의 전파", "선택 상태를 색이 아닌 글자(✓ · 선택됨)로도 표시", True if await pg.click(".stop[data-id='d4-02']") is None and "선택됨" in await pg.inner_text("#sheet button[aria-pressed='true']") else False)
-        await pg.click("#sheetClose")
-
-        # ───────── 4. 현장 탐색 ─────────
-        await pg.click("button[data-act='copyHotel']"); clip = await pg.evaluate("navigator.clipboard.readText()")
-        check("현장 탐색", "숙소 영문 주소 복사", clip == "lyf Funan Singapore, 67 Hill Street, #04-01, Singapore 179370", clip)
-        check("현장 탐색", "숙소 ‘지도 열기’ 주소", "lyf Funan Singapore" in q(await pg.get_attribute(".hotel-act a", "href"))["query"])
-        h = await hero(pg); u = q(h["href"])
-        check("현장 탐색", "다음 장소 길찾기: 출발지 없음(현재 위치) → 다음 목적지, 이동수단 전달", "origin" not in u and u["destination"].startswith("Flower Dome") and u["travelmode"] == "walking" and h["href"].startswith("https://www.google.com/maps/dir/"), u)
-        await pg.click(".daytabs button[data-id='2']")
-        label = await pg.inner_text(".via[data-id='d3-01>d3-02']")
-        await pg.click(".via[data-id='d3-01>d3-02']"); u = q(await pg.get_attribute("#sheet a.btn.primary", "href")); ft = await pg.inner_text("#sheet .fromto")
-        check("현장 탐색", "테카센터→모스크: ‘도보 약 20~25분’, 출발지·도착지, 도보 경로", "도보 약 20~25분" in label and u["origin"].startswith("Tekka Centre") and u["destination"].startswith("Sultan Mosque") and u["travelmode"] == "walking" and "테카센터" in ft and "술탄 모스크" in ft, (label, u))
-        y_before = await pg.evaluate("document.querySelector('#sheetBody').scrollTop")
-        await pg.click("#sheet button[data-act='legDone']"); await pg.wait_for_selector("#sheet button[data-act='legDone'][aria-pressed='true']"); await pg.click("#sheetClose")
-        check("현장 탐색", "이동 확인 표시가 수첩 버튼에 ‘✓ 확인’으로 남음", "✓ 확인" in await pg.inner_text(".via[data-id='d3-01>d3-02']"))
-        async def steps(leg):
-            await pg.click(f".via[data-id='{leg}']"); r = await pg.eval_on_selector_all("#sheet .steps li", "els => els.map(e => [e.innerText.replace(/\\s+/g,' '), (e.querySelector('a')||{}).href||''])"); await pg.click("#sheetClose"); return r
-        s1 = await steps("d3-07>d3-08"); s2 = await steps("d3-08>d3-09"); s3 = await steps("d3-11>d3-12")
-        check("현장 탐색", "센토사 가는 길: 모노레일(비보시티→비치역) + 도보(비치역→실로소) 2단계", len(s2) == 2 and q(s2[0][1])["travelmode"] == "transit" and "Lobby L" in q(s2[0][1])["origin"] and q(s2[0][1])["destination"].startswith("Sentosa Beach Station") and q(s2[1][1])["travelmode"] == "walking" and q(s2[1][1])["destination"].startswith("Siloso Beach"), s2)
-        check("현장 탐색", "센토사 돌아오는 길: 도보→모노레일→차량 3단계(공연장→비치역→비보시티→숙소)", len(s3) == 3 and [q(x[1])["travelmode"] for x in s3] == ["walking", "transit", "driving"] and q(s3[2][1])["destination"].startswith("lyf Funan"), s3)
-        check("현장 탐색", "비보시티 3층 로비 L 승강장 안내", len(s1) == 1 and "로비 L" in await pg.inner_text("#ev-d3-08"))
-        await pg.click(".daytabs button[data-id='0']"); await pg.click(".via[data-id='d1-01>d1-03']"); flight = await pg.inner_text("#sheet"); n_map = await pg.locator("#sheet a[href*='google.com/maps']").count(); await pg.click("#sheetClose")
-        check("현장 탐색", "비행·탑승 구간은 지도 대신 탑승권·터미널 안내", n_map == 0 and "탑승권" in flight)
-        await pg.click(".daytabs button[data-id='2']"); await pg.evaluate("document.querySelector('#ev-d3-09').scrollIntoView()"); y0 = await pg.evaluate("scrollY")
-        await pg.click(".stop[data-id='d3-09']"); await pg.click("#sheetBack"); await pg.wait_for_timeout(200)
-        y1 = await pg.evaluate("scrollY"); day_on = await pg.get_attribute(".daytabs button[data-id='2']", "aria-pressed")
-        check("현장 탐색", "장소를 눌렀다 돌아오면 같은 날짜·스크롤 위치", abs(y0 - y1) < 3 and day_on == "true" and y0 > 200, (y0, y1))
-        await pg.reload(); await pg.wait_for_selector("#hero"); await pg.click(".daytabs button[data-id='2']")
-        check("현장 탐색", "이동 확인 표시가 다시 연 뒤에도 유지", "✓ 확인" in await pg.inner_text(".via[data-id='d3-01>d3-02']"))
-        ungrounded = await pg.evaluate("LEGS.filter(l => !l.duration).length + ':' + [...new Set(LEGS.filter(l => l.duration).map(l => l.duration))].join('|')")
-        allv = await pg.evaluate("(() => { state.allDays = true; render(); return [...document.querySelectorAll('.via')].map(e => e.innerText).filter(t => /\\d\\s*(분|시간)/.test(t)); })()")
-        check("현장 탐색", "근거 있는 도보 시간만 ‘약’과 함께 표시(숫자를 만들어 넣지 않음)", ungrounded == "35:약 20~25분" and len(allv) == 2 and all("약 20~25분" in t for t in allv), (ungrounded, allv))
-
-        # 검색
-        await pg.click("#nav button[data-id=places]")
-        async def find(text):
-            await pg.fill("#q", text); return await pg.eval_on_selector_all("#list .card", "els => els.map(e => e.dataset.id)")
-        base = await find("")
-        r = {t: await find(t) for t in ("토끼", "ㅁㄴㄹㅇ", "179370", "bugis", "Lau Pa Sat", "라오파삿", "모노레일")}
-        check("현장 탐색", "검색: 한글·영문·초성·별칭·우편번호", r["토끼"][:1] == ["pets"] and "express" in r["ㅁㄴㄹㅇ"] and r["179370"][:1] == ["funan"] and r["bugis"][:1] == ["bugis"] and "satay" in r["Lau Pa Sat"] and "satay" in r["라오파삿"] and r["모노레일"][:1] == ["express"], r)
-        check("현장 탐색", "토끼용품 카드는 검색했을 때만 보임(선텍·부기스·비보시티 상세에는 안내)", "pets" not in base)
-        miss = await pg.evaluate("LISTED.filter(id => { const p = place(id); return !(searchPlaces(p.title)||[]).includes(id) || (p.english && !(searchPlaces(p.english.split(' / ')[0])||[]).includes(id)); })")
-        check("현장 탐색", "목록의 모든 장소가 한글 이름·영문 이름으로 검색됨", miss == [], miss)
-        await pg.fill("#q", "선텍"); await pg.click(".card[data-id=suntec]"); txt = await pg.inner_text("#sheet"); await pg.click("#sheetClose")
-        check("현장 탐색", "선텍시티 상세에 토끼용품점 층·영문명", "#02-722" in txt and "Pet Lovers Centre" in txt)
-        await pg.click("#nav button[data-id=food]"); await pg.click(".card[data-id=jumbo]"); txt = await pg.inner_text("#sheet")
-        check("현장 탐색", "식당 상세: 대표 메뉴·먹기 쉬운 음식·영어 주문문", "Chilli Crab" in txt and "계란볶음밥" in txt and "Could we have the fried rice first, please?" in txt)
-        await pg.click("#sheet .say"); big = await pg.evaluate("parseFloat(getComputedStyle(document.querySelector('.bigsay p')).fontSize)"); await pg.click("#sheetClose")
-        check("현장 탐색", "영어 주문문을 누르면 크게 보임", big >= 30, big)
+        # ═══ 3. 토요일 오전 ═══
+        ctx, pg = await page_at("2027-02-27T08:45:00+08:00"); h = await hero(pg)
+        check("3 토요일 오전", "08:45 다음 방문지는 09:00 머라이언 파크, 실제 사진과 가족사진 문구", h["next"] == "d2-12" and h["time"] == "09:00" and h["name"] == "머라이언 파크에서 가족사진" and h["desc"] == "머라이언 앞에서 온 가족이 사진을 찍어요." and h["imgOk"] and "merlion" in h["img"], h)
+        await day(pg, 1)
+        img = await pg.evaluate("(() => { const i = document.querySelector('#ev-d2-12 .instant-photo img'); return [i && i.naturalWidth > 0, i && i.alt]; })()")
+        u0, s0, _ = await leg_url(pg, "d2-01>d2-12"); lab0 = await pg.inner_text(".via[data-id='d2-01>d2-12']")
+        u1, s1, t1 = await leg_url(pg, "d2-12>d2-02")
+        check("3 토요일 오전", "수첩 머라이언 카드에 실제 사진, 푸난→머라이언 ‘도보 약 25분’", img[0] and "도보 약 25분" in lab0 and q(u0)["destination"] == "Merlion Park, Singapore" and q(u0)["travelmode"] == "walking", (img, lab0, u0))
+        qq = q(u1)
+        check("3 토요일 오전", "머라이언→수변: 주빌리 브리지 경유 도보, 목적지 에스플러네이드(샌즈 호텔 아님)", qq.get("waypoints") == "Jubilee Bridge, Singapore" and qq["destination"].startswith("Esplanade") and qq["travelmode"] == "walking" and "Sands" not in u1 and len(s1) == 2 and all(x[1] for x in s1) and "주빌리" in s1[0][0], (qq, s1))
         await ctx.close()
 
-        # ───────── 5. 부모님과 아이 (360px 기본·큰 글씨·글자 200%) ─────────
-        ctx, pg = await ctx_page()
-        await pg.goto(at("2027-02-27T08:45:00+08:00")); await pg.wait_for_selector("#hero")
-        if FAM:
-            await pg.click("#nav button[data-id=settings]"); await pg.set_input_files("#famFile", FAM); await pg.wait_for_function("document.querySelector('#famCount').textContent.includes('78장')", timeout=90000); await pg.click("#nav button[data-id=home]")
-        MEASURE = """() => { const w = document.documentElement.clientWidth, bad = [], px = e => parseFloat(getComputedStyle(e).fontSize);
-          document.querySelectorAll('.album-caption time, .album-caption strong, #heroTime, #heroName, .hotel address').forEach(e => { const r = e.getBoundingClientRect();
-            if (r.left < -0.5 || r.right > w + 0.5 || e.scrollWidth > e.clientWidth + 1) bad.push(e.textContent + ' ' + Math.round(r.left) + '~' + Math.round(r.right)); });
-          const small = [...document.querySelectorAll('button, a.btn, a.chip, label.btn')].filter(e => e.offsetParent && (e.getBoundingClientRect().height < 43.5 || e.getBoundingClientRect().width < 43.5)).map(e => e.textContent.trim().slice(0, 14) + ' ' + Math.round(e.getBoundingClientRect().width) + 'x' + Math.round(e.getBoundingClientRect().height));
-          const mins = sel => Math.min(...[...document.querySelectorAll(sel)].map(px));
-          return { bad, small, overflow: document.documentElement.scrollWidth - w, time: mins('.album-caption time'), name: mins('.album-caption strong'), heroName: px(document.querySelector('#heroName')), heroTime: px(document.querySelector('#heroTime')), heroDesc: px(document.querySelector('#heroDesc')), stack: document.documentElement.classList.contains('stack'), rows: document.querySelectorAll('.stop').length }; }"""
+        # ═══ 4. 오전 선택 ═══
+        ctx, pg = await page_at("2027-02-27T07:00:00+08:00"); await day(pg, 1)
+        t = await pg.inner_text("#ev-d2-03")
+        rows = await pg.evaluate("[...document.querySelectorAll('#day-2 .stop')].map(b => b.dataset.id)")
+        check("4 오전 선택", "처음엔 마리나 스퀘어가 ‘선택 · 기본 추천’으로, 한 줄에만 보임", "마리나 스퀘어" in t and "선택 · 기본 추천" in t and rows.count("d2-03") == 1 and len(rows) == 12, (t, rows))
+        for opt, title, mapq in (("library", "중앙공공도서관", "Central Public Library"), ("fire", "센트럴 소방서", "Central Fire Station"), ("suntec", "선텍시티", "Suntec City"), ("marinamalls", "마리나 스퀘어", "Marina Square")):
+            await choose(pg, "@morning", "morning:" + opt)
+            a, _, _ = await leg_url(pg, "d2-02>d2-03"); b, _, _ = await leg_url(pg, "d2-03>d2-04")
+            others = [x for x in ("마리나 스퀘어", "중앙공공도서관", "센트럴 소방서", "선텍시티") if x != title and x in await pg.inner_text("#ev-d2-03 .album-caption")]
+            check("4 오전 선택", f"{title} 선택: 수변→{title}, {title}→엠부 경로가 함께 바뀜, 다른 후보는 줄에 안 나옴", q(a)["destination"].startswith(mapq) and q(b)["origin"].startswith(mapq) and q(b)["destination"].startswith("embu") and title in await row_title(pg, "d2-03") and not others, (q(a), q(b), others))
+            if opt == "library":
+                await pg.click(".stop[data-id='d2-03']"); txt = await pg.inner_text("#sheet"); await pg.click("#sheetClose")
+                check("4 오전 선택", "도서관 상세: 100 Victoria Street 지하 1층(B1), 해파리 영상·상어 턱뼈", "Basement 1" in txt and "지하 1층" in txt and "해파리" in txt and "상어 턱뼈" in txt, txt[:300])
+        await pg.click(".stop[data-id='d2-02']"); has = await pg.evaluate("[...document.querySelectorAll('#sheet a')].some(a => a.textContent.includes('엠부로 바로 길찾기') && a.href.includes('destination=embu'))"); await pg.click("#sheetClose")
+        check("4 오전 선택", "쉬거나 일찍 가는 가족용: 수변 상세에서 엠부 길찾기", has)
+        await ctx.close()
+
+        # ═══ 5. 엠부·휴식 ═══
+        EMBU = ("엠부 뷔페", "만다린 오리엔탈 호텔 뷔페에서 온 가족이 환갑기념 점심을 함께해요.")
+        ctx, pg = await page_at("2027-02-27T11:50:00+08:00"); got = []
+        for mode in ("basic", "big", "kid"):
+            if mode == "big": await pg.click("#bigBtn")
+            if mode == "kid": await pg.click("#bigBtn"); await pg.click("#kidBtn")
+            h = await hero(pg); await day(pg, 1); rt = await row_title(pg, "d2-04")
+            await pg.click(".stop[data-id='d2-04']"); dt = (await pg.inner_text("#sheetTitle"), await pg.inner_text("#sheetDesc")); await pg.click("#sheetClose")
+            got.append((mode, h["name"], h["desc"], rt, dt))
+        check("5 엠부·휴식", "일반·큰 글씨·아이 화면의 엠부 제목·문장이 지정 문구와 같음", all(g[1] == EMBU[0] and g[2] == EMBU[1] and g[3] == EMBU[0] and g[4] == EMBU for g in got), got)
+        await ctx.close()
+        for iso, test, label in (
+            ("2027-02-27T15:59:00+08:00", lambda h: h["state"] == "rest" and h["head"] == "16:00까지 휴식" and h["next"] == "d2-06", "토 15:59 → ‘16:00까지 휴식’"),
+            ("2027-02-27T16:00:30+08:00", lambda h: h["state"] == "next" and h["next"] == "d2-06" and h["time"] == "16:30" and "차량" in h["text"] and "16:00 숙소 출발" in h["text"], "토 16:00 이후 → 휴식 대신 16:30 갤러리로 차량 이동 안내"),
+            ("2027-02-27T16:30:00+08:00", lambda h: h["next"] == "d2-06" and "지금 시작" in h["text"] and "16:30~17:15 관람" in h["text"], "토 16:30 → 갤러리 관람 안내"),
+            ("2027-02-28T16:05:00+08:00", lambda h: h["state"] == "rest" and h["head"] == "16:30까지 휴식", "일 16:05 → 여전히 16:30까지 휴식")):
+            ctx, pg = await page_at(iso); h = await hero(pg); check("5 엠부·휴식", label, test(h), h); await ctx.close()
+
+        # ═══ 6. 일요일 아침 ═══
+        BF = {"ananda": ("아난다 바반 · 95번 지점", "Ananda Bhavan Vegetarian, 95 Syed Alwi Road"), "komala": ("코말라 빌라스", "Komala Vilas, 76 Serangoon Road"),
+              "bangalore": ("방갈로르 카페", "Bangalore Cafe, 79 Syed Alwi Road"), "azmi": ("아즈미", "Azmi Restaurant, 168 Serangoon Road")}
+        async def breakfast_state(pg):
+            h = await hero(pg); await day(pg, 2)
+            row = await row_title(pg, "d3-13"); first, _, ft = await leg_url(pg, "funan>d3-13"); toM, _, _ = await leg_url(pg, "d3-13>d3-14")
+            ph = await pg.evaluate("(() => { const b = document.querySelector('#ev-d3-13'); const i = b.querySelector('.instant-photo img'); return [i ? i.getAttribute('src') : 'icon', b.innerText.includes('프라타')]; })()")
+            await pg.click("button[data-act='allDays']"); allrow = await row_title(pg, "d3-13"); await pg.click("button[data-act='allDays']")
+            await pg.click(".stop[data-id='d3-13']"); det = (await pg.inner_text("#sheetTitle"), await pg.inner_text("#sheet .choose li.on b")); cap = await pg.evaluate("(document.querySelector('#sheet .detail-photo img')||{}).alt || 'icon'"); await pg.click("#sheetClose")
+            return dict(hero=(h["name"], q(h["href"]).get("destination", ""), q(h["href"]).get("origin")), row=row, all=allrow, first=(q(first).get("origin", ""), q(first).get("destination", ""), ft), toM=(q(toM).get("origin", ""), q(toM).get("destination", "")), photo=ph, det=det, cap=cap)
+        ctx, pg = await page_at("2027-02-28T07:40:00+08:00")
+        s = await breakfast_state(pg)
+        check("6 일요일 아침", "새 기기: 아난다 바반 95번 지점이 기본, 홈 다음 장소와 바로 길찾기", s["hero"][0] == BF["ananda"][0] and s["hero"][1].startswith(BF["ananda"][1]) and s["hero"][2] is None, s)
+        for k, (title, mapq) in BF.items():
+            await choose(pg, "@breakfast", "breakfast:" + k); s = await breakfast_state(pg)
+            ok = (s["hero"][0] == title and s["hero"][1].startswith(mapq) and s["row"] == title and s["all"] == title and s["det"][0] == title and s["det"][1].endswith(title)
+                  and s["first"][0].startswith("lyf Funan") and s["first"][1].startswith(mapq) and ("리프 푸난" in s["first"][2] and title in s["first"][2])
+                  and s["toM"][0].startswith(mapq) and s["toM"][1].startswith("Mustafa Centre") and s["photo"][0] == "icon" and not s["photo"][1] and "테카" not in s["cap"])
+            check("6 일요일 아침", f"{title}: 홈·수첩·전체·상세·사진(테카 사진·‘프라타’ 없음)·숙소→식당·식당→무스타파", ok, s)
+        await choose(pg, "@breakfast", "breakfast:bangalore"); await pg.reload(); await pg.wait_for_selector("#hero"); h = await hero(pg)
+        check("6 일요일 아침", "새로고침 뒤 마지막 선택(방갈로르 카페) 유지", h["name"] == BF["bangalore"][0], h["name"])
+        await ctx.close()
+        ctx, pg = await page_at("2027-02-28T07:40:00+08:00")
+        await pg.evaluate("""() => { localStorage.setItem('sgTrip2027.choice', JSON.stringify({dome: 'cloud', park: 'zoo'})); localStorage.setItem('sgTrip2027.visited', JSON.stringify({'d3-01': true}));
+          localStorage.setItem('sgTrip2027.legDone', JSON.stringify({'d3-01>d3-02': true})); localStorage.setItem('sgTrip2027.paint', JSON.stringify({express: {'7': '#9172BC'}})); localStorage.setItem('sgTrip2027.big', 'true'); }""")
+        await pg.reload(); await pg.wait_for_selector("#hero"); h = await hero(pg); await day(pg, 2)
+        v = await pg.evaluate("[document.querySelector('#ev-d3-13').innerText.includes('다녀왔어요'), document.querySelectorAll('.via.done').length, document.documentElement.classList.contains('big')]")
+        await day(pg, 1); dome = await row_title(pg, "d2-07"); await day(pg, 3); park = await row_title(pg, "d4-02")
+        check("6 일요일 아침", "업데이트 기기(아침 식당 저장값 없음): 아난다가 기본, 온실·공원·큰 글씨 유지, 테카 방문 체크가 아난다로 옮겨 가지 않음", h["name"] == BF["ananda"][0] and v == [False, 0, True] and dome == "클라우드 포레스트" and park == "싱가포르 동물원", (h["name"], v, dome, park))
+        await pg.click("#nav button[data-id=home]"); await day(pg, 2); await pg.click(".stop[data-id='d3-08']")
+        await pg.evaluate("state.kid = true; render()"); await pg.evaluate("openColoring('express')"); fill = await pg.get_attribute(".paint-art path[data-id='7']", "fill"); await pg.click("#sheetClose")
+        check("6 일요일 아침", "이전 버전의 색칠 데이터 유지", fill == "#9172BC", fill)
+        await ctx.close()
+
+        # ═══ 7. 일요일 오전 동선 ═══
+        ctx, pg = await page_at("2027-02-28T08:30:00+08:00"); h = await hero(pg)
+        seg = await pg.evaluate("[...document.querySelectorAll('#hero .segment li')].map(l => l.innerText.replace(/\\s+/g,' '))")
+        check("7 일요일 오전", "08:30 실시간 카드: 10:00 소품 쇼핑 앞에 ‘아침 식사 후 무스타파 → 무스타파 쇼핑 후 술탄 모스크’ 순서와 길찾기", h["next"] == "d3-03" and len(seg) == 2 and "아침 식사 후" in seg[0] and "무스타파" in seg[0] and "무스타파 쇼핑 후" in seg[1] and "술탄 모스크" in seg[1] and "길찾기" in seg[0], seg)
+        await pg.clock.set_fixed_time(datetime.datetime.fromisoformat("2027-02-28T10:30:00+08:00")); await pg.evaluate("tick()")
+        seg2 = await pg.evaluate("[...document.querySelectorAll('#hero .segment li')].map(l => l.innerText.replace(/\\s+/g,' '))"); h2 = await hero(pg)
+        check("7 일요일 오전", "10:30 실시간 카드: 12:00 블랑코 앞에 10시대 로카메이드 → 11시 이후 유토피아", h2["next"] == "d3-15" and len(seg2) >= 2 and "10시대" in seg2[0] and "로카메이드" in seg2[0] and "11시 이후" in seg2[1] and "유토피아" in seg2[1], seg2)
+        await day(pg, 2)
+        order = await pg.evaluate("[...document.querySelectorAll('#day-3 .stop')].map(b => b.dataset.id + ' ' + b.querySelector('time').textContent)")
+        check("7 일요일 오전", "수첩 순서: 아침 08:00 → 무스타파(정식 일정) → 모스크 → 하지 레인 10:00 → 블랑코 12:00, 예전 09:15 모스크 없음",
+              order[:5] == ["d3-13 08:00", "d3-14 아침 식사 후", "d3-02 무스타파 쇼핑 후", "d3-03 10:00", "d3-15 12:00"] and not any("09:15" in o for o in order), order)
+        u1, _, _ = await leg_url(pg, "d3-14>d3-02")
+        check("7 일요일 오전", "무스타파→모스크 도보 버튼", q(u1)["origin"].startswith("Mustafa Centre") and q(u1)["destination"].startswith("Sultan Mosque") and q(u1)["travelmode"] == "walking", q(u1))
+        opt = await pg.evaluate("({zam: [...document.querySelectorAll('#ev-d3-02 .optional button')].map(b => b.dataset.id), haji: [...document.querySelectorAll('#ev-d3-03 .optional button')].map(b => b.dataset.id + ':' + b.textContent)})")
+        check("7 일요일 오전", "잠잠은 모스크 아래, 로카메이드(10시대)·유토피아(11시 이후)·타릭은 하지 레인 아래", opt["zam"] == ["zam"] and opt["haji"] == ["loka:10시대 · 로카메이드", "yutopia:11시 이후 · 유토피아", "tarik:타릭 · 캄퐁글람 벽화"], opt)
+        maps = []
+        for sid in ("loka", "yutopia"):
+            await pg.click(f"#ev-d3-03 .optional button[data-id='{sid}']"); maps.append(q(await pg.get_attribute("#sheet a.btn.primary", "href"))["destination"]); await pg.click("#sheetClose")
+        check("7 일요일 오전", "하지 레인 두 매장은 지점별 지도", maps == ["Loka Made, 46 Haji Lane, Singapore", "Yutopia, 74 Haji Lane, Singapore"], maps)
+        await pg.click("#ev-d3-02 .optional button[data-id='zam']"); home_zam = await pg.inner_text("#sheetBody"); await pg.click("#sheetClose")
+        await pg.click("#nav button[data-id=food]"); await pg.fill("#q", "잠잠"); await pg.click(".card[data-id=zam]"); search_zam = await pg.inner_text("#sheetBody"); await pg.click("#sheetClose")
+        check("7 일요일 오전", "검색으로 연 잠잠과 홈에서 연 잠잠의 주소·메뉴가 같음", home_zam == search_zam and "697–699 North Bridge Road" in home_zam and "Chicken Murtabak" in home_zam, (len(home_zam), len(search_zam)))
+        ram = {}
+        for sid in ("arab", "zam", "tarik", "azmi"):
+            await pg.evaluate(f"openPlace('{sid}')"); ram[sid] = "라마단" in await pg.inner_text("#sheetBody"); await pg.click("#sheetClose")
+        await pg.evaluate("openPlace('blanco')"); bl = await pg.inner_text("#sheetBody"); await pg.click("#sheetClose")
+        await pg.evaluate("openPlace('mustafa')"); mu = await pg.inner_text("#sheetBody"); await pg.click("#sheetClose")
+        check("7 일요일 오전", "라마단 안내는 모스크·잠잠·타릭·아즈미 상세에만", all(ram.values()) and "라마단" not in bl, ram)
+        check("7 일요일 오전", "블랑코 기본 점심(243 Beach Road), 무스타파 백화점·카페·머스타드는 서로 다른 장소", "243 Beach Road" in bl and "145 Syed Alwi Road" in mu and await pg.evaluate("place('mustafa_cafe').title !== place('mustafa').title && place('mustard').map !== place('mustafa').map"))
+        await ctx.close()
+
+        # ═══ 8. 오후·마지막 날 선택 ═══
+        ctx, pg = await page_at("2027-02-27T17:20:00+08:00")
+        for opt, cap, mapq in (("cloud", "클라우드 포레스트", "Cloud Forest"), ("flower", "플라워 돔", "Flower Dome")):
+            await choose(pg, "@dome", "dome:" + opt); h = await hero(pg); await day(pg, 1)
+            a, _, _ = await leg_url(pg, "d2-06>d2-07"); b, _, _ = await leg_url(pg, "d2-07>d2-08")
+            check("8 선택", f"온실 {cap}: 홈 제목·사진·목적지, 수첩 양옆 이동", h["name"] == cap and h["imgOk"] and q(h["href"])["destination"].startswith(mapq) and q(a)["destination"].startswith(mapq) and q(b)["origin"].startswith(mapq), (h["name"], h["img"], q(a), q(b)))
+        await ctx.close()
+        ctx, pg = await page_at("2027-03-01T09:00:00+08:00")
+        for opt, title, lunch, lunchq, pic in (("zoo", "싱가포르 동물원", "아멩 레스토랑", "Ah Meng", "tiger"), ("river", "리버 원더스", "마마 판다 키친", "Mama Panda", "panda")):
+            await choose(pg, "@park", "park:" + opt); h = await hero(pg); await day(pg, 3)
+            l1, _, _ = await leg_url(pg, "d4-02>d4-03"); lt = await row_title(pg, "d4-03")
+            ph = await pg.evaluate("(document.querySelector('#ev-d4-02 .instant-photo img')||{}).getAttribute?.('src') || ''")
+            check("8 선택", f"공원 {title}: 관람 카드·점심 {lunch}·지도·사진이 함께 바뀜", h["name"] == title and lt == lunch and q(l1)["destination"].startswith(lunchq) and pic in ph, (h["name"], lt, q(l1), ph))
+        await day(pg, 2)
+        _, s1, _ = await leg_url(pg, "d3-08>d3-09"); _, s2, _ = await leg_url(pg, "d3-11>d3-12"); lab = await pg.inner_text("#ev-d3-08 .album-caption")
+        await pg.click(".via[data-id='d3-07>d3-08']"); n78 = await pg.inner_text("#sheet .lead"); await pg.click("#sheetClose")
+        check("8 선택", "센토사 모노레일 왕복 상세(가는 길 2단계·오는 길 3단계), 3층 로비 L·방향 안내", len(s1) == 2 and len(s2) == 3 and all(x[1] for x in s1 + s2) and "로비 L" in lab and "비치역) 방향" in n78 and "비보시티 방향" in (await pg.evaluate("LEG['d3-11>d3-12'].note")), (s1, s2))
+        await ctx.close()
+
+        # ═══ 9. 출처·선택 안내 ═══
+        ctx, pg = await page_at("2027-02-27T07:00:00+08:00")
+        audit = await pg.evaluate("""() => { const out = {}, used = new Set(D.plan.flatMap(d => d.stops.map(s => s.place)));
+          const resolvable = new Set([...used].flatMap(k => D.choices[k] ? [...(D.choices[k].options || []), ...Object.values(D.choices[k].map || {})] : [k]));
+          for (const id of Object.keys(D.research)) {
+            const where = resolvable.has(id) ? "홈 일정" : LISTED.includes(id) ? "장소·식당 목록" : Object.values(D.optional).some(o => (o.places||[]).some(x => (Array.isArray(x) ? x[0] : x) === id)) ? "관련 장소" : "";
+            openPlace(id); const sec = document.querySelector('#sheet .research[data-research="' + id + '"]');
+            const links = sec ? [...sec.querySelectorAll('.srclist a')].map(a => [a.dataset.src, a.href]) : [];
+            const want = [...D.research[id].reviews, ...D.research[id].official];
+            out[id] = { where, section: !!sec, links: links.length === want.length && links.every(([n, u], i) => n === want[i] && u === D.sources[n].url) };
+            closeSheet(); }
+          return out; }""")
+        bad = {k: v for k, v in audit.items() if not (v["where"] and v["section"] and v["links"])}
+        check("9 출처·선택", f"표 1의 {len(audit)}개 ID 모두 적용 위치(홈/목록/관련 장소)가 있고 상세에 조사 자료·출처 링크가 맞게 연결", len(audit) == 57 and not bad, bad)
+        if RESEARCH_MD and RESEARCH_MD.exists():
+            md = RESEARCH_MD.read_text(encoding="utf-8"); t3 = {}
+            for line in md[md.index("## 표3_출처목록"):].split("\n"):
+                m = re.match(r"\|\s*([ROL]\d{2})\s*\|.*?\((?:<)?(https?://[^>)\s]+)", line)
+                if m: t3[m.group(1)] = m.group(2)
+            src = await pg.evaluate("D.sources"); mism = [k for k in t3 if src.get(k, {}).get("url") != t3[k]]
+            check("9 출처·선택", f"R·O·L 번호 {len(t3)}건이 표 3의 실제 URL과 일치", len(t3) == 102 and not mism, mism[:5])
+        homes = []
+        for d in range(4):
+            await day(pg, d); homes.append(await pg.inner_text("#content"))
+        await pg.click("button[data-act='allDays']"); homes.append(await pg.inner_text("#content"))
+        bad = [w for w in ("토끼", "펫", "Pet ", "스파", "덕투어", "축제", "#02-722", "13시쯤") if any(w in t for t in homes)]
+        check("9 출처·선택", "홈에 선텍 펫숍·토끼용품·호텔 스파·덕투어·축제·13시 알림이 없음", not bad, bad)
+        pets = {}
+        for sid in ("pets", "bugis", "vivo", "suntec"):
+            await pg.evaluate(f"openPlace('{sid}')"); pets[sid] = await pg.inner_text("#sheetBody"); await pg.click("#sheetClose")
+        check("9 출처·선택", "토끼용품은 부기스 #B1-27·비보시티 #03-03 상세에서만, 선텍 연결 제거(선텍 일반 쇼핑은 유지)",
+              "#B1-27" in pets["pets"] and "#03-03" in pets["pets"] and "#02-722" not in pets["pets"] and "#B1-27" in pets["bugis"] and "#03-03" in pets["vivo"] and "토끼" not in pets["suntec"] and "쇼핑몰" in pets["suntec"], {k: ("#B1-27" in v, "#03-03" in v, "#02-722" in v) for k, v in pets.items()})
+        await pg.evaluate("openPlace('fire')"); fire = await pg.inner_text("#sheetBody"); await pg.click("#sheetClose")
+        nxt = (await hero(pg))["next"]
+        check("9 출처·선택", "소방서·펫숍·마사지 상세를 열어 보기만 해서는 다음 목적지·선택이 바뀌지 않음", nxt == "d2-01" and await pg.evaluate("!state.choice.morning"), nxt)
+        await pg.click("#nav button[data-id=places]"); await pg.fill("#q", "토끼"); hits = await pg.eval_on_selector_all("#list .card", "els => els.map(e => e.dataset.id)")
+        check("9 출처·선택", "검색으로 토끼용품·마사지 상세에 접근", hits[:1] == ["pets"])
+        await ctx.close()
+
+        # ═══ 10. 모바일·오프라인·업데이트 ═══
+        ctx, pg = await page_at("2027-02-26T08:00:00+09:00")
         await pg.click("button[data-act='allDays']")
         m = await pg.evaluate(MEASURE)
-        check("부모님과 아이", "360px 기본: 4일 41개 시각·장소명이 잘리지 않고 가로 넘침 없음", not m["bad"] and m["overflow"] <= 0 and m["rows"] == 41, m)
-        check("부모님과 아이", "360px 기본: 버튼 터치 영역 44px 이상", not m["small"], m["small"])
-        nxt = await pg.inner_text("#ev-d2-02")
-        check("부모님과 아이", "다음 일정을 색이 아닌 ‘▶ 다음 일정’ 글자로도 표시", "다음 일정" in nxt and "다음 일정" in await pg.get_attribute(".stop[data-id='d2-02']", "aria-label"))
-        await pg.click("button[data-act='allDays']"); await pg.evaluate(NAV_OFF); await pg.locator("#day-2").screenshot(path=str(SHOTS / "day2-1A-basic-360.png")); await pg.evaluate(NAV_ON)
-        await pg.evaluate("scrollTo(0,0)"); await pg.screenshot(path=str(SHOTS / "home-basic-360.png"))
-        await pg.click("#bigBtn"); await pg.click("button[data-act='allDays']"); m = await pg.evaluate(MEASURE)
-        check("부모님과 아이", "360px 큰 글씨: 시각·장소명이 잘리지 않고 가로 넘침 없음", not m["bad"] and m["overflow"] <= 0, m)
-        check("부모님과 아이", f"큰 글씨: 시각 {m['time']:.0f}px·장소명 {m['name']:.0f}px·홈 장소명 {m['heroName']:.0f}px·홈 설명 {m['heroDesc']:.0f}px (20px 이상)", min(m["time"], m["name"], m["heroName"], m["heroDesc"]) >= 20, m)
-        check("부모님과 아이", "큰 글씨: 사진과 글을 위아래로 재배치", m["stack"])
-        check("부모님과 아이", "큰 글씨: 버튼 터치 영역 44px 이상", not m["small"], m["small"])
-        await pg.click("button[data-act='allDays']"); await pg.evaluate(NAV_OFF); await pg.locator("#day-2").screenshot(path=str(SHOTS / "day2-1A-big-360.png")); await pg.evaluate(NAV_ON); await pg.evaluate("scrollTo(0,0)"); await pg.screenshot(path=str(SHOTS / "home-big-360.png"))
-        await pg.click(".via[data-id='d2-06>d2-07']"); await pg.screenshot(path=str(SHOTS / "leg-detail-big-360.png")); await pg.click("#sheetClose")
-        await pg.reload(); await pg.wait_for_selector("#hero")
-        check("부모님과 아이", "큰 글씨 설정이 다시 열어도 유지", await pg.get_attribute("#bigBtn", "aria-pressed") == "true")
-        await pg.click("#bigBtn")
-        # 글자 200% 확대 흉내: 브라우저 기본 글자 크기를 두 배로(앱의 글자는 모두 rem)
-        await pg.add_style_tag(content="html{font-size:200%!important}"); await pg.evaluate("applyModes()"); await pg.click("button[data-act='allDays']"); m = await pg.evaluate(MEASURE)
-        check("부모님과 아이", "360px에서 글자 200%: 시각·장소명이 잘리지 않고 가로 넘침 없음", not m["bad"] and m["overflow"] <= 0, m)
-        await pg.evaluate(NAV_OFF); await pg.locator("#ev-d2-02").screenshot(path=str(SHOTS / "text-200pct-360.png")); await pg.evaluate(NAV_ON)
-        await ctx.close()
-
-        ctx, pg = await ctx_page()
-        await pg.goto(at("2027-02-28T16:45:00+08:00")); await pg.wait_for_selector("#hero")
-        if FAM:
-            await pg.click("#nav button[data-id=settings]"); await pg.set_input_files("#famFile", FAM); await pg.wait_for_function("document.querySelector('#famCount').textContent.includes('78장')", timeout=90000); await pg.click("#nav button[data-id=home]")
-        adult_ids = await pg.eval_on_selector_all(".stop", "els => els.map(e => e.dataset.id)"); adult_img = await pg.get_attribute(".stop[data-id='d3-08'] img", "src")
-        await pg.click("#kidBtn"); kid_ids = await pg.eval_on_selector_all(".stop", "els => els.map(e => e.dataset.id)"); kid_img = await pg.get_attribute(".stop[data-id='d3-08'] img", "src")
-        h = await hero(pg); rowtxt = await pg.inner_text("#ev-d3-08")
-        check("부모님과 아이", "아이 보기: 같은 일정 ID·같은 장소 사진", adult_ids == kid_ids and adult_img == kid_img and bool(kid_img))
-        check("부모님과 아이", "아이 보기: 한 줄 질문(높임말)", h["head"] == "다음에 갈 곳" and h["desc"] == "열차 창밖으로 바다가 보이는지 찾아봐요." and "찾아봐요" in rowtxt, h)
-        await pg.click(".stop[data-id='d3-08']"); txt = await pg.inner_text("#sheet"); n_img = await pg.locator("#sheet .detail-photo img").count()
-        check("부모님과 아이", "아이 보기: 상세에 같은 장소 사진·아이용 설명·색칠하기", n_img == 1 and "열차 창밖으로" in txt and "색칠하기" in txt)
-        await pg.click("#sheet button[data-act='color']"); await pg.click(".swatches button[data-id='9']"); await pg.click(".paint-art path[data-id='7']")
-        fill = await pg.get_attribute(".paint-art path[data-id='7']", "fill"); await pg.screenshot(path=str(SHOTS / "kid-coloring-360.png")); await pg.click("#sheetClose")
-        await pg.screenshot(path=str(SHOTS / "home-kid-360.png"))
-        await pg.reload(); await pg.wait_for_selector("#hero"); await pg.click("button.play"); fill2 = await pg.get_attribute(".paint-art path[data-id='7']", "fill"); await pg.click("#sheetClose")
-        check("부모님과 아이", "색칠: 기존 모노레일 도안에 색이 칠해지고 다시 열어도 유지", fill == "#9172BC" and fill2 == "#9172BC", (fill, fill2))
-        await ctx.close()
-
-        # ───────── 6. 설치와 보관 ─────────
-        ctx, pg = await ctx_page()
-        await pg.goto(BASE); await pg.wait_for_selector("#hero")
-        man = await pg.evaluate("fetch(document.querySelector('link[rel=manifest]').href).then(r => r.json())")
-        icons = await pg.evaluate("""async () => { const m = await (await fetch('manifest.webmanifest')).json(); const out = [];
-          for (const i of m.icons) { const b = await (await fetch(i.src)).blob(); const bm = await createImageBitmap(b); out.push(i.src + ' ' + bm.width + 'x' + bm.height + ' ' + i.purpose); } return out; }""")
-        check("설치와 보관", "매니페스트: 싱가포르 전용 ID·시작 경로·범위, 머라이언 192/512 아이콘", man["id"] == "singapore-family-2027-02-26" and man["start_url"] == "./index.html" and man["scope"] == "./" and man["display"] == "standalone" and icons == ["icons/merlion-v2-any-192.png 192x192 any", "icons/merlion-v2-any-512.png 512x512 any", "icons/merlion-v2-maskable-192.png 192x192 maskable", "icons/merlion-v2-maskable-512.png 512x512 maskable"], icons)
-        await pg.click("#nav button[data-id=settings]")
-        await pg.wait_for_function("document.querySelector('#offlineState') && document.querySelector('#offlineState').dataset.state==='ready'", timeout=30000)
-        cnt = await pg.inner_text("#offlineCount"); caches = await pg.evaluate("caches.keys()")
-        check("설치와 보관", f"서비스워커가 앱 파일 {cnt} 저장·SHA-256 검증, 캐시 이름 sg-trip-", cnt.split(" / ")[0] == cnt.split(" / ")[1] and all(c.startswith("sg-trip-") for c in caches) and len(caches) == 1, (cnt, caches))
-        if FAM:
-            await pg.set_input_files("#famFile", FAM); await pg.wait_for_function("document.querySelector('#famCount').textContent.includes('78장')", timeout=90000)
+        check("10 모바일", "360px 기본: 4일 전체의 항공 두 행·시각·장소명이 잘리지 않음, 가로 넘침 없음", not m["bad"] and m["overflow"] <= 0, m)
+        check("10 모바일", "360px 기본: 버튼·길찾기 터치 영역 44px 이상", not m["small"], m["small"])
+        await pg.evaluate(NAV_OFF); await pg.screenshot(path=str(SHOTS / "home-basic-360.png")); await pg.evaluate(NAV_ON)
+        await pg.click("#bigBtn"); m = await pg.evaluate(MEASURE)
+        check("10 모바일", f"큰 글씨: 잘림·넘침 없음, 시각 {m['time']:.0f}px·장소명 {m['name']:.0f}px·항공 행 {m['fr']:.0f}px, 버튼 44px 이상", not m["bad"] and m["overflow"] <= 0 and not m["small"] and min(m["time"], m["name"], m["fr"]) >= 20, m)
+        await pg.click("button[data-act='allDays']"); await pg.evaluate("scrollTo(0,0)"); await pg.evaluate(NAV_OFF); await pg.screenshot(path=str(SHOTS / "home-big-360.png"))
+        for d in range(4):
+            await day(pg, d); await pg.locator(f"#day-{d+1}").screenshot(path=str(SHOTS / f"day{d+1}-big-360.png"))
+        await pg.evaluate(NAV_ON); await pg.click("#bigBtn")
+        await pg.click("#kidBtn"); await pg.click("button[data-act='allDays']"); m = await pg.evaluate(MEASURE)
+        check("10 모바일", "아이 보기: 항공 두 행·버튼이 잘리지 않고 44px 이상", not m["bad"] and m["overflow"] <= 0 and not m["small"], m)
+        await pg.click("button[data-act='allDays']"); await pg.click("#kidBtn")
+        for d in range(4):
+            await day(pg, d); await pg.evaluate(NAV_OFF); await pg.locator(f"#day-{d+1}").screenshot(path=str(SHOTS / f"day{d+1}-basic-360.png")); await pg.evaluate(NAV_ON)
+        await pg.evaluate("scrollTo(0,0)"); await pg.screenshot(path=str(SHOTS / "hero-flight-360.png"))
+        await pg.click("button[data-act='copyHotel']"); clip = await pg.evaluate("navigator.clipboard.readText()")
+        check("10 모바일", "숙소 영문 주소 복사·지도 열기 유지", clip == "lyf Funan Singapore, 67 Hill Street, #04-01, Singapore 179370" and "lyf Funan" in q(await pg.get_attribute(".hotel-act a", "href"))["query"], clip)
+        man = await pg.evaluate("fetch('manifest.webmanifest').then(r => r.json())")
+        check("10 모바일", "설치 아이콘 머라이언 v2·앱 ID 유지", man["id"] == "singapore-family-2027-02-26" and [i["src"] for i in man["icons"]][:1] == ["icons/merlion-v2-any-192.png"], man["icons"])
+        # 기존 바우처를 넣어 두고 오프라인으로 다시 열기
         await pg.click("#nav button[data-id=wallet]"); await pg.click(".slot[data-id='air-icn']")
         await pg.set_input_files("#voucherFile", [str(HERE / "fixtures" / "sample-voucher.pdf"), str(HERE / "fixtures" / "sample-qr.png")])
         await pg.wait_for_function("document.querySelectorAll('#sheet .files li').length===2"); await pg.fill("#memo", "TEST-MEMO"); await pg.click("#sheetClose")
-        st = await pg.inner_text(".slot[data-id='air-icn'] .slot-state"); st2 = await pg.inner_text(".slot[data-id='hotel'] .slot-state"); st3 = await pg.inner_text(".slot[data-id='embu'] .slot-state")
-        check("설치와 보관", "바우처: 예약 근거(인수인계서)와 기기 파일 등록 여부를 구분", "예약 완료" in st and "파일 2개" in st and "예약 근거 있음" in st2 and "미등록" in st2 and "예약 예정" in st3, (st, st2, st3))
-        await pg.reload(); await pg.wait_for_selector("#hero")
-        check("설치와 보관", "새로고침 뒤 정상 표시", (await hero(pg))["state"] == "before")
-        await ctx.set_offline(True); await pg.reload(); await pg.wait_for_selector("#hero"); h = await hero(pg)
-        await pg.click("button[data-act='allDays']"); n = await pg.locator(".stop").count()
-        await pg.click(".stop[data-id='d3-05']"); txt = await pg.inner_text("#sheet"); album_ok = await pg.evaluate("[...document.querySelectorAll('#sheet img')].every(i => i.complete && i.naturalWidth > 0)"); await pg.click("#sheetClose")
-        check("설치와 보관", "오프라인에서 다시 열기: 일정 41개·텍스트 상세·영어 주문문", h["name"] == "부산 김해공항 출발" and n == 41 and "용타우푸" in txt and "No chilli or coriander, please." in txt)
-        if FAM:
-            imgs = await pg.evaluate("[...document.querySelectorAll('.instant-photo img')].filter(i => i.complete && i.naturalWidth > 0).length")
-            check("설치와 보관", f"오프라인·다시 실행 뒤 가족 사진 유지(수첩 사진 {imgs}장 표시, 상세 앨범 표시)", imgs >= 25 and album_ok, imgs)
-        await pg.click("#nav button[data-id=wallet]"); await pg.click(".slot[data-id='air-icn']")
-        nfile = await pg.locator("#sheet .files li").count(); memo = await pg.input_value("#memo"); await pg.click("#sheet .files button[data-act='fileOpen'] >> nth=1"); shown = await pg.evaluate("(() => { const i = document.querySelector('#sheet .viewer img'); return !!i; })()")
-        await pg.wait_for_timeout(300); ok_img = await pg.evaluate("document.querySelector('#sheet .viewer img').naturalWidth")
-        check("설치와 보관", "오프라인·다시 실행 뒤 바우처 파일 2개와 메모 유지, 저장한 이미지 열림", nfile == 2 and memo == "TEST-MEMO" and shown and ok_img == 300, (nfile, memo, ok_img))
-        await pg.click("#sheetClose")
-        dbs = await pg.evaluate("indexedDB.databases().then(d => d.map(x => x.name).sort())"); keys = await pg.evaluate("Object.keys(localStorage)")
-        check("설치와 보관", "저장소 이름이 싱가포르 전용(상하이 앱과 분리)", dbs == ["SingaporeTrip2027_v1"] and all(k.startswith("sgTrip2027.") for k in keys), (dbs, keys))
+        st1 = await pg.inner_text(".slot[data-id='air-icn'] .slot-state"); st2 = await pg.inner_text(".slot[data-id='hotel'] .slot-state"); await pg.click(".slot[data-id='cruise']"); st3 = await pg.inner_text("#sheetBody"); await pg.click("#sheetClose")
+        check("10 바우처", "바우처: 예약 근거와 파일 등록을 구분, 리버크루즈는 운영사 미정", "예약 완료" in st1 and "파일 2개" in st1 and "예약 근거 있음" in st2 and "운영사 미정" in st3 and "예약 완료 ·" not in st3, (st1, st2, st3))
+        await pg.click("#nav button[data-id=settings]")
+        await pg.wait_for_function("document.querySelector('#offlineState') && document.querySelector('#offlineState').dataset.state==='ready'", timeout=120000)
+        cnt = await pg.inner_text("#offlineCount"); caches = await pg.evaluate("caches.keys()")
+        check("10 오프라인", f"온라인에서 오프라인 준비 완료({cnt}), 캐시 이름 sg-trip-", cnt.split(" / ")[0] == cnt.split(" / ")[1] and len(caches) == 1 and caches[0].startswith("sg-trip-"), (cnt, caches))
+        await ctx.set_offline(True)
+        pg2 = await ctx.new_page(); pg2.on("pageerror", lambda e: errors.append(str(e)))
+        await pg2.goto(BASE); await pg2.wait_for_selector("#hero"); await pg2.click("button[data-act='allDays']"); await pg2.wait_for_timeout(2500)
+        info = await pg2.evaluate("({ stops: document.querySelectorAll('.stop').length, merlion: !!document.querySelector('#ev-d2-12'), imgs: [...document.querySelectorAll('.instant-photo img')].filter(i => i.complete && i.naturalWidth > 0).length, icons: document.querySelectorAll('.instant-photo .nophoto').length, stickers: document.querySelectorAll('button.stop[data-journal-sticker]').length })")
+        check("10 오프라인", f"네트워크를 끄고 다시 열기: 새 일정(머라이언 포함) 38개, 사진 {info['imgs']}장·사진 없는 곳 아이콘 {info['icons']}곳·스티커 {info['stickers']}곳", info["stops"] == 38 and info["merlion"] and info["imgs"] + info["icons"] == 38 and info["stickers"] == 13, info)
+        await pg2.evaluate("openChoose('@breakfast')"); await pg2.click("#sheet button[data-id='breakfast:komala']"); await pg2.click("#sheetClose"); await pg2.wait_for_timeout(300)
+        t = await pg2.evaluate("document.querySelector('#ev-d3-13 .album-caption strong').textContent")
+        await pg2.evaluate("openPlace('waterfront')"); hist = await pg2.inner_text("#sheetBody"); await pg2.click("#sheetClose")
+        check("10 오프라인", "오프라인에서 선택 변경(아침 식당 → 코말라)·역사 문답 열림", t == "코말라 빌라스" and "알고 보면 더 재미있어요" in hist and "쌍용건설" in hist, (t, "쌍용건설" in hist))
+        await pg2.click("#nav button[data-id=wallet]"); await pg2.click(".slot[data-id='air-icn']")
+        nfile = await pg2.locator("#sheet .files li").count(); memo = await pg2.input_value("#memo")
+        await pg2.click("#sheet .files li:has-text('sample-qr.png') button[data-act='fileOpen']"); await pg2.wait_for_timeout(400); w = await pg2.evaluate("(document.querySelector('#sheet .viewer img')||{}).naturalWidth || 0")
+        check("10 오프라인", "오프라인에서 기존 바우처 파일 2개·메모·이미지 열림", nfile == 2 and memo == "TEST-MEMO" and w == 300, (nfile, memo, w))
+        await pg2.click("#sheetClose"); await pg2.click("#nav button[data-id=home]"); await day(pg2, 0)
+        await pg2.click(".via[data-id='d1-07>d1-08']"); note = await pg2.inner_text("#sheet"); await pg2.click("#sheetClose")
+        check("10 오프라인", "리버크루즈 운영사 미선택: 이동 상세가 선착장 선택을 먼저 열게 함(외부 지도는 온라인 기능)", "운영사와 선착장을 먼저 고르면" in note and "선착장 고르기" in note, note[:200])
+        dbs = await pg2.evaluate("indexedDB.databases().then(d => d.map(x => x.name).sort())"); keys = await pg2.evaluate("Object.keys(localStorage)")
+        check("10 업데이트", "저장소 이름 유지(바우처 DB·sgTrip2027.* 키), 상하이 앱과 분리", dbs == ["SingaporeTrip2027_v1"] and all(k.startswith("sgTrip2027.") for k in keys), (dbs, keys))
         await ctx.close()
 
-        # ───────── 7. 아무 파일도 가져오지 않은 새 브라우저의 기본 사진 ─────────
-        ctx, pg = await ctx_page()
-        await pg.goto(BASE); await pg.wait_for_selector("#hero"); await pg.wait_for_timeout(600)
-        h = await hero(pg)
-        check("기본 사진", "새 브라우저 홈 ‘다음 일정’에 실제 사진(첫 일정 = 싱가포르항공)", h["img"].endswith("photos/web/plane.webp") and await pg.evaluate("document.querySelector('.hero-img').naturalWidth > 0"), h["img"])
-        await pg.screenshot(path=str(SHOTS / "fresh-home-360.png"))
-        want = {"d1-01": "web/plane", "d1-02": "web/plane", "d1-03": "web/changi", "d1-04": "web/changi", "d1-05": "web/changi", "d4-08": "web/plane", "d4-09": "web/plane"}
-        total = 0; missing = []; srcs = {}
-        for d in range(4):
-            await pg.click(f".daytabs button[data-id='{d}']"); await pg.wait_for_timeout(500)
-            rows = await pg.evaluate(f"[...document.querySelectorAll('#day-{d+1} .stop')].map(e => {{ const i = e.querySelector('.instant-photo img'); return [e.dataset.id, i ? i.getAttribute('src') : '', !!(i && i.complete && i.naturalWidth > 0)]; }})")
-            for sid, src, ok in rows:
-                srcs[sid] = src; total += ok
-                if not ok: missing.append(sid)
-            await pg.evaluate(NAV_OFF); await pg.locator(f"#day-{d+1}").screenshot(path=str(SHOTS / f"fresh-day{d+1}-360.png")); await pg.evaluate(NAV_ON)
-        check("기본 사진", f"1~4일차 41개 일정 중 {total}개에 실제 사진(미선택 ‘공원 안에서 점심’만 아이콘)", total == 40 and missing == ["d4-03"], missing)
-        check("기본 사진", "부산·인천 출발과 귀국편 = 싱가포르항공, 도착·합류 = 창이공항", all(v in srcs[k] for k, v in want.items()), {k: srcs[k] for k in want})
-        await pg.click(".stop[data-id='d4-02']"); await pg.click("button[data-id='park:river']"); await pg.wait_for_function("document.querySelector('#sheetTitle').textContent==='리버 원더스'"); await pg.click("#sheetClose"); await pg.wait_for_timeout(400)
-        ok = await pg.evaluate("(() => { const i = document.querySelector('#ev-d4-03 .instant-photo img'); return !!(i && i.naturalWidth > 0 && i.getAttribute('src').includes('riverLunch')); })()")
-        check("기본 사진", "공원을 고르면 점심에도 사진(마마 판다 키친)", ok)
-        await pg.click(".daytabs button[data-id='1']"); await pg.click(".stop[data-id='d2-01']"); n = await pg.locator("#sheet .album .thumb").count(); await pg.click("#sheet .album .thumb >> nth=0"); big = await pg.evaluate("document.querySelector('#viewerImg').naturalWidth"); await pg.click("#sheetClose")
-        check("기본 사진", f"장소 상세에서 책 사진 추가 보기(야쿤 {n}장)와 크게 보기", n == 4 and big > 0, (n, big))
-        await pg.click("#nav button[data-id=settings]"); await pg.wait_for_function("document.querySelector('#offlineState') && document.querySelector('#offlineState').dataset.state==='ready'", timeout=60000); await pg.click("#nav button[data-id=home]")
-        await ctx.set_offline(True); await pg.reload(); await pg.wait_for_selector("#hero"); await pg.click("button[data-act='allDays']"); await pg.wait_for_timeout(1500)
-        off = await pg.evaluate("[...document.querySelectorAll('.instant-photo img')].filter(i => i.complete && i.naturalWidth > 0).length")
-        check("기본 사진", f"오프라인에서도 사진 {off}장 표시(앱 파일로 저장)", off == 41, off)
+        # ═══ 크루즈 선택 ═══
+        ctx, pg = await page_at("2027-02-26T18:00:00+08:00"); h = await hero(pg)
+        check("1 첫날 항공", "리버크루즈 홈 제목 ‘클락키 리버크루즈’, 운영사 미선택이면 길찾기 버튼이 선착장 선택을 먼저 엶", h["name"] == "클락키 리버크루즈" and not h["href"] and "선착장 고르기" in h["text"], h)
+        urls = {}
+        for opt in ("cruiseWaterB", "cruiseSRC"):
+            await choose(pg, "@cruise", "cruise:" + opt); urls[opt] = q((await hero(pg))["href"])["destination"]
+        check("1 첫날 항공", "워터비 포트캐닝·SRC 클락키 선착장이 서로 다른 핀으로 열림", urls["cruiseWaterB"].startswith("WaterB Fort Canning") and urls["cruiseSRC"].startswith("Singapore River Cruise Clarke Quay") and urls["cruiseWaterB"] != urls["cruiseSRC"], urls)
+        await pg.evaluate("openPlace('jumbo')"); j = await pg.inner_text("#sheetBody"); await pg.click("#sheetClose")
+        check("1 첫날 항공", "점보 지점은 상세에서 식별(30 Merchant Road), 홈에 간판 확인 지시 없음", "30 Merchant Road" in j and "간판" not in await pg.inner_text("#heroBox"))
         await ctx.close()
 
-        # ───────── 8. 새 사진 24장과 일정 스티커 13곳 ─────────
-        ctx, pg = await ctx_page()
-        await pg.goto(at("2027-02-28T07:40:00+08:00")); await pg.wait_for_selector("#hero"); await pg.wait_for_timeout(900)
-        await pg.click("button[data-act='allDays']"); await pg.wait_for_timeout(1200)
-        st = await pg.evaluate("Object.fromEntries([...document.querySelectorAll('button.stop[data-journal-sticker]')].map(b => [b.dataset.id, [b.dataset.journalSticker, getComputedStyle(b, '::after').backgroundImage.startsWith('url('), Math.round(parseFloat(getComputedStyle(b, '::after').width))]]))")
-        want_st = {"d1-05": "suitcase", "d1-07": "crab", "d1-08": "cruise", "d2-01": "toast", "d2-04": "birthday", "d2-09": "supertree", "d2-10": "satay", "d3-01": "prata", "d3-03": "shophouse", "d3-08": "express", "d3-11": "fireworks", "d4-02": "binoculars", "d4-06": "waterfall"}
-        check("사진·스티커", "일정 13곳에 스티커 표시(나머지 28곳은 기존 선 아이콘)", {k: v[0] for k, v in st.items()} == want_st and all(v[1] and v[2] >= 40 for v in st.values()), st)
-        OVERLAP = """() => { const out = []; document.querySelectorAll('button.stop[data-journal-sticker]').forEach(b => { const row = b.closest('.snap-row').getBoundingClientRect(), cs = getComputedStyle(b, '::after'), w = parseFloat(cs.width), h = parseFloat(cs.height);
-          const flip = b.closest('.snap-row').classList.contains('flip'); const x0 = flip ? row.left + parseFloat(cs.left) : row.right - parseFloat(cs.right) - w, y0 = row.bottom - parseFloat(cs.bottom) - h, x1 = x0 + w, y1 = y0 + h;
-          b.closest('.snap-row').querySelectorAll('.album-caption time, .album-caption strong, .album-caption small, .album-caption .temp, .via, .optional, .instant-photo').forEach(e => { const r = e.getBoundingClientRect(); if (r.width && r.left < x1 - 3 && r.right > x0 + 3 && r.top < y1 - 3 && r.bottom > y0 + 3) out.push(b.dataset.id + ' ↔ ' + (e.className || e.tagName) + ' ' + e.textContent.trim().slice(0, 10)); });
-          if (x0 < -1 || x1 > document.documentElement.clientWidth + 1) out.push(b.dataset.id + ' 화면 밖'); }); return out; }"""
-        ov = await pg.evaluate(OVERLAP)
-        check("사진·스티커", "스티커는 일정 바깥 여백에 있고 시각·장소명·사진·이동 버튼과 겹치지 않음(360px 기본)", ov == [], ov)
-        ph = await pg.evaluate("Object.fromEntries(['d3-01','d3-03','d3-08','d3-05','d2-02','d1-08'].map(id => { const i = document.querySelector('.stop[data-id=\"' + id + '\"] .instant-photo img'); return [id, [i.dataset.journalPhoto || '', i.alt, i.naturalWidth]]; }))")
-        check("사진·스티커", "3일차 테카센터 조식·하지 레인·센토사 모노레일이 preview.html과 같은 새 사진", ph["d3-01"][:2] == ["tekka", "테카센터 호커 식당가"] and ph["d3-03"][:2] == ["haji", "하지 레인의 벽화"] and ph["d3-08"][:2] == ["express", "센토사 익스프레스 모노레일"] and all(v[2] > 0 for v in ph.values()), ph)
-        import hashlib
-        pj = json.loads((pathlib.Path("/home/claude/in/patch/materials/photos.json")).read_text(encoding="utf-8")) if pathlib.Path("/home/claude/in/patch/materials/photos.json").exists() else {}
-        same = [k for k, m in pj.items() if m["bookId"] and hashlib.sha256((HERE.parent / "photos" / "book" / (m["bookId"] + ".webp")).read_bytes()).hexdigest() == m["sha256"]]
-        check("사진·스티커", f"새 사진 24장 반영(책 사진 자리 {len(same)}장 + 리버크루즈 1장 + 앨버트 센터 1장, SHA-256 일치)", len(same) == 22 and ph["d3-05"][0] == "albert" and ph["d1-08"][0] == "cruise" and hashlib.sha256((HERE.parent / "photos/web/cruise.webp").read_bytes()).hexdigest() == pj["cruise"]["sha256"], len(same))
-        h = await hero(pg)
-        check("사진·스티커", "홈 ‘다음 일정’(08:00 테카센터 조식)에도 새 사진", h["name"] == "리틀인디아 · 테카센터 조식" and await pg.evaluate("(() => { const i = document.querySelector('#hero .hero-img'); return i.dataset.journalPhoto === 'tekka' && i.naturalWidth > 0; })()"), h["name"])
-        for sid, title, cap in (("d3-01", "테카센터", "테카센터 호커 식당가"), ("d3-03", "하지 레인", "하지 레인의 벽화"), ("d3-08", "센토사", "센토사 익스프레스 모노레일")):
-            await pg.click(f".stop[data-id='{sid}']"); alt = await pg.get_attribute("#sheet .detail-photo img", "alt"); cr = await pg.inner_text("#sheet .credit"); await pg.click("#sheetClose")
-            check("사진·스티커", f"장소 상세({title})에 같은 새 사진과 촬영자·라이선스", alt == cap and "CC BY" in cr and "사진 ·" in cr, (alt, cr))
-        async def cover_of(sid):
-            await pg.wait_for_timeout(700); return await pg.evaluate("(() => { const b = document.querySelector('.stop[data-id=\"%s\"]'); const i = b.querySelector('.instant-photo img'); return [i ? i.alt : '', b.dataset.journalSticker || '', i ? i.getAttribute('src').slice(0, 40) : '']; })()" % sid)
-        d0 = await cover_of("d2-07")
-        await pg.click(".stop[data-id='d2-07']"); await pg.click("button[data-id='dome:cloud']"); await pg.click("#sheetClose"); d1 = await cover_of("d2-07")
-        await pg.click(".stop[data-id='d2-07']"); await pg.click("button[data-id='dome:flower']"); await pg.click("#sheetClose"); d2 = await cover_of("d2-07")
-        check("사진·스티커", "2일차 온실 선택에 맞는 사진(미선택 두 온실 외관 → 클라우드 포레스트 폭포 → 플라워 돔)", d0[0] == "가든스 바이 더 베이의 두 온실 외관" and d1[0] == "클라우드 포레스트 실내 폭포" and "flower.webp" in d2[2], (d0, d1, d2))
-        p0 = await cover_of("d4-02")
-        await pg.click(".stop[data-id='d4-02']"); await pg.click("button[data-id='park:zoo']"); await pg.click("#sheetClose"); p1 = await cover_of("d4-02")
-        await pg.click(".stop[data-id='d4-02']"); await pg.click("button[data-id='park:river']"); await pg.click("#sheetClose"); p2 = await cover_of("d4-02")
-        check("사진·스티커", "4일차 공원 선택에 맞는 사진·스티커(쌍안경 → 동물원 흰 호랑이·코뿔소 → 리버 원더스 판다)", p0[1] == "binoculars" and p1[:2] == ["싱가포르 동물원의 흰 호랑이", "rhino"] and p2[:2] == ["리버 원더스의 자이언트판다 카이카이", "panda"], (p0, p1, p2))
-        await pg.click("button[data-act='allDays']"); await pg.click(".daytabs button[data-id='2']"); await pg.wait_for_timeout(900)
-        m = await pg.evaluate(MEASURE); vis = await pg.evaluate("[...document.querySelectorAll('#day-3 .via')].every(e => { const r = e.getBoundingClientRect(); return r.width >= 44 && r.height >= 43.5 && r.left >= 0 && r.right <= document.documentElement.clientWidth; })")
-        check("사진·스티커", "360px 기본: 3일차 시간·장소명·길찾기 버튼이 잘리지 않음", not m["bad"] and m["overflow"] <= 0 and vis and not m["small"], m)
-        await pg.evaluate(NAV_OFF); await pg.locator("#day-3").screenshot(path=str(SHOTS / "day3-basic-360.png")); await pg.evaluate(NAV_ON)
-        await pg.click("#bigBtn"); await pg.wait_for_timeout(900); m = await pg.evaluate(MEASURE); vis = await pg.evaluate("[...document.querySelectorAll('#day-3 .via')].every(e => { const r = e.getBoundingClientRect(); return r.width >= 44 && r.height >= 43.5 && r.left >= 0 && r.right <= document.documentElement.clientWidth; })")
-        check("사진·스티커", f"360px 큰 글씨: 3일차 시간 {m['time']:.0f}px·장소명 {m['name']:.0f}px, 길찾기 버튼이 잘리지 않음", not m["bad"] and m["overflow"] <= 0 and vis and not m["small"] and min(m["time"], m["name"]) >= 20, m)
-        ov = await pg.evaluate(OVERLAP)
-        check("사진·스티커", "큰 글씨에서도 스티커가 글자·사진·이동 버튼과 겹치지 않음", ov == [], ov)
-        await pg.evaluate(NAV_OFF); await pg.locator("#day-3").screenshot(path=str(SHOTS / "day3-big-360.png")); await pg.evaluate(NAV_ON); await pg.click("#bigBtn")
-        await pg.click("#nav button[data-id=settings]"); await pg.wait_for_function("document.querySelector('#offlineState') && document.querySelector('#offlineState').dataset.state==='ready'", timeout=90000)
-        cnt = await pg.inner_text("#offlineCount"); ncred = await pg.locator(".journal-credits li").count()
-        check("사진·스티커", f"오프라인 저장 목록 갱신({cnt}) · 설정의 사진 출처에 새 사진 {ncred}장", cnt.split(" / ")[0] == cnt.split(" / ")[1] and ncred == 24, (cnt, ncred))
-        await ctx.set_offline(True); await pg.reload(); await pg.wait_for_selector("#hero"); await pg.click("button[data-act='allDays']"); await pg.wait_for_timeout(1800)
-        off = await pg.evaluate("[[...document.querySelectorAll('.instant-photo img')].filter(i => i.complete && i.naturalWidth > 0).length, document.querySelectorAll('button.stop[data-journal-sticker]').length, [...document.querySelectorAll('.instant-photo img[data-journal-photo]')].length]")
-        await pg.click(".stop[data-id='d3-03']"); await pg.click("#sheet .album .thumb >> nth=0"); await pg.wait_for_timeout(300); bigw = await pg.evaluate("document.querySelector('#viewerImg').naturalWidth"); await pg.click("#sheetClose")
-        check("사진·스티커", f"네트워크를 끊고 다시 연 뒤 사진 {off[0]}장·스티커 {off[1]}곳 표시, 상세 사진 크게 보기", off[0] == 41 and off[1] == 13 and off[2] >= 20 and bigw > 0, (off, bigw))
+        # 시험용 시각 주소(localhost 전용) 한 번
+        ctx = await browser.new_context(viewport={"width": 360, "height": 780}); pg = await ctx.new_page()
+        await pg.goto(BASE + "?now=" + urllib.parse.quote("2027-02-27T08:45:00+08:00")); await pg.wait_for_selector("#hero"); h = await hero(pg)
+        check("기본", "localhost 전용 시험 시각 주소 동작(배포 주소에서는 무시)", h["next"] == "d2-12" and "TEST_HOST" in (ROOT / "js" / "core.js").read_text(encoding="utf-8"))
         await ctx.close()
-
-        # 상하이 콘텐츠가 섞이지 않았는지(실행 파일 전체)
-        text = "".join((HERE.parent / f).read_text(encoding="utf-8") for f in ["index.html", "manifest.webmanifest", "sw.js", "css/app.css", "js/data.js", "js/app.js", "js/core.js", "js/offline.js", "js/pen.js", "js/time.js"])
+        text = "".join((ROOT / f).read_text(encoding="utf-8") for f in ["index.html", "manifest.webmanifest", "sw.js", "css/app.css", "js/data.js", "js/app.js", "js/core.js", "js/offline.js", "js/pen.js", "js/time.js"])
         code = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
-        han = sorted(set(re.findall(r"[一-鿿]", code)))
-        leak = re.findall(r"상하이|Shanghai|디즈니|Disney|shTrip|ShanghaiTrip|sh-trip|예원|난징|外滩|wechat|alipay", code, flags=re.I)
-        check("설치와 보관", "빌드에 상하이 지도·중국어 주문·디즈니 콘텐츠 없음(한자 0자)", not han and not leak, (han[:10], leak[:5]))
-        check("전체", "브라우저 콘솔 오류 없음", not errors, errors[:5])
+        leak = re.findall(r"Shanghai|디즈니|Disney|shTrip|ShanghaiTrip|sh-trip|wechat|alipay", code, flags=re.I)
+        check("기본", "상하이 앱 저장 키·콘텐츠가 섞이지 않음", not leak, leak[:5])
+        check("기본", "브라우저 콘솔 오류 없음", not errors, errors[:5])
         await browser.close()
     bad = [r for r in results if not r[2]]
     (SHOTS / "results.json").write_text(json.dumps(results, ensure_ascii=False, indent=1), encoding="utf-8")

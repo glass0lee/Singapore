@@ -1,104 +1,1269 @@
 {
   "_comment": "장소 ID별 지도 검색어·주소·아이콘·대표 사진 후보. 주소와 검색어는 가족 인수인계서의 ‘주소 복사와 이동 버튼’ 표와 작동 시안에서 가져왔어요. cover는 가족 책 사진 ID(기기에 가져왔을 때만 보임) 순서예요.",
   "places": {
-    "funan": {"title": "리프 푸난 싱가포르", "english": "lyf Funan Singapore", "address": "67 Hill Street, #04-01, Singapore 179370", "map": "lyf Funan Singapore, 67 Hill Street, Singapore 179370", "icon": "hotel", "cover": ["b30-funan"], "aliases": ["숙소", "호텔", "리프푸난", "푸난몰", "Funan Mall"]},
-    "fromBusan": {"web": "plane", "title": "부산 김해공항", "english": "Gimhae International Airport · SQ615", "icon": "plane", "noMap": true, "aliases": ["김해", "부산", "SQ615"]},
-    "fromIncheon": {"web": "plane", "title": "인천공항 제1터미널", "english": "Incheon International Airport T1 · SQ607", "icon": "plane", "noMap": true, "aliases": ["인천", "SQ607"]},
-    "arriveBusan": {"web": "changi", "title": "창이공항 도착 · 부산 출발편", "english": "Singapore Changi Airport · SQ615", "map": "Singapore Changi Airport", "icon": "airport", "noMap": true},
-    "arriveIncheon": {"web": "changi", "title": "창이공항 도착 · 인천 출발편", "english": "Singapore Changi Airport · SQ607", "map": "Singapore Changi Airport", "icon": "airport", "noMap": true},
-    "changi": {"title": "창이공항", "english": "Singapore Changi Airport", "map": "Singapore Changi Airport", "icon": "meet", "aliases": ["창이", "공항", "Changi"]},
-    "terminal": {"web": "changi", "title": "창이공항 출발 터미널", "english": "Singapore Changi Airport", "map": "Singapore Changi Airport", "icon": "airport", "noMap": true},
-    "pus": {"web": "plane", "title": "부산행 SQ616", "english": "SQ616 to Busan", "icon": "plane", "noMap": true, "aliases": ["SQ616", "부산행"]},
-    "icn": {"web": "plane", "title": "인천행 SQ608", "english": "SQ608 to Incheon", "icon": "plane", "noMap": true, "aliases": ["SQ608", "인천행"]},
-    "jumbo": {"address": "30 Merchant Road #01-01/02, Singapore 058282", "map": "JUMBO Seafood Riverside Point, 30 Merchant Road, Singapore 058282", "icon": "meal", "cover": ["b37-crab", "b37-jumbosign"], "aliases": ["점보", "칠리크랩", "Jumbo", "Chilli Crab"]},
-    "cruise": {"address": "Clarke Quay Block A #01-01 맞은편", "map": "WaterB Fort Canning Jetty Clarke Quay Singapore", "icon": "boat", "cover": ["b34-baynight", "b44-merlion"], "aliases": ["리버크루즈", "크루즈", "워터비", "WaterB", "River Cruise", "배"]},
-    "market": {"map": "FairPrice Finest Clarke Quay Singapore", "icon": "place", "cover": ["b40-market"], "aliases": ["페어프라이스", "마트", "FairPrice"]},
-    "bak": {"map": "Song Fa Bak Kut Teh Singapore", "icon": "meal", "cover": ["b37-bak"], "aliases": ["송파", "바쿠테", "Song Fa"]},
-    "yakun": {"map": "Ya Kun Kaya Toast Funan Singapore", "icon": "meal", "cover": ["b46-kayatoast", "b22-yakunstore"], "aliases": ["야쿤", "카야토스트", "Ya Kun"]},
-    "waterfront": {"title": "마리나베이 수변 산책", "english": "Marina Bay Waterfront · Esplanade", "map": "Esplanade Outdoor Theatre Singapore", "icon": "walk", "cover": ["b36-esplanade"], "preferBook": true, "category": "수변 산책", "adult": "에스플러네이드 앞 수변을 걸으며 강 건너 마리나 베이 샌즈를 바라봐요.", "child": "물 건너 높은 건물 위에 배가 보여요!", "albums": ["id=b31-mbs", "id=b36-esplanade"], "aliases": ["수변", "에스플러네이드", "Esplanade", "마리나베이"]},
-    "fire": {"address": "62 Hill Street, Singapore 179367", "map": "Central Fire Station, 62 Hill Street, Singapore 179367", "icon": "place", "aliases": ["소방서", "Central Fire Station"]},
-    "marinamalls": {"address": "6 Raffles Boulevard, Singapore 039594", "map": "Marina Square, 6 Raffles Boulevard, Singapore 039594", "icon": "place", "aliases": ["마리나스퀘어", "Marina Square", "아일랜드숍", "Island Shop"]},
-    "suntec": {"address": "3 Temasek Boulevard, Singapore 038983", "map": "Suntec City, 3 Temasek Boulevard, Singapore 038983", "icon": "place", "aliases": ["선텍", "Suntec", "부의 분수"]},
-    "pets": {"map": "Pet Lovers Centre Suntec City Tower 4 #02-722 Singapore", "icon": "place", "searchOnly": true, "aliases": ["토끼", "토끼용품", "반려동물", "펫", "Pet Lovers Centre", "The Pet Safari", "rabbit"]},
-    "embu": {"address": "5 Raffles Avenue, Singapore 039797", "map": "embu Mandarin Oriental Singapore, 5 Raffles Avenue", "icon": "meal", "cover": ["b17-mandarin"], "aliases": ["엠부", "뷔페", "환갑", "만다린 오리엔탈", "Mandarin Oriental", "embu"]},
-    "gallery": {"address": "8 Marina Gardens Drive, Singapore 018951", "map": "Sustainable Singapore Gallery, Marina Barrage, Singapore", "icon": "place", "cover": ["b35-barrage"], "aliases": ["배리지", "마리나 배리지", "Marina Barrage", "갤러리"]},
-    "domes": {"address": "18 Marina Gardens Drive, Singapore 018953", "map": "Gardens by the Bay Flower Dome and Cloud Forest entrance Singapore", "icon": "park", "cover": ["b35-conservatory"], "aliases": ["온실", "가든스 바이 더 베이", "Gardens by the Bay"]},
-    "cloud": {"address": "18 Marina Gardens Drive, Singapore 018953", "map": "Cloud Forest Gardens by the Bay Singapore", "icon": "park", "cover": ["b35-cloudfalls"], "aliases": ["클라우드 포레스트", "Cloud Forest"]},
-    "flower": {"address": "18 Marina Gardens Drive, Singapore 018953", "map": "Flower Dome Gardens by the Bay Singapore", "icon": "park", "aliases": ["플라워 돔", "Flower Dome"]},
-    "jurassic": {"map": "Jurassic Nest Food Hall Singapore", "icon": "meal", "aliases": ["쥬라식 네스트", "쥐라식", "Jurassic Nest", "푸드홀"]},
-    "supertree": {"map": "Supertree Grove Singapore", "icon": "park", "cover": ["b35-supertreenight", "b35-supertreeday"], "aliases": ["슈퍼트리", "가든 랩소디", "Supertree", "Garden Rhapsody"]},
-    "satay": {"address": "18 Raffles Quay, Singapore 048582", "map": "Lau Pa Sat Satay Street Singapore", "icon": "meal", "cover": ["b46-lps", "b46-sataygrill"], "aliases": ["라우파삿", "라오파삿", "사테", "Lau Pa Sat", "Satay", "분탓 스트리트", "Boon Tat Street"]},
-    "tekka": {"address": "665 Buffalo Road, Singapore 210665", "map": "Tekka Centre Singapore", "icon": "meal", "cover": ["b53-tekkahall", "b53-tekkasign"], "aliases": ["테카", "리틀인디아", "Little India", "Tekka", "프라타"]},
-    "mustafa": {"address": "145 Syed Alwi Road, Singapore 207704", "map": "Mustafa Centre, 145 Syed Alwi Road, Singapore 207704", "icon": "place", "aliases": ["무스타파", "Mustafa"]},
-    "arab": {"address": "3 Muscat Street, Singapore 198833", "map": "Sultan Mosque 3 Muscat Street Singapore", "icon": "walk", "cover": ["b48-lantern", "b48-carpet"], "aliases": ["술탄 모스크", "모스크", "아랍 스트리트", "Sultan Mosque", "Arab Street", "캄퐁글람"]},
-    "haji": {"map": "Haji Lane Singapore", "icon": "walk", "cover": ["b48-haji", "b48-hajishade"], "aliases": ["하지레인", "Haji Lane"]},
-    "tarik": {"map": "Tarik 92 Arab Street Singapore", "icon": "meal", "cover": ["b23-tarikhouse"], "aliases": ["타릭", "테 타릭", "밀크티", "Tarik", "Teh Tarik"]},
-    "bugis": {"address": "200 Victoria Street, Singapore 188021", "map": "Bugis Junction 200 Victoria Street Singapore", "icon": "place", "cover": ["b52-bugismarket", "b52-bugismural"], "aliases": ["부기스", "부기스 정션", "Bugis", "BHG"]},
-    "albert": {"map": "Albert Centre Market and Food Centre Singapore", "icon": "meal", "cover": ["b19-yong"], "aliases": ["앨버트", "알버트", "Albert Centre", "용타우푸"]},
-    "blanco": {"map": "Blanco Court Prawn Mee Singapore", "icon": "meal", "cover": ["b49-blanco"], "aliases": ["블랑코", "새우국수", "Blanco Court Prawn Mee"]},
-    "zam": {"map": "Singapore Zam Zam Restaurant", "icon": "meal", "cover": ["b49-murtabak"], "aliases": ["잠잠", "무르타박", "Zam Zam", "Murtabak"]},
-    "dessert": {"map": "Ah Chew Desserts Singapore", "icon": "meal", "cover": ["b51-ahchew"], "aliases": ["아츄", "디저트", "Ah Chew"]},
-    "library": {"map": "National Library Building Singapore", "icon": "place", "cover": ["b29-librarytree"], "aliases": ["도서관", "National Library"]},
-    "vivo": {"address": "1 HarbourFront Walk, Singapore 098585", "map": "VivoCity Singapore", "icon": "place", "cover": [], "albums": [], "aliases": ["비보시티", "VivoCity", "하버프런트", "HarbourFront"]},
-    "express": {"map": "Sentosa Express VivoCity Station, Level 3 Lobby L Singapore", "icon": "train", "cover": ["b56-train", "b56-railmap"], "aliases": ["모노레일", "센토사 익스프레스", "Sentosa Express", "비치역", "Beach Station", "로비 L"]},
-    "beachStation": {"title": "센토사 비치역", "english": "Sentosa Beach Station", "map": "Sentosa Beach Station Singapore", "icon": "train", "hidden": true},
-    "returnRail": {"title": "센토사 비치역 · 돌아가는 모노레일", "english": "Sentosa Express · Beach Station", "map": "Sentosa Beach Station Singapore", "icon": "train", "cover": ["b56-train"], "albums": ["stop:express"], "hidden": true},
-    "siloso": {"map": "Siloso Beach Sentosa Singapore", "icon": "place", "cover": ["b59-siloso", "b59-silososun"], "aliases": ["실로소", "Siloso", "해변"]},
-    "trapizza": {"map": "Trapizza Sentosa Singapore", "icon": "meal", "cover": ["b60-trapizzafront", "b60-trapizza"], "aliases": ["트라피자", "피자", "Trapizza"]},
-    "wings": {"address": "50 Beach View, Singapore 098604", "map": "Wings of Time Fireworks Symphony Singapore", "icon": "place", "cover": ["b59-wings", "b59-firework"], "aliases": ["윙즈 오브 타임", "Wings of Time", "불꽃"]},
-    "mandai": {"address": "80 Mandai Lake Road, Singapore 729826", "map": "Mandai Wildlife East Singapore", "icon": "park", "cover": ["b62-mandaimap"], "aliases": ["만다이", "Mandai"]},
-    "zoo": {"address": "80 Mandai Lake Road, Singapore 729826", "map": "Singapore Zoo 80 Mandai Lake Road Singapore", "icon": "park", "cover": ["b64-tiger", "b64-zooentrance", "b64-rhino"], "aliases": ["동물원", "Singapore Zoo", "코뿔소"]},
-    "river": {"address": "80 Mandai Lake Road, Singapore 729826", "map": "River Wonders 80 Mandai Lake Road Singapore", "icon": "park", "cover": ["b61-panda", "b65-pandarest"], "aliases": ["리버 원더스", "River Wonders", "판다", "매너티"]},
-    "zooLunch": {"title": "아멩 레스토랑", "english": "Ah Meng Restaurant", "map": "Ah Meng Restaurant Singapore Zoo", "icon": "meal", "category": "점심", "adult": "동물원 안에서 가족이 함께 먹을 자리와 순한 밥·면 메뉴를 골라요.", "child": "동물원 안에서 가족이 함께 먹을 자리와 순한 밥·면 메뉴를 골라요.", "aliases": ["아멩", "Ah Meng"]},
-    "riverLunch": {"title": "마마 판다 키친", "english": "Mama Panda Kitchen", "map": "Mama Panda Kitchen River Wonders Singapore", "icon": "meal", "category": "점심", "adult": "리버 원더스에서 밥이나 면을 나눠 먹고 판다 모양 찐빵을 만나 봐요.", "child": "리버 원더스에서 밥이나 면을 나눠 먹고 판다 모양 찐빵을 만나 봐요.", "aliases": ["마마 판다", "Mama Panda", "판다 찐빵"]},
-    "parkMeal": {"title": "공원 안 식당", "english": "Mandai Wildlife East", "map": "Mandai Wildlife East Singapore", "icon": "meal", "hidden": true},
-    "jewel": {"address": "78 Airport Boulevard, Singapore 819666", "map": "Jewel Changi Airport Singapore", "icon": "park", "cover": ["b27-rain", "b27-rainlight"], "aliases": ["주얼", "레인 볼텍스", "Jewel", "Rain Vortex", "폭포"]},
-    "hawker": {"icon": "meal", "cover": ["b19-hokkien"], "aliases": ["호커", "호키엔 미", "차 퀘이 테오", "캐럿 케이크", "Hawker"]},
-    "drinks": {"icon": "meal", "cover": ["b21-kopi"], "aliases": ["코피", "테", "밀크티", "차지", "Kopi", "Teh", "CHAGEE", "KOI"]},
-    "snacks": {"icon": "meal", "cover": ["b38-bakery"], "aliases": ["빵", "젤라토", "크루아상", "티옹바루 베이커리"]},
-    "gifts": {"icon": "place", "cover": ["b24-kaya", "b09-mug"], "aliases": ["선물", "카야잼", "TWG", "바샤", "Bacha", "기념품"]},
-    "massage": {"icon": "place", "aliases": ["마사지", "네이처랜드", "켄코", "Natureland", "Kenko"]}
+    "funan": {
+      "title": "리프 푸난 싱가포르",
+      "english": "lyf Funan Singapore",
+      "address": "67 Hill Street, #04-01, Singapore 179370",
+      "map": "lyf Funan Singapore, 67 Hill Street, Singapore 179370",
+      "icon": "hotel",
+      "cover": [
+        "b30-funan"
+      ],
+      "aliases": [
+        "숙소",
+        "호텔",
+        "리프푸난",
+        "푸난몰",
+        "Funan Mall"
+      ]
+    },
+    "fromBusan": {
+      "web": "plane",
+      "title": "부산 김해공항",
+      "english": "Gimhae International Airport · SQ615",
+      "icon": "plane",
+      "noMap": true,
+      "aliases": [
+        "김해",
+        "부산",
+        "SQ615"
+      ]
+    },
+    "fromIncheon": {
+      "web": "plane",
+      "title": "인천공항 제1터미널",
+      "english": "Incheon International Airport T1 · SQ607",
+      "icon": "plane",
+      "noMap": true,
+      "aliases": [
+        "인천",
+        "SQ607"
+      ]
+    },
+    "arriveBusan": {
+      "web": "changi",
+      "title": "창이공항 도착 · 부산 출발편",
+      "english": "Singapore Changi Airport · SQ615",
+      "map": "Singapore Changi Airport",
+      "icon": "airport",
+      "noMap": true
+    },
+    "arriveIncheon": {
+      "web": "changi",
+      "title": "창이공항 도착 · 인천 출발편",
+      "english": "Singapore Changi Airport · SQ607",
+      "map": "Singapore Changi Airport",
+      "icon": "airport",
+      "noMap": true
+    },
+    "changi": {
+      "title": "창이공항",
+      "english": "Singapore Changi Airport",
+      "map": "Singapore Changi Airport",
+      "icon": "meet",
+      "aliases": [
+        "창이",
+        "공항",
+        "Changi"
+      ]
+    },
+    "terminal": {
+      "web": "changi",
+      "title": "창이공항 출발 터미널",
+      "english": "Singapore Changi Airport",
+      "map": "Singapore Changi Airport",
+      "icon": "airport",
+      "noMap": true
+    },
+    "pus": {
+      "web": "plane",
+      "title": "부산행 SQ616",
+      "english": "SQ616 to Busan",
+      "icon": "plane",
+      "noMap": true,
+      "aliases": [
+        "SQ616",
+        "부산행"
+      ]
+    },
+    "icn": {
+      "web": "plane",
+      "title": "인천행 SQ608",
+      "english": "SQ608 to Incheon",
+      "icon": "plane",
+      "noMap": true,
+      "aliases": [
+        "SQ608",
+        "인천행"
+      ]
+    },
+    "jumbo": {
+      "address": "30 Merchant Road #01-01/02, Singapore 058282",
+      "map": "JUMBO Seafood Riverside Point, 30 Merchant Road, Singapore 058282",
+      "icon": "meal",
+      "cover": [
+        "b37-crab",
+        "b37-jumbosign"
+      ],
+      "aliases": [
+        "점보",
+        "칠리크랩",
+        "Jumbo",
+        "Chilli Crab"
+      ]
+    },
+    "cruise": {
+      "address": "",
+      "map": "",
+      "icon": "boat",
+      "cover": [
+        "b34-baynight",
+        "b44-merlion"
+      ],
+      "aliases": [
+        "리버크루즈",
+        "크루즈",
+        "워터비",
+        "WaterB",
+        "River Cruise",
+        "배"
+      ],
+      "noRoute": true,
+      "title": "클락키 리버크루즈",
+      "english": "Singapore River Cruise · WaterB / SRC"
+    },
+    "market": {
+      "map": "FairPrice Finest Clarke Quay Singapore",
+      "icon": "place",
+      "cover": [
+        "b40-market"
+      ],
+      "aliases": [
+        "페어프라이스",
+        "마트",
+        "FairPrice"
+      ]
+    },
+    "bak": {
+      "map": "Song Fa Bak Kut Teh Singapore",
+      "icon": "meal",
+      "cover": [
+        "b37-bak"
+      ],
+      "aliases": [
+        "송파",
+        "바쿠테",
+        "Song Fa"
+      ]
+    },
+    "yakun": {
+      "map": "Ya Kun Kaya Toast Funan Singapore",
+      "icon": "meal",
+      "cover": [
+        "b46-kayatoast",
+        "b22-yakunstore"
+      ],
+      "aliases": [
+        "야쿤",
+        "카야토스트",
+        "Ya Kun"
+      ]
+    },
+    "waterfront": {
+      "title": "주빌리 브리지 · 마리나베이 수변 산책",
+      "english": "Jubilee Bridge · Esplanade Waterfront",
+      "map": "Esplanade Outdoor Theatre Singapore",
+      "icon": "walk",
+      "cover": [
+        "b36-esplanade"
+      ],
+      "preferBook": true,
+      "category": "수변 산책",
+      "adult": "주빌리 브리지를 건너 에스플러네이드 앞 수변을 걸으며 마리나 베이 샌즈를 바라봐요.",
+      "child": "물 건너 높은 건물 위에 배가 보여요!",
+      "albums": [
+        "id=b31-mbs",
+        "id=b36-esplanade"
+      ],
+      "aliases": [
+        "수변",
+        "에스플러네이드",
+        "Esplanade",
+        "마리나베이",
+        "주빌리 브리지",
+        "Jubilee Bridge"
+      ]
+    },
+    "fire": {
+      "address": "62 Hill Street, Singapore 179367",
+      "map": "Central Fire Station, 62 Hill Street, Singapore 179367",
+      "icon": "place",
+      "aliases": [
+        "소방서",
+        "Central Fire Station"
+      ]
+    },
+    "marinamalls": {
+      "address": "6 Raffles Boulevard, Singapore 039594",
+      "map": "Marina Square, 6 Raffles Boulevard, Singapore 039594",
+      "icon": "place",
+      "aliases": [
+        "마리나스퀘어",
+        "Marina Square",
+        "아일랜드숍",
+        "Island Shop"
+      ]
+    },
+    "suntec": {
+      "address": "3 Temasek Boulevard, Singapore 038983",
+      "map": "Suntec City, 3 Temasek Boulevard, Singapore 038983",
+      "icon": "place",
+      "aliases": [
+        "선텍",
+        "Suntec",
+        "부의 분수"
+      ]
+    },
+    "pets": {
+      "map": "Pet Lovers Centre Bugis Junction Singapore",
+      "icon": "place",
+      "searchOnly": true,
+      "aliases": [
+        "토끼",
+        "토끼용품",
+        "반려동물",
+        "펫",
+        "Pet Lovers Centre",
+        "The Pet Safari",
+        "rabbit"
+      ]
+    },
+    "embu": {
+      "address": "5 Raffles Avenue, Singapore 039797",
+      "map": "embu Mandarin Oriental Singapore, 5 Raffles Avenue",
+      "icon": "meal",
+      "cover": [
+        "b17-mandarin"
+      ],
+      "aliases": [
+        "엠부",
+        "뷔페",
+        "환갑",
+        "만다린 오리엔탈",
+        "Mandarin Oriental",
+        "embu"
+      ]
+    },
+    "gallery": {
+      "address": "8 Marina Gardens Drive, Singapore 018951",
+      "map": "Sustainable Singapore Gallery, Marina Barrage, Singapore",
+      "icon": "place",
+      "cover": [
+        "b35-barrage"
+      ],
+      "aliases": [
+        "배리지",
+        "마리나 배리지",
+        "Marina Barrage",
+        "갤러리"
+      ]
+    },
+    "domes": {
+      "address": "18 Marina Gardens Drive, Singapore 018953",
+      "map": "Gardens by the Bay Flower Dome and Cloud Forest entrance Singapore",
+      "icon": "park",
+      "cover": [
+        "b35-conservatory"
+      ],
+      "aliases": [
+        "온실",
+        "가든스 바이 더 베이",
+        "Gardens by the Bay"
+      ]
+    },
+    "cloud": {
+      "address": "18 Marina Gardens Drive, Singapore 018953",
+      "map": "Cloud Forest Gardens by the Bay Singapore",
+      "icon": "park",
+      "cover": [
+        "b35-cloudfalls"
+      ],
+      "aliases": [
+        "클라우드 포레스트",
+        "Cloud Forest"
+      ]
+    },
+    "flower": {
+      "address": "18 Marina Gardens Drive, Singapore 018953",
+      "map": "Flower Dome Gardens by the Bay Singapore",
+      "icon": "park",
+      "aliases": [
+        "플라워 돔",
+        "Flower Dome"
+      ]
+    },
+    "jurassic": {
+      "map": "Jurassic Nest Food Hall Singapore",
+      "icon": "meal",
+      "aliases": [
+        "쥬라식 네스트",
+        "쥐라식",
+        "Jurassic Nest",
+        "푸드홀"
+      ]
+    },
+    "supertree": {
+      "map": "Supertree Grove Singapore",
+      "icon": "park",
+      "cover": [
+        "b35-supertreenight",
+        "b35-supertreeday"
+      ],
+      "aliases": [
+        "슈퍼트리",
+        "가든 랩소디",
+        "Supertree",
+        "Garden Rhapsody"
+      ]
+    },
+    "satay": {
+      "address": "18 Raffles Quay, Singapore 048582",
+      "map": "Lau Pa Sat Satay Street Singapore",
+      "icon": "meal",
+      "cover": [
+        "b46-lps",
+        "b46-sataygrill"
+      ],
+      "aliases": [
+        "라우파삿",
+        "라오파삿",
+        "사테",
+        "Lau Pa Sat",
+        "Satay",
+        "분탓 스트리트",
+        "Boon Tat Street"
+      ]
+    },
+    "tekka": {
+      "address": "665 Buffalo Road, Singapore 210665",
+      "map": "Tekka Centre Singapore",
+      "icon": "meal",
+      "cover": [
+        "b53-tekkahall",
+        "b53-tekkasign"
+      ],
+      "aliases": [
+        "테카",
+        "리틀인디아",
+        "Little India",
+        "Tekka",
+        "프라타"
+      ]
+    },
+    "mustafa": {
+      "address": "145 Syed Alwi Road, Singapore 207704",
+      "map": "Mustafa Centre, 145 Syed Alwi Road, Singapore 207704",
+      "icon": "place",
+      "aliases": [
+        "무스타파",
+        "무스타파 센터",
+        "Mustafa",
+        "Mustafa Centre"
+      ]
+    },
+    "arab": {
+      "address": "3 Muscat Street, Singapore 198833",
+      "map": "Sultan Mosque 3 Muscat Street Singapore",
+      "icon": "walk",
+      "cover": [
+        "b48-lantern",
+        "b48-carpet"
+      ],
+      "aliases": [
+        "술탄 모스크",
+        "모스크",
+        "아랍 스트리트",
+        "Sultan Mosque",
+        "Arab Street",
+        "캄퐁글람"
+      ],
+      "ramadan": true
+    },
+    "haji": {
+      "map": "Haji Lane Singapore",
+      "icon": "walk",
+      "cover": [
+        "b48-haji",
+        "b48-hajishade"
+      ],
+      "aliases": [
+        "하지레인",
+        "Haji Lane"
+      ]
+    },
+    "tarik": {
+      "address": "92 Arab Street, #01-02, Singapore 199788",
+      "map": "Tarik, 92 Arab Street, #01-02, Singapore 199788",
+      "icon": "meal",
+      "cover": [
+        "b23-tarikhouse"
+      ],
+      "aliases": [
+        "타릭",
+        "테 타릭",
+        "밀크티",
+        "Tarik",
+        "Teh Tarik"
+      ],
+      "ramadan": true
+    },
+    "bugis": {
+      "address": "200 Victoria Street, Singapore 188021",
+      "map": "Bugis Junction 200 Victoria Street Singapore",
+      "icon": "place",
+      "cover": [
+        "b52-bugismarket",
+        "b52-bugismural"
+      ],
+      "aliases": [
+        "부기스",
+        "부기스 정션",
+        "Bugis",
+        "BHG"
+      ]
+    },
+    "albert": {
+      "map": "Albert Centre Market and Food Centre Singapore",
+      "icon": "meal",
+      "cover": [
+        "b19-yong"
+      ],
+      "aliases": [
+        "앨버트",
+        "알버트",
+        "Albert Centre",
+        "용타우푸"
+      ]
+    },
+    "blanco": {
+      "map": "Blanco Court Prawn Mee, 243 Beach Road, Singapore",
+      "icon": "meal",
+      "cover": [
+        "b49-blanco"
+      ],
+      "aliases": [
+        "블랑코",
+        "새우국수",
+        "Blanco Court Prawn Mee"
+      ],
+      "address": "243 Beach Road #01-01"
+    },
+    "zam": {
+      "address": "697–699 North Bridge Road, Singapore 198675",
+      "map": "Singapore Zam Zam Restaurant, 697 North Bridge Road, Singapore 198675",
+      "icon": "meal",
+      "cover": [
+        "b49-murtabak"
+      ],
+      "aliases": [
+        "잠잠",
+        "무르타박",
+        "Zam Zam",
+        "Murtabak"
+      ],
+      "ramadan": true
+    },
+    "dessert": {
+      "map": "Ah Chew Desserts Singapore",
+      "icon": "meal",
+      "cover": [
+        "b51-ahchew"
+      ],
+      "aliases": [
+        "아츄",
+        "디저트",
+        "Ah Chew"
+      ]
+    },
+    "library": {
+      "map": "Central Public Library, 100 Victoria Street, Singapore",
+      "icon": "place",
+      "cover": [
+        "b29-librarytree"
+      ],
+      "aliases": [
+        "도서관",
+        "해양 어린이 도서관",
+        "어린이 도서관",
+        "Central Public Library",
+        "National Library",
+        "지하 1층",
+        "B1"
+      ],
+      "title": "중앙공공도서관 · 해양 어린이 도서관",
+      "english": "Central Public Library · Children’s Biodiversity Library (Basement 1)",
+      "address": "100 Victoria Street, National Library Building, Basement 1"
+    },
+    "vivo": {
+      "address": "1 HarbourFront Walk, Singapore 098585",
+      "map": "VivoCity Singapore",
+      "icon": "place",
+      "cover": [],
+      "albums": [],
+      "aliases": [
+        "비보시티",
+        "VivoCity",
+        "하버프런트",
+        "HarbourFront"
+      ]
+    },
+    "express": {
+      "map": "Sentosa Express VivoCity Station, Level 3 Lobby L Singapore",
+      "icon": "train",
+      "cover": [
+        "b56-train",
+        "b56-railmap"
+      ],
+      "aliases": [
+        "모노레일",
+        "센토사 익스프레스",
+        "Sentosa Express",
+        "비치역",
+        "Beach Station",
+        "로비 L"
+      ]
+    },
+    "beachStation": {
+      "title": "센토사 비치역",
+      "english": "Sentosa Beach Station",
+      "map": "Sentosa Beach Station Singapore",
+      "icon": "train",
+      "hidden": true
+    },
+    "returnRail": {
+      "title": "센토사 비치역 · 돌아가는 모노레일",
+      "english": "Sentosa Express · Beach Station",
+      "map": "Sentosa Beach Station Singapore",
+      "icon": "train",
+      "cover": [
+        "b56-train"
+      ],
+      "albums": [
+        "stop:express"
+      ],
+      "hidden": true
+    },
+    "siloso": {
+      "map": "Siloso Beach Sentosa Singapore",
+      "icon": "place",
+      "cover": [
+        "b59-siloso",
+        "b59-silososun"
+      ],
+      "aliases": [
+        "실로소",
+        "Siloso",
+        "해변"
+      ]
+    },
+    "trapizza": {
+      "map": "Trapizza Sentosa Singapore",
+      "icon": "meal",
+      "cover": [
+        "b60-trapizzafront",
+        "b60-trapizza"
+      ],
+      "aliases": [
+        "트라피자",
+        "피자",
+        "Trapizza"
+      ]
+    },
+    "wings": {
+      "address": "50 Beach View, Singapore 098604",
+      "map": "Wings of Time Fireworks Symphony Singapore",
+      "icon": "place",
+      "cover": [
+        "b59-wings",
+        "b59-firework"
+      ],
+      "aliases": [
+        "윙즈 오브 타임",
+        "Wings of Time",
+        "불꽃"
+      ]
+    },
+    "mandai": {
+      "address": "80 Mandai Lake Road, Singapore 729826",
+      "map": "Mandai Wildlife East Singapore",
+      "icon": "park",
+      "cover": [
+        "b62-mandaimap"
+      ],
+      "aliases": [
+        "만다이",
+        "Mandai"
+      ]
+    },
+    "zoo": {
+      "address": "80 Mandai Lake Road, Singapore 729826",
+      "map": "Singapore Zoo 80 Mandai Lake Road Singapore",
+      "icon": "park",
+      "cover": [
+        "b64-tiger",
+        "b64-zooentrance",
+        "b64-rhino"
+      ],
+      "aliases": [
+        "동물원",
+        "Singapore Zoo",
+        "코뿔소"
+      ]
+    },
+    "river": {
+      "address": "80 Mandai Lake Road, Singapore 729826",
+      "map": "River Wonders 80 Mandai Lake Road Singapore",
+      "icon": "park",
+      "cover": [
+        "b61-panda",
+        "b65-pandarest"
+      ],
+      "aliases": [
+        "리버 원더스",
+        "River Wonders",
+        "판다",
+        "매너티"
+      ]
+    },
+    "zooLunch": {
+      "title": "아멩 레스토랑",
+      "english": "Ah Meng Restaurant",
+      "map": "Ah Meng Restaurant Singapore Zoo",
+      "icon": "meal",
+      "category": "점심",
+      "adult": "동물원 안에서 가족이 함께 먹을 자리와 순한 밥·면 메뉴를 골라요.",
+      "child": "동물원 안에서 가족이 함께 먹을 자리와 순한 밥·면 메뉴를 골라요.",
+      "aliases": [
+        "아멩",
+        "Ah Meng"
+      ]
+    },
+    "riverLunch": {
+      "title": "마마 판다 키친",
+      "english": "Mama Panda Kitchen",
+      "map": "Mama Panda Kitchen River Wonders Singapore",
+      "icon": "meal",
+      "category": "점심",
+      "adult": "리버 원더스에서 밥이나 면을 나눠 먹고 판다 모양 찐빵을 만나 봐요.",
+      "child": "리버 원더스에서 밥이나 면을 나눠 먹고 판다 모양 찐빵을 만나 봐요.",
+      "aliases": [
+        "마마 판다",
+        "Mama Panda",
+        "판다 찐빵"
+      ]
+    },
+    "parkMeal": {
+      "title": "공원 안 식당",
+      "english": "Mandai Wildlife East",
+      "map": "Mandai Wildlife East Singapore",
+      "icon": "meal",
+      "hidden": true
+    },
+    "jewel": {
+      "address": "78 Airport Boulevard, Singapore 819666",
+      "map": "Jewel Changi Airport Singapore",
+      "icon": "park",
+      "cover": [
+        "b27-rain",
+        "b27-rainlight"
+      ],
+      "aliases": [
+        "주얼",
+        "레인 볼텍스",
+        "Jewel",
+        "Rain Vortex",
+        "폭포"
+      ]
+    },
+    "hawker": {
+      "icon": "meal",
+      "cover": [
+        "b19-hokkien"
+      ],
+      "aliases": [
+        "호커",
+        "호키엔 미",
+        "차 퀘이 테오",
+        "캐럿 케이크",
+        "Hawker"
+      ]
+    },
+    "drinks": {
+      "icon": "meal",
+      "cover": [
+        "b21-kopi"
+      ],
+      "aliases": [
+        "코피",
+        "테",
+        "밀크티",
+        "차지",
+        "Kopi",
+        "Teh",
+        "CHAGEE",
+        "KOI"
+      ]
+    },
+    "snacks": {
+      "icon": "meal",
+      "cover": [
+        "b38-bakery"
+      ],
+      "aliases": [
+        "빵",
+        "젤라토",
+        "크루아상",
+        "티옹바루 베이커리"
+      ]
+    },
+    "gifts": {
+      "icon": "place",
+      "cover": [
+        "b24-kaya",
+        "b09-mug"
+      ],
+      "aliases": [
+        "선물",
+        "카야잼",
+        "TWG",
+        "바샤",
+        "Bacha",
+        "기념품"
+      ]
+    },
+    "massage": {
+      "icon": "place",
+      "aliases": [
+        "마사지",
+        "네이처랜드",
+        "켄코",
+        "Natureland",
+        "Kenko"
+      ]
+    },
+    "merlion": {
+      "title": "머라이언 파크",
+      "english": "Merlion Park",
+      "map": "Merlion Park, Singapore",
+      "icon": "place",
+      "cover": [
+        "b44-merlion"
+      ],
+      "albums": [
+        "id=b44-merlion"
+      ],
+      "category": "가족사진",
+      "adult": "머라이언 앞에서 온 가족이 사진을 찍어요.",
+      "child": "물을 뿜는 머라이언을 찾아봐요.",
+      "aliases": [
+        "머라이언",
+        "Merlion",
+        "가족사진"
+      ]
+    },
+    "jubilee": {
+      "title": "주빌리 브리지",
+      "english": "Jubilee Bridge",
+      "map": "Jubilee Bridge, Singapore",
+      "icon": "walk",
+      "hidden": true
+    },
+    "ananda": {
+      "title": "아난다 바반 · 95번 지점",
+      "english": "Ananda Bhavan",
+      "address": "95 Syed Alwi Road",
+      "map": "Ananda Bhavan Vegetarian, 95 Syed Alwi Road, Singapore",
+      "icon": "meal",
+      "category": "아침 식당",
+      "adult": "무스타파와 같은 길에서 남인도식 아침을 먹어요.",
+      "child": "",
+      "aliases": [
+        "아난다",
+        "아난다 바반",
+        "Ananda Bhavan",
+        "도사",
+        "이들리"
+      ]
+    },
+    "komala": {
+      "title": "코말라 빌라스",
+      "english": "Komala Vilas",
+      "address": "76–78 Serangoon Road",
+      "map": "Komala Vilas, 76 Serangoon Road, Singapore",
+      "icon": "meal",
+      "category": "아침 식당",
+      "adult": "얇고 바삭한 도사와 따뜻한 이들리를 나눠 드세요.",
+      "child": "",
+      "aliases": [
+        "코말라",
+        "코말라 빌라스",
+        "Komala Vilas"
+      ]
+    },
+    "bangalore": {
+      "title": "방갈로르 카페",
+      "english": "Bangalore Cafe",
+      "address": "79 Syed Alwi Road",
+      "map": "Bangalore Cafe, 79 Syed Alwi Road, Singapore",
+      "icon": "meal",
+      "category": "아침 식당",
+      "adult": "무스타파 근처에서 버터를 곁들인 도톰한 이들리를 맛봐요.",
+      "child": "",
+      "aliases": [
+        "방갈로르",
+        "Bangalore Cafe",
+        "버터 이들리"
+      ]
+    },
+    "azmi": {
+      "title": "아즈미",
+      "english": "Azmi Restaurant",
+      "address": "168 Serangoon Road",
+      "map": "Azmi Restaurant, 168 Serangoon Road, Singapore",
+      "icon": "meal",
+      "category": "아침 식당",
+      "adult": "노리스 로드에서 따뜻한 차파티에 커리를 곁들여요.",
+      "child": "",
+      "aliases": [
+        "아즈미",
+        "Azmi",
+        "차파티",
+        "키마"
+      ],
+      "ramadan": true
+    },
+    "mustafa_cafe": {
+      "title": "무스타파 카페",
+      "english": "Mustafa Cafe",
+      "address": "Syed Alwi Rd",
+      "map": "Mustafa Cafe, Syed Alwi Road, Singapore",
+      "icon": "meal",
+      "category": "참고 식당",
+      "adult": "무스타파 센터 인근에 있는 별도 카페·간이 식당이에요.",
+      "child": "",
+      "aliases": [
+        "무스타파 카페",
+        "Mustafa Cafe"
+      ]
+    },
+    "mustard": {
+      "title": "머스타드",
+      "english": "Mustard Singapore",
+      "address": "32 Race Course Road",
+      "map": "Mustard Singapore, 32 Race Course Road, Singapore",
+      "icon": "meal",
+      "category": "참고 식당",
+      "adult": "리틀인디아에서 벵골·펀자브 스타일 인도 요리를 맛볼 수 있는 식당이에요.",
+      "child": "",
+      "aliases": [
+        "머스타드",
+        "Mustard"
+      ]
+    },
+    "yy_kafei": {
+      "title": "YY 카페이 디엔",
+      "english": "YY Kafei Dian",
+      "address": "37 Beach Road #01-01",
+      "map": "YY Kafei Dian, 37 Beach Road, Singapore",
+      "icon": "meal",
+      "category": "참고 식당",
+      "adult": "부기스·비치 로드에서 폭신한 카야 번과 로컬 커피를 맛봐요.",
+      "child": "",
+      "aliases": [
+        "YY",
+        "카페이 디엔",
+        "YY Kafei Dian"
+      ]
+    },
+    "lta": {
+      "title": "LTA 모빌리티 갤러리",
+      "english": "LTA · SG Mobility Gallery",
+      "address": "1 Hampshire Road",
+      "map": "SG Mobility Gallery, 1 Hampshire Road, Singapore",
+      "icon": "place",
+      "category": "참고 장소",
+      "adult": "리틀인디아 인근에서 버스·MRT 교통 전시와 체험을 둘러봐요.",
+      "child": "",
+      "aliases": [
+        "LTA",
+        "모빌리티 갤러리",
+        "육상교통청"
+      ]
+    },
+    "jacob_ballas": {
+      "title": "제이컵 발라스 어린이 정원",
+      "english": "Jacob Ballas Children’s Garden",
+      "address": "1H Cluny Road",
+      "map": "Jacob Ballas Children's Garden, 1H Cluny Road, Singapore",
+      "icon": "place",
+      "category": "참고 장소",
+      "adult": "보타닉 가든 안에 있는 아시아 최초의 어린이 전용 정원이에요.",
+      "child": "",
+      "aliases": [
+        "제이컵 발라스",
+        "어린이 정원",
+        "보타닉 가든",
+        "Jacob Ballas"
+      ]
+    },
+    "skyhelix": {
+      "title": "스카이헬릭스 센토사",
+      "english": "SkyHelix Sentosa",
+      "address": "41 Imbiah Road",
+      "map": "SkyHelix Sentosa, 41 Imbiah Road, Singapore",
+      "icon": "place",
+      "category": "참고 장소",
+      "adult": "센토사 상공으로 천천히 회전하며 올라가는 야외 파노라마 전망 기구예요.",
+      "child": "",
+      "aliases": [
+        "스카이헬릭스",
+        "SkyHelix"
+      ]
+    },
+    "loka": {
+      "title": "로카메이드",
+      "english": "Loka Made",
+      "address": "46 Haji Lane",
+      "map": "Loka Made, 46 Haji Lane, Singapore",
+      "icon": "place",
+      "category": "소품 쇼핑",
+      "adult": "하지 레인 46번지의 그림 소품 가게예요. 10시대에 먼저 들러요.",
+      "child": "",
+      "cover": [],
+      "albums": [],
+      "aliases": [
+        "로카메이드",
+        "Loka Made",
+        "소품"
+      ]
+    },
+    "yutopia": {
+      "title": "유토피아",
+      "english": "Yutopia",
+      "address": "74 Haji Lane",
+      "map": "Yutopia, 74 Haji Lane, Singapore",
+      "icon": "place",
+      "category": "소품 쇼핑",
+      "adult": "하지 레인 74번지에서 와펜을 골라 소품을 꾸며요. 11시 이후에 들러요.",
+      "child": "",
+      "cover": [],
+      "albums": [],
+      "aliases": [
+        "유토피아",
+        "Yutopia",
+        "와펜"
+      ]
+    },
+    "cruiseWaterB": {
+      "title": "워터비(WaterB) · 포트캐닝 선착장",
+      "english": "WaterB · Fort Canning Jetty",
+      "address": "Clarke Quay Block A #01-01 맞은편",
+      "map": "WaterB Fort Canning Jetty Clarke Quay Singapore",
+      "icon": "boat",
+      "hidden": true,
+      "albums": [
+        "stop:cruise"
+      ],
+      "cover": [
+        "b34-baynight"
+      ],
+      "web": "cruise"
+    },
+    "cruiseSRC": {
+      "title": "싱가포르 리버 크루즈(SRC) · 클락키 선착장",
+      "english": "Singapore River Cruise · Clarke Quay Jetty",
+      "map": "Singapore River Cruise Clarke Quay Jetty Singapore",
+      "icon": "boat",
+      "hidden": true,
+      "albums": [
+        "stop:cruise"
+      ],
+      "cover": [
+        "b34-baynight"
+      ],
+      "web": "cruise"
+    },
+    "cruiseOther": {
+      "title": "워터비 · 다른 선착장(바우처 확인)",
+      "english": "WaterB · other jetty on the voucher",
+      "map": "",
+      "noRoute": true,
+      "icon": "boat",
+      "hidden": true,
+      "albums": [
+        "stop:cruise"
+      ],
+      "cover": [
+        "b34-baynight"
+      ],
+      "web": "cruise",
+      "link": [
+        "워터비 선착장 안내 열기",
+        "https://waterb.com.sg/our-locations/"
+      ]
+    }
   },
   "choices": {
-    "@dome": {"label": "온실 한 곳 고르기", "options": ["cloud", "flower"], "fallback": "domes", "state": "dome"},
-    "@park": {"label": "공원 한 곳 고르기", "options": ["zoo", "river"], "fallback": "mandai", "state": "park"},
-    "@meal": {"follows": "@park", "map": {"zoo": "zooLunch", "river": "riverLunch"}, "fallback": "parkMeal", "state": "park"}
+    "@dome": {
+      "label": "온실 한 곳 고르기",
+      "options": [
+        "cloud",
+        "flower"
+      ],
+      "fallback": "domes",
+      "state": "dome",
+      "pickLabel": "온실 고르기"
+    },
+    "@park": {
+      "label": "공원 한 곳 고르기",
+      "options": [
+        "zoo",
+        "river"
+      ],
+      "fallback": "mandai",
+      "state": "park",
+      "pickLabel": "공원 고르기"
+    },
+    "@meal": {
+      "follows": "@park",
+      "map": {
+        "zoo": "zooLunch",
+        "river": "riverLunch"
+      },
+      "fallback": "parkMeal",
+      "state": "park"
+    },
+    "@morning": {
+      "label": "오전 선택 시간 · 한 곳만 골라요",
+      "options": [
+        "marinamalls",
+        "library",
+        "fire",
+        "suntec"
+      ],
+      "default": "marinamalls",
+      "fallback": "marinamalls",
+      "state": "morning",
+      "recommend": "marinamalls",
+      "pickLabel": "오전 장소 바꾸기"
+    },
+    "@breakfast": {
+      "label": "아침 식당 고르기",
+      "options": [
+        "ananda",
+        "komala",
+        "bangalore",
+        "azmi"
+      ],
+      "default": "ananda",
+      "fallback": "ananda",
+      "state": "breakfast",
+      "pickLabel": "아침 식당 바꾸기"
+    },
+    "@cruise": {
+      "label": "운영사와 선착장 고르기",
+      "options": [
+        "cruiseWaterB",
+        "cruiseSRC",
+        "cruiseOther"
+      ],
+      "fallback": "cruise",
+      "state": "cruise",
+      "keepTitle": true,
+      "pickLabel": "선착장 고르기",
+      "hint": "예약 운영사는 아직 정하지 않았어요. 바우처에 적힌 운영사와 선착장을 고르면 그 매표소로 길을 열어요."
+    }
   },
   "optional": {
-    "d2-03": {"label": "오전 선택 코스", "places": ["fire", "suntec"]},
-    "d3-01": {"label": "선택 코스", "places": ["mustafa"]}
+    "d2-02": {
+      "label": "쉬거나 일찍 가려면",
+      "links": [
+        [
+          "엠부로 바로 길찾기",
+          "waterfront",
+          "embu",
+          "walking"
+        ]
+      ]
+    },
+    "d3-13": {
+      "label": "리틀인디아의 다른 선택",
+      "places": [
+        "tekka"
+      ]
+    },
+    "d3-02": {
+      "label": "모스크 옆에서 맛보기",
+      "places": [
+        "zam"
+      ]
+    },
+    "d3-03": {
+      "label": "소품 가게와 밀크티",
+      "places": [
+        [
+          "loka",
+          "10시대"
+        ],
+        [
+          "yutopia",
+          "11시 이후"
+        ],
+        "tarik"
+      ]
+    },
+    "d3-15": {
+      "label": "주변 선택 · 참고",
+      "places": [
+        "bugis",
+        "albert",
+        "mustard"
+      ]
+    }
   },
   "petShops": [
-    {"where": "suntec", "label": "선텍시티 타워 4 · 2층 #02-722", "english": "Pet Lovers Centre, Suntec City Tower 4 #02-722", "map": "Pet Lovers Centre Suntec City Tower 4 #02-722 Singapore"},
-    {"where": "bugis", "label": "부기스 정션 · 지하 1층 #B1-27", "english": "Pet Lovers Centre, 200 Victoria Street, Bugis Junction #B1-27", "map": "Pet Lovers Centre Bugis Junction Singapore"},
-    {"where": "vivo", "label": "비보시티 · 3층 #03-03", "english": "The Pet Safari, 1 HarbourFront Walk, VivoCity #03-03", "map": "The Pet Safari VivoCity Singapore"}
+    {
+      "where": "bugis",
+      "label": "부기스 정션 · 지하 1층 #B1-27",
+      "english": "Pet Lovers Centre, 200 Victoria Street, Bugis Junction #B1-27",
+      "map": "Pet Lovers Centre Bugis Junction Singapore"
+    },
+    {
+      "where": "vivo",
+      "label": "비보시티 · 3층 #03-03",
+      "english": "The Pet Safari, 1 HarbourFront Walk, VivoCity #03-03",
+      "map": "The Pet Safari VivoCity Singapore"
+    }
   ],
   "massageShops": [
-    {"label": "클락키 · 네이처랜드 (블록 A 2층)", "map": "Natureland Clarke Quay Singapore"},
-    {"label": "마리나 스퀘어 · 켄코 (2층)", "map": "Kenko Wellness Marina Square Singapore"},
-    {"label": "차임스 · 네이처랜드 (2층)", "map": "Natureland Chijmes Singapore"},
-    {"label": "주얼 창이 · 네이처랜드 프리미엄 (4층)", "map": "Natureland Premium Jewel Changi Airport Singapore"}
+    {
+      "label": "클락키 · 네이처랜드 (블록 A 2층)",
+      "map": "Natureland Clarke Quay Singapore"
+    },
+    {
+      "label": "마리나 스퀘어 · 켄코 (2층)",
+      "map": "Kenko Wellness Marina Square Singapore"
+    },
+    {
+      "label": "차임스 · 네이처랜드 (2층)",
+      "map": "Natureland Chijmes Singapore"
+    },
+    {
+      "label": "주얼 창이 · 네이처랜드 프리미엄 (4층)",
+      "map": "Natureland Premium Jewel Changi Airport Singapore"
+    }
   ],
-  "coloring": {"cruise": "cruise", "supertree": "supertree", "express": "express", "returnRail": "express", "river": "panda", "zoo": "rhino"},
-  "dayArt": [["cruise"], ["supertree"], ["express"], ["@park"]],
+  "coloring": {
+    "cruise": "cruise",
+    "supertree": "supertree",
+    "express": "express",
+    "returnRail": "express",
+    "river": "panda",
+    "zoo": "rhino"
+  },
+  "dayArt": [
+    [
+      "cruise"
+    ],
+    [
+      "supertree"
+    ],
+    [
+      "express"
+    ],
+    [
+      "@park"
+    ]
+  ],
   "days": [
-    {"date": "2027-02-26", "tab": "2.26 금", "long": "2월 26일 금요일", "title": "클락키의 저녁", "scene": "클락키"},
-    {"date": "2027-02-27", "tab": "2.27 토", "long": "2월 27일 토요일", "title": "마리나베이 산책", "scene": "마리나베이"},
-    {"date": "2027-02-28", "tab": "2.28 일", "long": "2월 28일 일요일", "title": "캄퐁글람과 센토사", "scene": "캄퐁글람·센토사"},
-    {"date": "2027-03-01", "tab": "3.1 월", "long": "3월 1일 월요일", "title": "만다이와 주얼", "scene": "만다이·주얼"}
+    {
+      "date": "2027-02-26",
+      "tab": "2.26 금",
+      "long": "2월 26일 금요일",
+      "title": "클락키의 저녁",
+      "scene": "클락키"
+    },
+    {
+      "date": "2027-02-27",
+      "tab": "2.27 토",
+      "long": "2월 27일 토요일",
+      "title": "마리나베이 산책",
+      "scene": "마리나베이"
+    },
+    {
+      "date": "2027-02-28",
+      "tab": "2.28 일",
+      "long": "2월 28일 일요일",
+      "title": "캄퐁글람과 센토사",
+      "scene": "캄퐁글람·센토사"
+    },
+    {
+      "date": "2027-03-01",
+      "tab": "3.1 월",
+      "long": "3월 1일 월요일",
+      "title": "만다이와 주얼",
+      "scene": "만다이·주얼"
+    }
   ],
   "officialLinks": [
-    ["점보 시푸드 리버사이드 포인트", "https://www.jumboseafood.com.sg/en/riverside-point"],
-    ["워터비 리버크루즈 운항", "https://waterb.com.sg/tour/singapore-river-cruise/"],
-    ["마리나 스퀘어", "https://www.marinasquare.com.sg/about"],
-    ["엠부 · 만다린 오리엔탈", "https://www.mandarinoriental.com/ko-kr/singapore/marina-bay/dine/embu"],
-    ["지속가능 싱가포르 갤러리 (PUB)", "https://www.pub.gov.sg/Public/Places-of-Interest/Marina-Barrage/SSG"],
-    ["슈퍼트리 쇼 · 가든 랩소디", "https://www.gardensbythebay.com.sg/en/things-to-do/calendar-of-events/garden-rhapsody.html"],
-    ["센트럴 소방서 방문 신청 (SCDF)", "https://www.scdf.gov.sg/home/community-and-volunteers/visit-scdf-establishments"],
-    ["술탄 모스크 방문 안내", "https://www.sultanmosque.sg/visitors-info/"],
-    ["윙즈 오브 타임", "https://mountfaberleisure.com/attraction/wings-of-time-fireworks-symphony"],
-    ["싱가포르 동물원", "https://www.mandai.com/en/singapore-zoo.html"],
-    ["리버 원더스", "https://www.mandai.com/en/river-wonders.html"],
-    ["창이공항 얼리 체크인", "https://www.changiairport.com/en/fly/departure-guide/early-check-in-services.html"]
+    [
+      "점보 시푸드 리버사이드 포인트",
+      "https://www.jumboseafood.com.sg/en/riverside-point"
+    ],
+    [
+      "워터비 리버크루즈 운항",
+      "https://waterb.com.sg/tour/singapore-river-cruise/"
+    ],
+    [
+      "마리나 스퀘어",
+      "https://www.marinasquare.com.sg/about"
+    ],
+    [
+      "엠부 · 만다린 오리엔탈",
+      "https://www.mandarinoriental.com/ko-kr/singapore/marina-bay/dine/embu"
+    ],
+    [
+      "지속가능 싱가포르 갤러리 (PUB)",
+      "https://www.pub.gov.sg/Public/Places-of-Interest/Marina-Barrage/SSG"
+    ],
+    [
+      "슈퍼트리 쇼 · 가든 랩소디",
+      "https://www.gardensbythebay.com.sg/en/things-to-do/calendar-of-events/garden-rhapsody.html"
+    ],
+    [
+      "센트럴 소방서 방문 신청 (SCDF)",
+      "https://www.scdf.gov.sg/home/community-and-volunteers/visit-scdf-establishments"
+    ],
+    [
+      "술탄 모스크 방문 안내",
+      "https://www.sultanmosque.sg/visitors-info/"
+    ],
+    [
+      "윙즈 오브 타임",
+      "https://mountfaberleisure.com/attraction/wings-of-time-fireworks-symphony"
+    ],
+    [
+      "싱가포르 동물원",
+      "https://www.mandai.com/en/singapore-zoo.html"
+    ],
+    [
+      "리버 원더스",
+      "https://www.mandai.com/en/river-wonders.html"
+    ],
+    [
+      "창이공항 얼리 체크인",
+      "https://www.changiairport.com/en/fly/departure-guide/early-check-in-services.html"
+    ]
   ]
 }

@@ -1,6 +1,6 @@
 /* tools/build-precache.py가 만든 파일이에요. 직접 고치지 마세요. */
 self.PRECACHE = {
- "version": "sg1-dd11519618",
+ "version": "sg1-1e64e8c502",
  "files": [
   {
    "path": "index.html",
@@ -14,8 +14,8 @@ self.PRECACHE = {
   },
   {
    "path": "css/app.css",
-   "size": 48030,
-   "sha256": "143852a1bcc9614cb4dfdead9e593534020948e0ac1cf678fd9cd72ee0dee4d2"
+   "size": 51802,
+   "sha256": "898f1ab6136d2bd300233488c884d6530667862f1adb57549ed064b6671d2a1d"
   },
   {
    "path": "icons/merlion-v2-any-192.png",
@@ -39,18 +39,18 @@ self.PRECACHE = {
   },
   {
    "path": "js/app.js",
-   "size": 273271,
-   "sha256": "d397f4e0cbdc555efc899c8dd56477930de94a85db03c022508565998ebeda33"
+   "size": 286309,
+   "sha256": "0decbd856e289b1027b59c2fe2668504c0c2b4d5ee9190f4d8dc39960cc5ccb8"
   },
   {
    "path": "js/core.js",
-   "size": 13444,
-   "sha256": "a31e17c347591d6daa695c80c450ebfcaa243f8190e9448a2576292287296d51"
+   "size": 15572,
+   "sha256": "b04706a5f724c27444f39ed9ad3e1a9360302623f33e7866f251afd6c2e6022d"
   },
   {
    "path": "js/data.js",
-   "size": 93044,
-   "sha256": "f393f3f15b9354a33f64e88bb32da002a2d795244debac20bf9f182c78af2a89"
+   "size": 202834,
+   "sha256": "0c10e909da03179d8f88a8f964da08e00ed244e284108e42c9eb4a239ef4d0d4"
   },
   {
    "path": "js/offline.js",
@@ -64,8 +64,8 @@ self.PRECACHE = {
   },
   {
    "path": "js/time.js",
-   "size": 4090,
-   "sha256": "a1a2bb890389d516842d31b3775a7bd4b9ef7eaf2b7edddf4ba80576c18a722c"
+   "size": 4936,
+   "sha256": "93af8ce602cebe7bc4ccf513b641c41bd4bb71efe368d659b2486464f646c84f"
   },
   {
    "path": "photos/book/b09-mug.webp",

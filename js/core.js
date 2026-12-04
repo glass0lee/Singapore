@@ -25,9 +25,10 @@ let testNow = null;
 if (TEST_HOST) { const q = new URLSearchParams(location.search).get("now"); if (q && !isNaN(Date.parse(q))) testNow = Date.parse(q); }
 const now = () => (testNow === null ? Date.now() : testNow);
 
-const EVENTS = T.timeline(D.plan, D.copy);
-const EV = Object.fromEntries(EVENTS.map(e => [e.id, e]));
-const LEGS = D.plan.flatMap((d, di) => d.legs.map(l => ({ ...l, id: l.origin + ">" + l.destination, day: di })));
+const EVENTS = T.timeline(D.plan, D.copy); // 시각이 있는 앵커(항공 네 시각 포함)
+/* EV: 화면에 놓이는 모든 행사(시각 미정 경유지·항공 카드 포함) */
+const EV = Object.fromEntries(D.plan.flatMap((d, di) => d.stops.map((s, si) => [s.id, { ...s, day: di, index: si, note: s.note || "", time: s.time || "", when: s.when || "" }])));
+const LEGS = D.plan.flatMap((d, di) => d.legs.map(l => ({ ...l, id: (l.origin || l.from) + ">" + l.destination, day: di })));
 const LEG = Object.fromEntries(LEGS.map(l => [l.id, l]));
 const CARD = Object.fromEntries(D.cards.map(c => [c.id, c]));
 
@@ -36,19 +37,29 @@ function place(id) {
   const c = CARD[id] || {}, m = D.places[id] || {};
   return { id, title: m.title || c.title || id, english: m.english || c.english || "", adult: c.adult || m.adult || "", child: c.child || m.child || "",
     category: c.category || m.category || "여행 일정", imageIds: c.imageIds || [], address: m.address || "", map: m.map || "", icon: m.icon || "place",
-    cover: m.cover || [], noMap: !!m.noMap, aliases: m.aliases || [], albums: m.albums || (CARD[id] ? ["stop:" + id] : []), searchOnly: !!m.searchOnly, hidden: !!m.hidden, isCard: !!CARD[id] || !!m.category };
+    cover: m.cover || [], noMap: !!m.noMap, noRoute: !!m.noRoute, ramadan: !!m.ramadan, link: m.link || null, aliases: m.aliases || [], albums: m.albums || (CARD[id] ? ["stop:" + id] : []), searchOnly: !!m.searchOnly, hidden: !!m.hidden, isCard: !!CARD[id] || !!m.category };
 }
-/* 택1 자리(@dome·@park·@meal)를 가족이 고른 장소로 바꿔요. 안 골랐으면 공통 장소(온실 입구·만다이 동부)를 써요. */
+/* 고르는 자리(@dome·@park·@meal·@morning·@breakfast·@cruise)를 가족이 고른 장소로 바꿔요.
+   - 기본값(default)이 있는 자리는 저장값이 없어도 그 장소를 써요(아침 식당 = 아난다 바반 95번 지점, 오전 선택 = 마리나 스퀘어 추천).
+   - 기본값이 없고 아직 안 골랐으면 공통 장소(온실 입구·만다이 동부·선착장 미정)를 써요. */
 function resolve(key) {
   const c = D.choices[key];
   if (!c) return { id: key, chosen: true, choiceKey: "" };
-  const picked = state.choice[c.state] || "", v = c.follows ? (c.map[picked] || "") : (c.options.includes(picked) ? picked : "");
-  return { id: v || c.fallback, chosen: !!v, choiceKey: key, picker: c.follows || key };
+  const saved = state.choice[c.state] || "";
+  let v;
+  if (c.follows) v = c.map[saved] || "";
+  else v = c.options.includes(saved) ? saved : (c.default || "");
+  return { id: v || c.fallback, chosen: !!v, choiceKey: key, picker: c.follows || key, isDefault: !c.follows && !!v && !c.options.includes(saved), keepTitle: !!c.keepTitle, conf: c };
 }
 function eventView(e) {
   const r = resolve(e.place), p = place(r.id), copy = (r.choiceKey && r.chosen && D.copy.choice[r.id]) || D.copy[e.id] || {};
-  return { e, r, p, title: r.choiceKey && r.chosen ? p.title : e.name, desc: (state.kid && copy.kid) || copy.adult || "", memo: copy.memo || "",
-    question: copy.kid && copy.kid !== copy.adult ? copy.kid : "", note: r.choiceKey && !r.chosen ? (e.note || "두 곳 중 한 곳") : (r.choiceKey ? "가족이 고른 곳" : e.note) };
+  let note = e.note;
+  if (r.choiceKey && !r.chosen) note = e.note || "두 곳 중 한 곳";
+  else if (r.choiceKey && r.keepTitle) note = p.title;
+  else if (r.choiceKey && r.conf.recommend) note = "선택 · " + (r.isDefault ? "기본 추천" : "가족이 고른 곳");
+  else if (r.choiceKey) note = r.isDefault ? "기본 선택" : "가족이 고른 곳";
+  return { e, r, p, title: r.choiceKey && r.chosen && !r.keepTitle ? p.title : e.name, desc: (state.kid && copy.kid) || copy.adult || "", memo: copy.memo || "",
+    question: copy.kid && copy.kid !== copy.adult ? copy.kid : "", note };
 }
 function setChoice(stateKey, id) { state.choice = { ...state.choice, [stateKey]: id }; store.set("choice", state.choice); }
 
@@ -80,35 +91,51 @@ async function voucherWrite(fn) { const db = await dbPromise; await new Promise(
 
 /* ───────── 이동 수단과 구글 지도 주소 ───────── */
 const KIND = { walk: ["도보", "walk", "walking"], car: ["차량", "car", "driving"], rail: ["모노레일", "train", "transit"], inside: ["실내 이동", "walk", "walking"],
-  flight: ["비행", "plane", ""], board: ["탑승", "plane", ""], meet: ["합류", "meet", ""], multi: ["모노레일 · 도보", "train", "transit"] };
+  go: ["이동", "car", ""], flight: ["비행", "plane", ""], board: ["탑승", "plane", ""], meet: ["합류", "meet", ""], multi: ["모노레일 · 도보", "train", "transit"] };
 const MODE_KO = { walking: "도보", driving: "차량", transit: "모노레일" };
 const MODE_ICON = { walking: "walk", driving: "car", transit: "train" };
 const legLabel = l => KIND[l.kind][0] + (l.duration ? " " + l.duration : "");
 const mapPoint = key => place(resolve(key).id).map;
-function dirUrl(origin, destination, mode) {
+function dirUrl(origin, destination, mode, via) {
   const q = new URLSearchParams({ api: "1" });
   if (origin) q.set("origin", origin);
   q.set("destination", destination);
+  if (via && via.length) q.set("waypoints", via.join("|"));
   if (mode) q.set("travelmode", mode);
   return "https://www.google.com/maps/dir/?" + q;
 }
 const searchUrl = query => "https://www.google.com/maps/search/?" + new URLSearchParams({ api: "1", query });
-/* 수첩의 이동 버튼: 예정 출발지 → 예정 도착지. 비행·탑승·합류·공항 안 이동은 지도 대신 안내문을 보여요. */
+/* 수첩의 이동 버튼: 예정 출발지 → 예정 도착지.
+   - from이 있으면 행사가 아닌 장소(숙소)에서 출발해요: 3일차 첫 이동 ‘리프 푸난 → 선택한 아침 식당’.
+   - via는 실제 걷는 길에 꼭 들어가야 하는 경유지예요(주빌리 브리지).
+   - 공항 안 이동은 지도 대신 안내문을, 선착장을 아직 안 골랐으면 ‘먼저 고르기’를 보여요. */
+function legEnds(l) {
+  const to = EV[l.destination], from = l.from ? null : EV[l.origin];
+  return { from, to, fromTitle: l.from ? place(l.from).title : eventView(from).title, toTitle: eventView(to).title,
+    a: l.from ? place(l.from).map : mapPoint(from.place), b: mapPoint(to.place) };
+}
 function legRoute(l) {
-  const from = EV[l.origin], to = EV[l.destination], mode = KIND[l.kind][2];
-  if (!mode || l.skipMap) return { steps: [], url: "", from, to };
+  const ends = legEnds(l), mode = KIND[l.kind][2];
+  if (["flight", "board", "meet"].includes(l.kind) || l.skipMap) return { steps: [], url: "", ...ends };
   if (l.segments) {
     const steps = l.segments.map(([a, b, m, label]) => ({ label, mode: m, url: dirUrl(mapPoint(a), mapPoint(b), m) }));
-    return { steps, url: "", from, to };
+    return { steps, url: "", ...ends };
   }
-  const a = mapPoint(from.place), b = mapPoint(to.place);
-  if (!a || !b || a === b) return { steps: [], url: "", from, to, same: a === b };
-  return { steps: [], url: dirUrl(a, b, mode), from, to };
+  if (!ends.a || !ends.b) return { steps: [], url: "", ...ends, needPick: true };
+  if (ends.a === ends.b) return { steps: [], url: "", ...ends, same: true };
+  const via = (l.via || []).map(mapPoint);
+  let steps = [];
+  if (via.length) { // 경유지가 있으면 구간마다 따로 길찾기도 열어요
+    const vt = l.via.map(v => place(v).title), pts = [ends.a, ...via, ends.b];
+    const names = [ends.fromTitle, ...vt, vt.reduce((t, x) => t.replace(x + " · ", ""), ends.toTitle)];
+    steps = pts.slice(0, -1).map((pt, i) => ({ label: names[i] + " → " + names[i + 1], mode, url: dirUrl(pt, pts[i + 1], mode) }));
+  }
+  return { steps, url: dirUrl(ends.a, ends.b, mode, via), ...ends };
 }
 /* 홈의 길찾기: 현재 위치 → 다음 목적지(출발지를 비우면 구글 지도가 현재 위치에서 시작해요) */
 function nextRoute(e) {
   const p = place(resolve(e.place).id);
-  if (p.noMap || !p.map) return null;
+  if (p.noMap || p.noRoute || !p.map) return null;
   const l = LEGS.find(x => x.destination === e.id);
   let mode = l ? KIND[l.kind][2] : "";
   if (l && l.segments && mapPoint(l.segments[0][1]) === p.map) mode = l.segments[0][2];
@@ -189,7 +216,7 @@ function searchPlaces(query) {
 /* 목록 분류(작동 시안과 같은 기준): 1 관광·탈것 · 2 식당 · 3 쇼핑·편의 */
 function categoryOf(id) {
   const c = place(id).category;
-  if (["쇼핑", "환승·쇼핑", "쇼핑 도감", "편의 안내", "실내 쉼터"].includes(c)) return 3;
+  if (/쇼핑|편의|쉼터/.test(c)) return 3;
   if (/식당|간식|음료|저녁|야식|점심|조식|디저트|음식/.test(c)) return 2;
   return 1;
 }

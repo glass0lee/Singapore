@@ -20,17 +20,40 @@ stop_ids = [s["id"] for d in plan for s in d["stops"]]
 if len(stop_ids) != len(set(stop_ids)): errors.append("행사 ID가 겹쳐요")
 card_ids = {c["id"] for c in cards}
 known = set(places["places"]) | card_ids | set(places["choices"])
+ZONES = ("Asia/Seoul", "Asia/Singapore")
 for d in plan:
     ids = {s["id"] for s in d["stops"]}
     for s in d["stops"]:
         if s["place"] not in known: errors.append(f"{s['id']}: 모르는 장소 {s['place']}")
         if s["id"] not in copy: errors.append(f"{s['id']}: 문구가 없어요")
-        if s["zone"] not in ("Asia/Seoul", "Asia/Singapore"): errors.append(f"{s['id']}: 시간대 {s['zone']}")
+        if s.get("type") == "flights":
+            for r in s["rows"]:
+                for ph in ("dep", "arr"):
+                    if r[ph]["zone"] not in ZONES: errors.append(f"{s['id']} {r['flight']}: 시간대 {r[ph]['zone']}")
+        else:
+            if s["zone"] not in ZONES: errors.append(f"{s['id']}: 시간대 {s['zone']}")
+            if not s["time"] and not s.get("when"): errors.append(f"{s['id']}: 시각이 없으면 when(순서 안내)이 있어야 해요")
     for l in d["legs"]:
-        if l["origin"] not in ids or l["destination"] not in ids: errors.append(f"이동 {l['origin']}→{l['destination']}: 같은 날 행사가 아니에요")
+        if l["destination"] not in ids or (l.get("origin") and l["origin"] not in ids): errors.append(f"이동 {l.get('origin') or l.get('from')}→{l['destination']}: 같은 날 행사가 아니에요")
+        if not l.get("origin") and l.get("from") not in known: errors.append(f"이동 출발 장소 {l.get('from')}를 몰라요")
         for seg in l.get("segments", []):
             for p in seg[:2]:
                 if p not in known: errors.append(f"이동 단계의 장소 {p}를 몰라요")
+        for v in l.get("via", []):
+            if v not in known: errors.append(f"경유지 {v}를 몰라요")
+for key, c in places["choices"].items():
+    for o in c.get("options", []) + list(c.get("map", {}).values()) + [c["fallback"]]:
+        if o not in known: errors.append(f"{key}: 후보 {o}를 몰라요")
+        if o != c["fallback"] and o not in copy["choice"]: errors.append(f"{key}: 후보 {o}의 문구가 없어요")
+for sid, o in places["optional"].items():
+    if sid not in stop_ids: errors.append(f"optional {sid}: 없는 행사예요")
+    for x in o.get("places", []):
+        if (x[0] if isinstance(x, list) else x) not in known: errors.append(f"optional {sid}: 장소 {x}를 몰라요")
+research = J("research.json")
+for rid, n in research["notes"].items():
+    if rid not in known: errors.append(f"조사표 ID {rid}에 해당하는 장소가 없어요")
+    for num in n["reviews"] + n["official"]:
+        if num not in research["sources"] or not research["sources"][num]["url"].startswith("http"): errors.append(f"조사표 {rid}: 출처 {num}의 주소가 없어요")
 fam_ids = {r["id"] for r in fam}
 for pid, p in places["places"].items():
     for c in p.get("cover", []):
@@ -58,7 +81,7 @@ data = {
     "cards": [{k: v for k, v in c.items() if k != "sourceFiles"} for c in cards],
     "fam": [{k: r[k] for k in ("id", "targets", "caption", "width", "height", "attribution") if k in r} for r in fam],
     "web": {k: {**web[k], "file": f"photos/web/{k}.webp"} for k in WEB_OK},
-    "copy": copy, "food": food, "art": art, **places,
+    "copy": copy, "food": food, "fieldNotes": J("field-notes.json"), "research": research["notes"], "sources": research["sources"], "art": art, **places,
 }
 out = "/* tools/build-data.py가 만든 파일이에요. 직접 고치지 말고 data/*.json을 고친 뒤 다시 만드세요. */\nwindow.SG=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n"
 (root / "js" / "data.js").write_text(out, encoding="utf-8")

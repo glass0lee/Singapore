@@ -20,15 +20,25 @@
   }
   const DOW = ["일", "월", "화", "수", "목", "금", "토"];
 
-  /* plan(날짜별 stops) → 시각 순 행사 목록. copy의 restUntil이 있으면 휴식 종료 시각도 붙여요. */
+  /* plan(날짜별 stops) → 시각 순 ‘앵커’ 목록.
+     - 항공 카드(type: flights)는 팀별 출발·도착 네 시각이 각각 앵커가 돼요(한국 공항은 서울, 창이는 싱가포르 시각).
+     - 시각이 정해지지 않은 경유지(time이 빈 값)는 앵커가 아니에요. 화면에서는 앞뒤 일정 사이에 순서대로 보여요.
+     - copy의 restUntil이 있으면 휴식 종료 시각도 붙여요. */
   function timeline(plan, copy) {
     const out = [];
     plan.forEach((day, di) => day.stops.forEach((s, si) => {
+      if (s.type === "flights") {
+        s.rows.forEach((r, ri) => ["dep", "arr"].forEach(phase => { const p = r[phase];
+          out.push({ id: s.id, sub: r.key + ":" + phase, flights: true, row: ri, phase, team: r.team, flight: r.flight, port: p.port, place: s.place, name: s.name, note: "",
+            date: p.date, time: p.time, zone: p.zone, day: di, index: si, at: instant(p.date, p.time, p.zone), restEnd: null, restUntil: "" }); }));
+        return;
+      }
+      if (!s.time) return;
       const at = instant(s.date, s.time, s.zone), c = (copy && copy[s.id]) || {};
-      out.push({ id: s.id, place: s.place, name: s.name, note: s.note || "", date: s.date, time: s.time, zone: s.zone, day: di, index: si, at,
+      out.push({ id: s.id, sub: "", place: s.place, name: s.name, note: s.note || "", date: s.date, time: s.time, zone: s.zone, day: di, index: si, at,
         restEnd: c.restUntil ? instant(s.date, c.restUntil, s.zone) : null, restUntil: c.restUntil || "" });
     }));
-    return out.sort((a, b) => a.at - b.at || a.day - b.day || a.index - b.index);
+    return out.sort((a, b) => a.at - b.at || a.day - b.day || a.index - b.index || a.row - b.row);
   }
 
   /* 지금 화면에 보일 상태.
