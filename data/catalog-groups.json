@@ -1,0 +1,197 @@
+{
+  "_comment": "후속 02·03(2026-12-05): 장소·식당 탭의 날짜·시간대 묶음. whenPlanStops는 일정 행사 → 묶음, catalogIds는 일정에 없거나 고르지 않은 후보의 기본 자리예요. 실제 방문 여부·순서는 앱의 PLAN·resolve()가 정해요.",
+  "groupOrder": [
+    "d1am",
+    "d1pm",
+    "d2am",
+    "d2pm",
+    "d3am",
+    "d3pm",
+    "d4am",
+    "d4pm",
+    "ref"
+  ],
+  "groups": [
+    {
+      "key": "d1am",
+      "label": "2/26 금 · 오전",
+      "whenPlanStops": [
+        "d1-air"
+      ],
+      "catalogIds": []
+    },
+    {
+      "key": "d1pm",
+      "label": "2/26 금 · 오후·저녁",
+      "whenPlanStops": [
+        "d1-05",
+        "d1-06",
+        "d1-07",
+        "d1-08",
+        "d1-09"
+      ],
+      "catalogIds": [
+        "funan",
+        "jumbo",
+        "cruise",
+        "market",
+        "bak",
+        "oldHillStreetPolice",
+        "spaClarke"
+      ]
+    },
+    {
+      "key": "d2am",
+      "label": "2/27 토 · 오전·점심",
+      "whenPlanStops": [
+        "d2-01",
+        "d2-12",
+        "d2-02",
+        "d2-03",
+        "d2-04"
+      ],
+      "catalogIds": [
+        "yakun",
+        "merlion",
+        "mbsShoppes",
+        "marinamalls",
+        "library",
+        "fire",
+        "suntec",
+        "embu",
+        "waterfront",
+        "spaMarina"
+      ]
+    },
+    {
+      "key": "d2pm",
+      "label": "2/27 토 · 오후·저녁",
+      "whenPlanStops": [
+        "d2-05",
+        "d2-06",
+        "d2-07",
+        "d2-08",
+        "d2-09",
+        "d2-10",
+        "d2-11"
+      ],
+      "catalogIds": [
+        "gallery",
+        "domes",
+        "cloud",
+        "flower",
+        "jurassic",
+        "supertree",
+        "satay"
+      ]
+    },
+    {
+      "key": "d3am",
+      "label": "2/28 일 · 오전·점심",
+      "whenPlanStops": [
+        "d3-13",
+        "d3-14",
+        "d3-02",
+        "d3-03",
+        "d3-15"
+      ],
+      "catalogIds": [
+        "ananda",
+        "azmi",
+        "komala",
+        "bangalore",
+        "tekka",
+        "sri_srinivasa_perumal",
+        "sri_veeramakaliamman",
+        "tan_teng_niah",
+        "mustafa",
+        "mustafa_cafe",
+        "arab",
+        "zam",
+        "haji",
+        "yutopia",
+        "tarik",
+        "blanco",
+        "mustard",
+        "albert",
+        "bugis",
+        "dessert",
+        "yy_kafei"
+      ]
+    },
+    {
+      "key": "d3pm",
+      "label": "2/28 일 · 오후·저녁",
+      "whenPlanStops": [
+        "d3-06",
+        "d3-07",
+        "d3-08",
+        "d3-09",
+        "d3-10",
+        "d3-11",
+        "d3-12"
+      ],
+      "catalogIds": [
+        "vivo",
+        "express",
+        "siloso",
+        "trapizza",
+        "wings",
+        "skyhelix"
+      ]
+    },
+    {
+      "key": "d4am",
+      "label": "3/1 월 · 오전·점심",
+      "whenPlanStops": [
+        "d4-01",
+        "d4-02",
+        "d4-03"
+      ],
+      "catalogIds": [
+        "mandai",
+        "zoo",
+        "river",
+        "zooLunch",
+        "riverLunch"
+      ]
+    },
+    {
+      "key": "d4pm",
+      "label": "3/1 월 · 오후·저녁",
+      "whenPlanStops": [
+        "d4-04",
+        "d4-05",
+        "d4-06",
+        "d4-07",
+        "d4-air"
+      ],
+      "catalogIds": [
+        "jewel",
+        "spaJewel"
+      ]
+    },
+    {
+      "key": "ref",
+      "label": "날짜 미정·여행 참고",
+      "whenPlanStops": [],
+      "catalogIds": [
+        "gifts",
+        "hawker",
+        "drinks",
+        "snacks",
+        "massage",
+        "pets",
+        "lta",
+        "jacob_ballas",
+        "fairFunan",
+        "green",
+        "roof",
+        "farm",
+        "bakery",
+        "spaChijmes"
+      ]
+    }
+  ],
+  "notes": "catalogIds는 배포 목록에 있는 72개 ID의 기본 배치입니다. 확정·선택 판정 및 방문 순서는 현재 사용자 PLAN의 resolve 결과를 우선 적용합니다. 단순 지도 참고 핀은 확정 방문 근거가 아닙니다. searchOnly는 기존 검색 노출만 유지합니다."
+}

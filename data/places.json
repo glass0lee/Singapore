@@ -118,8 +118,7 @@
       "map": "",
       "icon": "boat",
       "cover": [
-        "b34-baynight",
-        "b44-merlion"
+        "b34-baynight"
       ],
       "aliases": [
         "리버크루즈",
@@ -139,12 +138,17 @@
       "map": "FairPrice Finest Clarke Quay Singapore",
       "icon": "place",
       "cover": [
-        "b40-market"
+        "fp-fairprice-sign"
       ],
       "aliases": [
         "페어프라이스",
         "마트",
         "FairPrice"
+      ],
+      "famCover": "fp-fairprice-sign",
+      "albums": [
+        "id=fp-fairprice-sign",
+        "id=b40-fresh"
       ]
     },
     "bak": {
@@ -163,13 +167,21 @@
       "map": "Ya Kun Kaya Toast Funan Singapore",
       "icon": "meal",
       "cover": [
-        "b46-kayatoast",
-        "b22-yakunstore"
+        "fp-yakun-toast",
+        "fp-yakun-sign"
       ],
       "aliases": [
         "야쿤",
         "카야토스트",
         "Ya Kun"
+      ],
+      "famCover": "fp-yakun-toast",
+      "albums": [
+        "id=fp-yakun-toast",
+        "id=fp-yakun-breakfast",
+        "id=fp-yakun-sign",
+        "id=fp-kaya",
+        "id=b21-kopi"
       ]
     },
     "waterfront": {
@@ -185,7 +197,7 @@
       "adult": "주빌리 브리지를 건너 에스플러네이드 앞 수변을 걸으며 마리나 베이 샌즈를 바라봐요.",
       "child": "물 건너 높은 건물 위에 배가 보여요!",
       "albums": [
-        "id=b31-mbs",
+        "id=fp-merlion-bay",
         "id=b36-esplanade"
       ],
       "aliases": [
@@ -282,6 +294,10 @@
         "온실",
         "가든스 바이 더 베이",
         "Gardens by the Bay"
+      ],
+      "albums": [
+        "id=b35-conservatory",
+        "id=web:flower"
       ]
     },
     "cloud": {
@@ -319,7 +335,7 @@
       "map": "Supertree Grove Singapore",
       "icon": "park",
       "cover": [
-        "b35-supertreenight",
+        "fp-supertree-show",
         "b35-supertreeday"
       ],
       "aliases": [
@@ -327,6 +343,11 @@
         "가든 랩소디",
         "Supertree",
         "Garden Rhapsody"
+      ],
+      "famCover": "fp-supertree-show",
+      "albums": [
+        "id=fp-supertree-show",
+        "id=b35-supertreeday"
       ]
     },
     "satay": {
@@ -381,7 +402,7 @@
       "map": "Sultan Mosque 3 Muscat Street Singapore",
       "icon": "walk",
       "cover": [
-        "b48-lantern",
+        "px-arab-street-lamps",
         "b48-carpet"
       ],
       "aliases": [
@@ -392,18 +413,31 @@
         "Arab Street",
         "캄퐁글람"
       ],
-      "ramadan": true
+      "ramadan": true,
+      "famCover": "fp-arab-mosque-day",
+      "albums": [
+        "id=fp-arab-mosque-day",
+        "id=fp-arab-mosque-dusk",
+        "id=px-arab-street-lamps",
+        "id=b48-carpet"
+      ]
     },
     "haji": {
       "map": "Haji Lane Singapore",
       "icon": "walk",
       "cover": [
         "b48-haji",
-        "b48-hajishade"
+        "fp-haji-shophouses"
       ],
       "aliases": [
         "하지레인",
         "Haji Lane"
+      ],
+      "famCover": "fp-haji-shophouses",
+      "albums": [
+        "id=fp-haji-shophouses",
+        "id=fp-haji-colour",
+        "id=b48-haji"
       ]
     },
     "tarik": {
@@ -454,14 +488,20 @@
       "map": "Blanco Court Prawn Mee, 243 Beach Road, Singapore",
       "icon": "meal",
       "cover": [
-        "b49-blanco"
+        "fp-blanco-prawn-mee"
       ],
       "aliases": [
         "블랑코",
         "새우국수",
         "Blanco Court Prawn Mee"
       ],
-      "address": "243 Beach Road #01-01"
+      "address": "243 Beach Road #01-01",
+      "famCover": "fp-blanco-prawn-mee",
+      "albums": [
+        "id=fp-blanco-prawn-mee",
+        "id=fp-blanco-front",
+        "id=fp-blanco-order"
+      ]
     },
     "zam": {
       "address": "697–699 North Bridge Road, Singapore 198675",
@@ -494,7 +534,7 @@
       "map": "Central Public Library, 100 Victoria Street, Singapore",
       "icon": "place",
       "cover": [
-        "b29-librarytree"
+        "fp-library-marine"
       ],
       "aliases": [
         "도서관",
@@ -508,7 +548,13 @@
       "title": "중앙공공도서관 · 해양 어린이 도서관",
       "english": "Central Public Library · Children’s Biodiversity Library (Basement 1)",
       "address": "100 Victoria Street, National Library Building, Basement 1",
-      "famCover": "fp-library-marine"
+      "famCover": "fp-library-marine",
+      "albums": [
+        "id=fp-library-marine",
+        "id=fp-library-coral",
+        "id=px-library-alcove",
+        "id=px-library-building"
+      ]
     },
     "vivo": {
       "address": "1 HarbourFront Walk, Singapore 098585",
@@ -576,13 +622,18 @@
       "map": "Trapizza Sentosa Singapore",
       "icon": "meal",
       "cover": [
-        "b60-trapizzafront",
-        "b60-trapizza"
+        "fp-trapizza-front",
+        "fp-trapizza-pizza"
       ],
       "aliases": [
         "트라피자",
         "피자",
         "Trapizza"
+      ],
+      "famCover": "fp-trapizza-front",
+      "albums": [
+        "id=fp-trapizza-front",
+        "id=fp-trapizza-pizza"
       ]
     },
     "wings": {
@@ -590,13 +641,19 @@
       "map": "Wings of Time Fireworks Symphony Singapore",
       "icon": "place",
       "cover": [
-        "b59-wings",
+        "fp-wings-lasers",
         "b59-firework"
       ],
       "aliases": [
         "윙즈 오브 타임",
         "Wings of Time",
         "불꽃"
+      ],
+      "famCover": "fp-wings-lasers",
+      "albums": [
+        "id=fp-wings-lasers",
+        "id=fp-wings-bird",
+        "id=b59-firework"
       ]
     },
     "mandai": {
@@ -631,8 +688,7 @@
       "map": "River Wonders 80 Mandai Lake Road Singapore",
       "icon": "park",
       "cover": [
-        "b61-panda",
-        "b65-pandarest"
+        "b61-panda"
       ],
       "aliases": [
         "리버 원더스",
@@ -723,7 +779,7 @@
     "snacks": {
       "icon": "meal",
       "cover": [
-        "b38-bakery"
+        "fp-bakery-croissants"
       ],
       "aliases": [
         "빵",
@@ -736,7 +792,7 @@
     "gifts": {
       "icon": "place",
       "cover": [
-        "b24-kaya",
+        "fp-kaya",
         "b09-mug"
       ],
       "aliases": [
@@ -746,6 +802,18 @@
         "바샤",
         "Bacha",
         "기념품"
+      ],
+      "famCover": "fp-kaya",
+      "albums": [
+        "id=fp-kaya",
+        "id=fp-twg",
+        "id=fp-owl",
+        "id=fp-chilli-crab-sauce",
+        "id=fp-irvins",
+        "id=fp-bengawan-display",
+        "id=b24-bacha",
+        "id=b09-mug",
+        "id=b10-candy"
       ]
     },
     "massage": {
@@ -764,10 +832,12 @@
       "map": "Merlion Park, Singapore",
       "icon": "place",
       "cover": [
-        "b44-merlion"
+        "fp-merlion-photo-pose"
       ],
       "albums": [
-        "id=b44-merlion"
+        "id=fp-merlion-photo-pose",
+        "id=fp-merlion-bay",
+        "id=fp-merlion-night"
       ],
       "category": "가족사진",
       "adult": "머라이언 앞에서 온 가족이 사진을 찍어요.",
@@ -776,7 +846,8 @@
         "머라이언",
         "Merlion",
         "가족사진"
-      ]
+      ],
+      "famCover": "fp-merlion-photo-pose"
     },
     "jubilee": {
       "title": "주빌리 브리지",
@@ -860,12 +931,17 @@
       "map": "Mustafa Cafe, Syed Alwi Road, Singapore",
       "icon": "meal",
       "category": "참고 식당",
-      "adult": "무스타파 센터 인근에 있는 별도 카페·간이 식당이에요.",
-      "child": "",
+      "adult": "무스타파 센터 근처에서 쇼핑 전후 음료를 마실 수 있는 카페예요.",
+      "child": "무스타파 센터 근처에서 쇼핑 전후 음료를 마실 수 있는 카페예요.",
       "aliases": [
         "무스타파 카페",
         "Mustafa Cafe"
-      ]
+      ],
+      "photoLink": [
+        "카페 현장 사진 보기",
+        "https://www.tripadvisor.com/LocationPhotoDirectLink-g294265-d14130089-i401509538-Mustafa_Cafe-Singapore.html"
+      ],
+      "noPhoto": true
     },
     "mustard": {
       "title": "머스타드",
@@ -911,6 +987,12 @@
         "LTA",
         "모빌리티 갤러리",
         "육상교통청"
+      ],
+      "famCover": "u02-lta-bus",
+      "albums": [
+        "id=u02-lta-bus",
+        "id=u02-lta-rail",
+        "id=u02-lta-transport-planner"
       ]
     },
     "jacob_ballas": {
@@ -1021,7 +1103,11 @@
       "adult": "마리나 베이 샌즈 쇼핑몰 ‘더 숍스’예요. 매장마다 여는 시각이 달라요.",
       "child": "쇼핑몰 안에서 물길을 찾아볼까요?",
       "cover": [],
-      "albums": [],
+      "albums": [
+        "id=u02-shoppes-interior",
+        "id=u02-shoppes-sampan",
+        "id=u02-mbs-complex-view"
+      ],
       "aliases": [
         "더 숍스",
         "더숍스",
@@ -1029,7 +1115,8 @@
         "마리나 베이 샌즈 쇼핑몰",
         "MBS 쇼핑몰",
         "Marina Bay Sands"
-      ]
+      ],
+      "famCover": "u02-shoppes-interior"
     },
     "oldHillStreetPolice": {
       "title": "무지개 경찰서 · 옛 힐 스트리트 경찰서",

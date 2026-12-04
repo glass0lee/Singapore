@@ -1,5 +1,5 @@
 {
-  "_comment": "2026-12-05 업로드 사진 50장(가족이 앱 게시 권한 확인, 촬영자·라이선스 추정 금지)과 공개 자료 사진. 13번(코피 주문표 참고)·34번(휴장 중인 트리하우스 미끄럼틀)은 보관만 하고 화면에 내지 않아요. 원본 드라이브 주소는 넣지 않아요.",
+  "_comment": "2026-12-05 업로드 사진 50장(가족이 앱 게시 권한 확인, 촬영자·라이선스 추정 금지)과 공개 자료 사진. 13번(코피 주문표 참고)·34번(휴장 중인 트리하우스 미끄럼틀)은 보관만 하고 화면에 내지 않아요. 원본 드라이브 주소는 넣지 않아요. 2026-12-05 후속 02: 더 숍스·LTA 사용자 제공 사진 6장(photos/updates-02, 출처 ‘사용자 제공 자료’).",
   "photos": [
     {
       "id": "fp-owl",
@@ -53,12 +53,11 @@
       "no": 4,
       "file": "photos/family/bengawan-shop.webp",
       "targets": [
-        "stop:gifts",
         "stop:jewel"
       ],
       "caption": "벵가완 솔로 매장 간판이에요.",
       "role": "보조",
-      "note": "공항 지점으로 특정하지 않음",
+      "note": "공항 지점으로 특정하지 않음 · 선물 도감에서는 빼고 주얼 창이 매장 찾기에만 써요(후속 02·03).",
       "width": 1000,
       "height": 1000,
       "origin": "upload",
@@ -211,7 +210,7 @@
         "stop:funan",
         "stop:market"
       ],
-      "caption": "페어프라이스 파이니스트 간판이에요.",
+      "caption": "페어프라이스 파이니스트 간판 예시예요.",
       "role": "브랜드 참고",
       "note": "브랜드 간판만 식별. 푸난점과 클락키점 지도 핀을 분리하고 어느 한 지점 실사진이라고 쓰지 않음.",
       "width": 1042,
@@ -430,11 +429,12 @@
       "file": "photos/family/merlion-bay.webp",
       "targets": [
         "stop:merlion",
-        "stop:waterfront"
+        "stop:waterfront",
+        "stop:cruise"
       ],
       "caption": "머라이언 너머로 마리나 베이 샌즈가 보여요.",
       "role": "작은 보조",
-      "note": "",
+      "note": "머라이언 쪽에서 본 마리나베이 전경. 크루즈 공통 사진에서는 강변 경관 예시로만 써요(배 탑승 위치 아님).",
       "width": 400,
       "height": 267,
       "origin": "upload",
@@ -815,25 +815,6 @@
       }
     },
     {
-      "id": "px-haji-lane-street",
-      "file": "photos/extra/haji-lane-street.webp",
-      "targets": [
-        "stop:haji"
-      ],
-      "caption": "하지 레인 거리 풍경 · 2018년 촬영",
-      "width": 1800,
-      "height": 1013,
-      "sha256": "332016e94093b066e77341bce469d2367700b9d37418be22cdf8e311c8b653b7",
-      "attribution": {
-        "page": "https://commons.wikimedia.org/wiki/File:Haji_Lane,_Arab_Street_Area,_Singapore_(44102902322).jpg",
-        "credit": "Fabio Achilli",
-        "license": "CC BY 2.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
-        "title": "Haji Lane, Arab Street Area, Singapore (44102902322).jpg",
-        "changes": "가로 또는 긴 변을 1800px 이내로 축소하고 WebP로 변환"
-      }
-    },
-    {
       "id": "px-arab-street-lamps",
       "file": "photos/extra/arab-street-lamps.webp",
       "targets": [
@@ -966,6 +947,102 @@
         "title": "Wikimania 2023-Singapore today-Little India-02574.jpg",
         "changes": "원본 비율 유지 · 긴 변 1,600픽셀 축소 · WebP 변환 · 변환본도 CC BY-SA 4.0 · 2023-08-20 촬영"
       }
+    },
+    {
+      "id": "u02-shoppes-interior",
+      "file": "photos/updates-02/shoppes-interior.webp",
+      "targets": [
+        "stop:mbsShoppes"
+      ],
+      "caption": "유리 지붕 아래로 수로와 여러 층의 매장이 보이는 더 숍스 내부예요.",
+      "role": "대표",
+      "width": 1025,
+      "height": 767,
+      "origin": "provided",
+      "sourceLabel": "사용자 제공 자료",
+      "sourceFilename": "마리나베이.webp",
+      "sha256": "021317e4c8d0928f337973476cdbf5050c4590de4b087855657c4648c1cececc",
+      "note": "후속 02 사용자 제공 자료(원본 WebP 그대로)."
+    },
+    {
+      "id": "u02-shoppes-sampan",
+      "file": "photos/updates-02/shoppes-sampan.webp",
+      "targets": [
+        "stop:mbsShoppes"
+      ],
+      "caption": "쇼핑몰 안의 푸른 수로를 따라 삼판 보트가 지나가요.",
+      "role": "상세",
+      "width": 1031,
+      "height": 770,
+      "origin": "provided",
+      "sourceLabel": "사용자 제공 자료",
+      "sourceFilename": "마리나베이2.webp",
+      "sha256": "732d8bfc67bfc20b3a0336455ba19e3b645dc984291ea4d656d98398b403a880",
+      "note": "후속 02 사용자 제공 자료(원본 WebP 그대로). 볼거리 사진이에요. 보트 탑승·요금은 일정에 넣지 않아요."
+    },
+    {
+      "id": "u02-mbs-complex-view",
+      "file": "photos/updates-02/mbs-complex-view.webp",
+      "targets": [
+        "stop:mbsShoppes"
+      ],
+      "caption": "단지 외관 참고 이미지 · 물 건너에서 바라본 마리나 베이 샌즈 단지의 모습을 표현한 참고 이미지예요.",
+      "role": "단지 외관 참고",
+      "width": 960,
+      "height": 538,
+      "origin": "provided",
+      "sourceLabel": "사용자 제공 자료 · 이미지 내 Pngtree 표기",
+      "sourceFilename": "75a8a4e544816.webp",
+      "sha256": "5e2c01077a7483d3877412fa11990e8ab091ee88252830edccfd6a5314fafa20",
+      "note": "후속 02 사용자 제공 자료(원본 WebP 그대로). 원본의 Pngtree 표기를 그대로 둬요. 쇼핑몰 출입구·보행 경로 판별용으로 쓰지 않아요."
+    },
+    {
+      "id": "u02-lta-bus",
+      "file": "photos/updates-02/lta-bus.webp",
+      "targets": [
+        "stop:lta"
+      ],
+      "caption": "초록색 버스 전시와 전기 구동 방식을 소개하는 화면이에요.",
+      "role": "대표",
+      "width": 1008,
+      "height": 756,
+      "origin": "provided",
+      "sourceLabel": "사용자 제공 자료",
+      "sourceFilename": "lta.webp",
+      "sha256": "6e4aa16c5f3cf7d4d690131278bd6e2480a345380b389e9e62656284d76470e2",
+      "note": "후속 02 사용자 제공 자료(원본 WebP 그대로)."
+    },
+    {
+      "id": "u02-lta-rail",
+      "file": "photos/updates-02/lta-rail.webp",
+      "targets": [
+        "stop:lta"
+      ],
+      "caption": "지붕 아래에 전시된 흰색 철도 차량이에요.",
+      "role": "상세",
+      "width": 1008,
+      "height": 756,
+      "origin": "provided",
+      "sourceLabel": "사용자 제공 자료",
+      "sourceFilename": "lta2.webp",
+      "sha256": "005e9d5c83b0880875d561b7c6a38f4d3cd564bea6b43c0531cd385bfb37f06d",
+      "note": "후속 02 사용자 제공 자료(원본 WebP 그대로)."
+    },
+    {
+      "id": "u02-lta-transport-planner",
+      "file": "photos/updates-02/lta-transport-planner.webp",
+      "targets": [
+        "stop:lta"
+      ],
+      "caption": "도시 지도를 손으로 눌러 교통망을 설계하는 ‘Transport Planner’ 체험 화면이에요.",
+      "role": "상세",
+      "width": 1008,
+      "height": 756,
+      "origin": "provided",
+      "sourceLabel": "사용자 제공 자료",
+      "sourceFilename": "lta3.webp",
+      "sha256": "16d3753d8494e3a249eb5a6c7a7bb57b51559eb95557bab6b336f117714868d9",
+      "note": "후속 02 사용자 제공 자료(원본 WebP 그대로)."
     }
   ]
 }

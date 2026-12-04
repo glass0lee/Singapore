@@ -66,6 +66,19 @@ for r in fam:
     if not (root / (r.get("file") or f"photos/book/{r['id']}.webp")).exists(): errors.append(f"사진 {r['id']}: 파일이 없어요")
 for pid, p in places["places"].items():
     if p.get("famCover") and p["famCover"] not in fam_ids: errors.append(f"{pid}: 대표 사진 {p['famCover']}가 없어요")
+    for t in p.get("albums", []):  # 앨범 순서: "id=사진ID"(그 순서대로 먼저) 또는 "id=web:웹사진키", "stop:장소ID"
+        if t.startswith("id=web:"):
+            if t[7:] not in WEB_OK: errors.append(f"{pid}: 앨범의 웹 사진 {t[7:]}가 없어요")
+        elif t.startswith("id=") and t[3:] not in fam_ids: errors.append(f"{pid}: 앨범 사진 {t[3:]}가 없어요")
+catalog = J("catalog-groups.json")
+for g in catalog["groups"]:
+    for sid in g["whenPlanStops"]:
+        if sid not in stop_ids: errors.append(f"목록 묶음 {g['key']}: 없는 행사 {sid}")
+    for cid in g["catalogIds"]:
+        if cid not in known: errors.append(f"목록 묶음 {g['key']}: 모르는 장소 {cid}")
+grouped = [s for g in catalog["groups"] for s in g["whenPlanStops"]]
+for sid in stop_ids:
+    if sid not in grouped: errors.append(f"목록 묶음: 행사 {sid}의 날짜·시간대가 없어요")
 phr, air = J("phrasebook.json"), J("inflight.json")
 air_ids = {c["id"] for c in air["cards"]}
 for cat in phr["categories"]:
@@ -91,6 +104,14 @@ for w in WEB_OK:
 if errors:
     print("\n".join(errors)); sys.exit(1)
 
+def web_size(k):  # 크게 보기에서 웹 사진도 가족 사진처럼 넘겨 보도록 WebP 머리글에서 실제 크기를 읽어요(추가 설치 없이)
+    b = (root / "photos" / "web" / f"{k}.webp").read_bytes()[:30]
+    kind = b[12:16]
+    if kind == b"VP8X": return {"width": 1 + int.from_bytes(b[24:27], "little"), "height": 1 + int.from_bytes(b[27:30], "little")}
+    if kind == b"VP8 ": return {"width": int.from_bytes(b[26:28], "little") & 0x3FFF, "height": int.from_bytes(b[28:30], "little") & 0x3FFF}
+    if kind == b"VP8L": v = int.from_bytes(b[21:25], "little"); return {"width": (v & 0x3FFF) + 1, "height": ((v >> 14) & 0x3FFF) + 1}
+    return {}
+
 art = {}
 for kind in ("places", "coloring", "menu"):
     art[kind] = {p.stem: p.read_text(encoding="utf-8") for p in sorted((root / "art" / kind).glob("*.svg"))}
@@ -99,8 +120,8 @@ data = {
     "trip": "singapore-family-2027-02-26",
     "plan": plan,
     "cards": [{k: v for k, v in c.items() if k != "sourceFiles"} for c in cards],
-    "fam": [{k: r[k] for k in ("id", "targets", "caption", "width", "height", "attribution", "file", "origin", "small", "hide", "no") if k in r} for r in fam],
-    "web": {k: {**web[k], "file": f"photos/web/{k}.webp"} for k in WEB_OK},
+    "fam": [{k: r[k] for k in ("id", "targets", "caption", "width", "height", "attribution", "file", "origin", "sourceLabel", "small", "hide", "no") if k in r} for r in fam],
+    "web": {k: {**web[k], "file": f"photos/web/{k}.webp", **web_size(k)} for k in WEB_OK}, "catalog": catalog,
     "copy": copy, "food": food, "fieldNotes": J("field-notes.json"), "research": research["notes"], "sources": research["sources"], "art": art, **places,
     "phr": phr, "air": air, "stories": stories, "massage": J("massage-prices.json"), "guide": J("guide.json"), "route": route, "li": J("little-india.json"), "mustafaShop": J("mustafa-shopping.json"),
 }

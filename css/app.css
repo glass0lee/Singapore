@@ -248,18 +248,11 @@ button.stop[data-journal-sticker="toast"] {--sg-journal-art:url("data:image/svg+
 button.stop[data-journal-sticker="waterfall"] {--sg-journal-art:url("data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%2066%22%20fill%3D%22none%22%20stroke%3D%22%2316385E%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M8%2024q39-31%2082%200-32%207-82%200z%22%20fill%3D%22%2371C7B8%22%20%2F%3E%3Cpath%20d%3D%22M24%2022q26-10%2051%200-25%206-51%200z%22%20fill%3D%22%239BD7EC%22%20%2F%3E%3Cpath%20d%3D%22M35%2023q7%2013%204%2027-1%204-6%208h34q-10-10-8-23l4-12q-13%203-28%200z%22%20fill%3D%22%239BD7EC%22%20%2F%3E%3Cpath%20d%3D%22M43%2028q5%2013%201%2024m9-24q-2%2014%201%2021%22%20fill%3D%22none%22%20stroke%3D%22%23FFF6DF%22%20stroke-width%3D%222.5%22%2F%3E%3Cpath%20d%3D%22M27%2058q6-5%2012-2%206-7%2012-1%206-6%2012%201%206-3%2012%202-21%206-48%200z%22%20fill%3D%22%23FFF6DF%22%20%2F%3E%3Cpath%20d%3D%22m19%2021%207-5m15-1%205-3m21%205%206%202%22%20fill%3D%22none%22%20%2F%3E%3C%2Fsvg%3E")}
 img[src$="/b19-hokkien.webp"],
 img[src$="/b19-yong.webp"],
-img[src$="/b20-hawkerroom.webp"],
-img[src$="/b22-yakunstore.webp"],
 img[src$="/b23-teh.webp"],
 img[src$="/b23-milo.webp"],
-img[src$="/b24-twg.webp"],
-img[src$="/b24-bengawan.webp"],
 img[src$="/b35-supertreeday.webp"],
-img[src$="/b38-bakery.webp"],
-img[src$="/b48-lantern.webp"],
 img[src$="/b48-carpet.webp"],
-img[src$="/b59-silososun.webp"],
-img[src$="/b65-pandarest.webp"] {filter:contrast(1.10) saturate(1.06)}
+img[src$="/b59-silososun.webp"] {filter:contrast(1.10) saturate(1.06)}
 
 /* End Singapore journal photos + stickers v2 */
 
@@ -360,3 +353,15 @@ html.stack #dayMap{height:min(50vh,26rem)}
 .floors{width:100%;border-collapse:collapse;margin:.3rem 0}.floors th{width:3rem;text-align:left;vertical-align:top;padding:.45rem .3rem;color:var(--cobalt);font-size:1.05rem}
 .floors td{padding:.45rem .3rem;border-top:1px dashed var(--line)}.floors th{border-top:1px dashed var(--line)}.floors tr.key{background:var(--lemon-soft)}
 .asof{display:inline-block;background:#ffe9c7;color:#6b3f00;font-weight:800;font-size:.8rem;border-radius:6px;padding:.05rem .45rem;margin-right:.2rem}
+
+/* 후속 02·03: 장소·식당 목록을 날짜 → 시간대 → 방문 순서로 */
+.listgroup{margin:1.1rem 0 .4rem}.listgroup .cards+.lg-opt{margin-top:.8rem}
+.lg-day{font-size:1.18rem;margin:0;padding:.35rem .6rem;border-radius:8px;background:#274986;color:#faf6e6;letter-spacing:-.02em}
+.lg-half{font-size:1.02rem;margin:.55rem 0 .35rem;color:var(--cobalt)}
+.lg-opt{font-size:.92rem;margin:.6rem 0 .3rem;color:var(--muted);font-weight:750}
+.card em{display:block;font-style:normal;font-size:.82rem;line-height:1.35;margin-top:.15rem}
+.card .card-when{color:var(--navy);font-weight:750}.card .card-more{color:var(--muted)}
+/* 숙소 상세: 주소 바로 아래 ‘여기로 길찾기 | 푸난몰 안내 열기’ / ‘지도에서 보기 | 영문 이름·주소 복사’. 넓으면 한 줄, 큰 글씨에서는 알아서 줄바꿈 */
+.acts.hotel-acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+.acts.hotel-acts>*{width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere;padding-left:.5rem;padding-right:.5rem}
+.acts.photo-link{align-items:center}.acts.photo-link .hint{flex-basis:100%;margin:0}

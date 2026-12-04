@@ -17,8 +17,7 @@
       "20260707_231823.jpg"
     ],
     "imageIds": [
-      "b30-funan",
-      "b38-bakery"
+      "b30-funan"
     ]
   },
   {
@@ -59,11 +58,10 @@
       "20260707_232341.jpg"
     ],
     "imageIds": [
-      "b31-mbs",
+      "fp-merlion-bay",
       "b32-lotus",
       "b34-baynight",
-      "b36-esplanade",
-      "b44-merlion"
+      "b36-esplanade"
     ]
   },
   {
@@ -82,7 +80,7 @@
       "20260707_231903.jpg"
     ],
     "imageIds": [
-      "b40-market",
+      "fp-fairprice-sign",
       "b40-fresh"
     ]
   },
@@ -122,9 +120,9 @@
     ],
     "imageIds": [
       "b21-kopi",
-      "b22-yakunstore",
-      "b24-kaya",
-      "b46-kayatoast"
+      "fp-yakun-sign",
+      "fp-kaya",
+      "fp-yakun-toast"
     ]
   },
   {
@@ -204,8 +202,7 @@
       "20260707_231625.jpg"
     ],
     "imageIds": [
-      "b35-conservatory",
-      "b35-gardenindoor"
+      "b35-conservatory"
     ]
   },
   {
@@ -275,7 +272,7 @@
     ],
     "imageIds": [
       "b35-supertreeday",
-      "b35-supertreenight"
+      "fp-supertree-show"
     ]
   },
   {
@@ -333,7 +330,7 @@
     ],
     "imageIds": [
       "b23-tarikhouse",
-      "b48-lantern",
+      "px-arab-street-lamps",
       "b48-carpet",
       "b50-mural"
     ]
@@ -353,7 +350,7 @@
     ],
     "imageIds": [
       "b48-haji",
-      "b48-hajishade"
+      "fp-haji-shophouses"
     ]
   },
   {
@@ -441,8 +438,8 @@
       "20260707_232538.jpg"
     ],
     "imageIds": [
-      "b49-blanco",
-      "b49-blancosign"
+      "fp-blanco-prawn-mee",
+      "fp-blanco-front"
     ]
   },
   {
@@ -493,7 +490,7 @@
       "20260707_231344.jpg"
     ],
     "imageIds": [
-      "b29-librarytree"
+      "fp-library-marine"
     ]
   },
   {
@@ -565,8 +562,8 @@
       "20260707_232842.jpg"
     ],
     "imageIds": [
-      "b60-trapizza",
-      "b60-trapizzafront"
+      "fp-trapizza-pizza",
+      "fp-trapizza-front"
     ]
   },
   {
@@ -583,7 +580,7 @@
       "20260707_232804.jpg"
     ],
     "imageIds": [
-      "b59-wings",
+      "fp-wings-lasers",
       "b59-firework"
     ]
   },
@@ -645,8 +642,7 @@
     "imageIds": [
       "b61-panda",
       "b62-mandaimap",
-      "b65-manatee",
-      "b65-pandarest"
+      "b65-manatee"
     ]
   },
   {
@@ -664,9 +660,9 @@
       "20260707_231154.jpg"
     ],
     "imageIds": [
-      "b24-twg",
+      "fp-twg",
       "b24-bacha",
-      "b24-bengawan",
+      "fp-bengawan-shop",
       "b27-rain",
       "b27-rainlight"
     ]
@@ -692,7 +688,7 @@
       "b19-kway",
       "b19-yong",
       "b19-carrot",
-      "b20-hawkerroom"
+      "b53-tekkahall"
     ]
   },
   {
@@ -722,8 +718,8 @@
       "b23-teh",
       "b23-milo",
       "b23-chageecup",
-      "b23-heyteacup",
-      "b24-owl",
+      "fp-heytea-cup",
+      "fp-owl",
       "b41-chageesign"
     ]
   },
@@ -744,7 +740,7 @@
       "20260707_231823.jpg"
     ],
     "imageIds": [
-      "b38-bakery"
+      "fp-bakery-croissants"
     ]
   },
   {
@@ -771,14 +767,13 @@
     "imageIds": [
       "b09-mug",
       "b10-candy",
-      "b24-twg",
+      "fp-twg",
       "b24-bacha",
-      "b24-crabpaste",
-      "b24-kaya",
-      "b24-bengawan",
-      "b24-irvins",
-      "b24-owl",
-      "b40-market"
+      "fp-chilli-crab-sauce",
+      "fp-kaya",
+      "fp-bengawan-display",
+      "fp-irvins",
+      "fp-owl"
     ]
   },
   {

@@ -47,7 +47,7 @@ function place(id) {
   const c = CARD[id] || {}, m = D.places[id] || {};
   return { id, title: m.title || c.title || id, english: m.english || c.english || "", adult: c.adult || m.adult || "", child: c.child || m.child || "",
     category: c.category || m.category || "여행 일정", imageIds: c.imageIds || [], address: m.address || "", map: m.map || "", icon: m.icon || "place",
-    cover: m.cover || [], phone: m.phone || "", branch: m.branch || "", noMap: !!m.noMap, noRoute: !!m.noRoute, ramadan: !!m.ramadan, link: m.link || null, aliases: m.aliases || [], albums: [...new Set([...(m.albums || (CARD[id] ? ["stop:" + id] : [])), "stop:" + id])], searchOnly: !!m.searchOnly, hidden: !!m.hidden, isCard: !!CARD[id] || !!m.category };
+    cover: m.cover || [], phone: m.phone || "", branch: m.branch || "", noMap: !!m.noMap, noRoute: !!m.noRoute, ramadan: !!m.ramadan, link: m.link || null, photoLink: m.photoLink || null, noPhoto: !!m.noPhoto, aliases: m.aliases || [], albums: [...new Set([...(m.albums || (CARD[id] ? ["stop:" + id] : [])), "stop:" + id])], searchOnly: !!m.searchOnly, hidden: !!m.hidden, isCard: !!CARD[id] || !!m.category };
 }
 /* 고르는 자리(@dome·@park·@meal·@morning·@breakfast·@cruise)를 가족이 고른 장소로 바꿔요.
    - 기본값(default)이 있는 자리는 저장값이 없어도 그 장소를 써요(아침 식당 = 아난다 바반 95번 지점, 오전 선택 = 마리나 스퀘어 추천).
@@ -73,21 +73,27 @@ function eventView(e) {
 }
 function setChoice(stateKey, id) { state.choice = { ...state.choice, [stateKey]: id }; store.set("choice", state.choice); rebuildPlan(); }
 
-/* ───────── 책 사진 78장: 앱 파일(photos/book)에 들어 있어요. 가져오기 없이 새 휴대폰에서도 바로 보여요. ───────── */
+/* ───────── 책 사진(53장)·가족·공개 자료·사용자 제공 사진: 앱 파일(photos/…)에 들어 있어요. 가져오기 없이 새 휴대폰에서도 바로 보여요. ───────── */
 const FAM = Object.fromEntries(D.fam.map(r => [r.id, r]));
 const famUrl = id => (FAM[id] && FAM[id].file) || "photos/book/" + id + ".webp";
-/* targets: "stop:카드ID" 또는 "id=사진ID" */
+/* 웹 사진도 크게 보기에서 넘겨 볼 수 있게 ‘web:키’ 행으로 둬요. 앨범에는 "id=web:키"로 적은 곳에만 들어가요. */
+const WEB_ROWS = Object.entries(D.web).map(([k, w]) => ({ id: "web:" + k, file: w.file, caption: w.caption, width: w.width, height: w.height, targets: [], web: w }));
+WEB_ROWS.forEach(r => { FAM[r.id] = r; });
+/* targets: "stop:카드ID" 또는 "id=사진ID". "id=" 항목은 적은 순서대로 맨 앞에 오고(대표 → 두 번째 → …), 나머지는 연결표 순서예요. */
 function famRows(targets) {
-  const seen = new Set();
-  return D.fam.filter(r => !r.hide && (targets.includes("id=" + r.id) || r.targets.some(t => targets.includes(t))) && !seen.has(r.id) && seen.add(r.id));
+  const seen = new Set(), rank = id => { const k = targets.indexOf("id=" + id); return k < 0 ? targets.length : k; };
+  return [...D.fam, ...WEB_ROWS].filter(r => !r.hide && (targets.includes("id=" + r.id) || r.targets.some(t => targets.includes(t))) && !seen.has(r.id) && seen.add(r.id))
+    .map((r, i) => [rank(r.id), i, r]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]);
 }
+/* 상세의 사진 묶음: 지금 크게 보이는 대표를 맨 앞에 두고 앨범 순서대로. 대표를 누르면 대표부터, 작은 사진을 누르면 그 사진부터 열려요. */
+const photoKey = (p, c) => [...(c && c.fam ? ["id=" + c.fam] : []), ...p.albums].join(",");
 
 /* 대표 사진: ① 웹 사진(출발편=싱가포르항공, 도착·합류=창이공항 등) ② 책 사진 ③ 없으면 선 아이콘 */
 function cover(placeId) {
   const p = place(placeId), m = D.places[placeId] || {}, w = D.web[m.web || placeId];
   if (m.famCover && FAM[m.famCover]) return { src: famUrl(m.famCover), caption: FAM[m.famCover].caption, fam: m.famCover, tag: m.coverTag || "" };
   const id = (m.cover ? p.cover : p.imageIds)[0];
-  if (w && !(m.preferBook && id)) return { src: w.file, caption: w.caption, web: w };
+  if (w && !(m.preferBook && id)) return { src: w.file, caption: w.caption, web: w, fam: "web:" + (m.web || placeId) };
   if (id) return { src: famUrl(id), caption: FAM[id].caption, fam: id };
   return null;
 }
@@ -222,6 +228,7 @@ function searchPlaces(query) {
     if (best < 0 && q.length >= 2 && row.body.includes(q)) best = 3;
     if (best >= 0) hits.push([best, row.id]);
   }
+  searchPlaces.rank = Object.fromEntries(hits.map(h => [h[1], h[0]])); // 목록 묶음 안 정렬에 써요
   return hits.sort((a, b) => a[0] - b[0]).map(h => h[1]);
 }
 /* 목록 분류(작동 시안과 같은 기준): 1 관광·탈것 · 2 식당 · 3 쇼핑·편의 */

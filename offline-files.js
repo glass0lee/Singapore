@@ -1,6 +1,6 @@
 /* tools/build-precache.py가 만든 파일이에요. 직접 고치지 마세요. */
 self.PRECACHE = {
- "version": "sg1-ba242c52c8",
+ "version": "sg1-600c4979a1",
  "files": [
   {
    "path": "index.html",
@@ -14,8 +14,8 @@ self.PRECACHE = {
   },
   {
    "path": "css/app.css",
-   "size": 62496,
-   "sha256": "4bbe7eb8a11788cdc98d38ea8f54908f7d561da2486f1609071ab651eafabf00"
+   "size": 63415,
+   "sha256": "5ab4a27416390dd1020db41c6d89f261e3fa356ea7fac127e6e2e3904260505d"
   },
   {
    "path": "css/leaflet.css",
@@ -54,18 +54,18 @@ self.PRECACHE = {
   },
   {
    "path": "js/app.js",
-   "size": 294574,
-   "sha256": "e1f910798e47dddb23dabccde86a9421e2976f542be95f6cbb61290cd7fb547e"
+   "size": 298266,
+   "sha256": "1ccf8a309a2d9f7093aee3bd7bc004b49eb368a8c10fa97cab86be20b486e9d4"
   },
   {
    "path": "js/core.js",
-   "size": 16720,
-   "sha256": "38ca141518740e729c75384ecc2a9b06cce8cb605ac9abecdf4e16e033497c36"
+   "size": 17945,
+   "sha256": "84d046006c0dc79235338ce15c0f39f238cdb4b39c1c16248a27005988d51a28"
   },
   {
    "path": "js/data.js",
-   "size": 315562,
-   "sha256": "04e81e4f19393915916d16e76735de1de006590bdec8f7bb46441c1faa746b7f"
+   "size": 317576,
+   "sha256": "233809d89ce598ea3a9749c220d672fcb057aa0b704c0ac98544f0d2529cccb3"
   },
   {
    "path": "js/guide.js",
@@ -133,29 +133,14 @@ self.PRECACHE = {
    "sha256": "53ce0020c4499aa41bb01a00c624072c47ec85f71bfb36d8b176a95df3d83471"
   },
   {
-   "path": "photos/book/b20-hawkerroom.webp",
-   "size": 126292,
-   "sha256": "4d491fff178f7231e2db8de5de7eec7d54ee64e86fdfe6d852cff9989b9cacf2"
-  },
-  {
    "path": "photos/book/b21-kopi.webp",
    "size": 72478,
    "sha256": "ebcc86f4a99c98aab8f17e671292de1c39c7fac462e1cfabb5214f8d35532f44"
   },
   {
-   "path": "photos/book/b22-yakunstore.webp",
-   "size": 51772,
-   "sha256": "4bd8b1f6aeadd0ac05907eaa72bf56b9cd63a5da8986e6b2775dc7ce01ec1549"
-  },
-  {
    "path": "photos/book/b23-chageecup.webp",
    "size": 54364,
    "sha256": "70552c6de086032b9707572fc682ed3391547583d0a2937ab547b0e71fe107bf"
-  },
-  {
-   "path": "photos/book/b23-heyteacup.webp",
-   "size": 30540,
-   "sha256": "d2ee5bd5cf4b2e69a69a0d90fcb0a0d0d5b4e5d7bff090e39c850a6129088945"
   },
   {
    "path": "photos/book/b23-milo.webp",
@@ -178,36 +163,6 @@ self.PRECACHE = {
    "sha256": "7221778763f24fcbad953cdde8ee66b3637a42c2c4b588cb37a96772d953eed1"
   },
   {
-   "path": "photos/book/b24-bengawan.webp",
-   "size": 59282,
-   "sha256": "50732bf35cd8d39e1ccc42d768d7265b438da408567b65a42b748091ca6adb3a"
-  },
-  {
-   "path": "photos/book/b24-crabpaste.webp",
-   "size": 41858,
-   "sha256": "728a85886a831be81ccdb7e14d0dbf3bc360c56a8659e3918fc4965b38ed7f60"
-  },
-  {
-   "path": "photos/book/b24-irvins.webp",
-   "size": 64694,
-   "sha256": "e471df9b34aeee33c0c965b9807c346dcd0de407d73387b0d54aa10c53c94771"
-  },
-  {
-   "path": "photos/book/b24-kaya.webp",
-   "size": 33224,
-   "sha256": "cd0b4082aa8e0a1e20ab2044b232a8d1c1cfe2cd2d7e29ebe3fea22f415d2c70"
-  },
-  {
-   "path": "photos/book/b24-owl.webp",
-   "size": 42744,
-   "sha256": "fd2b13f6234ec7027bbbdda0c61383ff764ce0a9f2d5427c9033961a5f690f89"
-  },
-  {
-   "path": "photos/book/b24-twg.webp",
-   "size": 54590,
-   "sha256": "6a6aa6c0d0b2aa76ce86a4900343e807318f254690e9d3ee7c0c6e6ee56dd5f7"
-  },
-  {
    "path": "photos/book/b26-tekmarket.webp",
    "size": 477166,
    "sha256": "600a7d72bb4776a8052acf90897a7660b3ab80d8f00b8651bec23bf2c7ce6917"
@@ -223,19 +178,9 @@ self.PRECACHE = {
    "sha256": "04baffbcbccdc53b568227e693f2ac8121bc1ae431b75915831a6ac140ed8f94"
   },
   {
-   "path": "photos/book/b29-librarytree.webp",
-   "size": 99172,
-   "sha256": "f4fa207c355bfcb8f36f0bcbc1c74669939e2949748e4e8692b1dcd24060656f"
-  },
-  {
    "path": "photos/book/b30-funan.webp",
    "size": 424914,
    "sha256": "680ddb885e163a032da3a2f56ed1d782b3ae104cda0487026f8492aa7e1631f5"
-  },
-  {
-   "path": "photos/book/b31-mbs.webp",
-   "size": 42840,
-   "sha256": "15810d83e70b3261cb0e86c3d3ee927a29201daa0c4a06d47e4bf86ee7622abc"
   },
   {
    "path": "photos/book/b32-lotus.webp",
@@ -263,19 +208,9 @@ self.PRECACHE = {
    "sha256": "cb43fcd7a6da32d061f5432d4fdb93be37ec4a595fe9eeb08504751d06ce0b71"
   },
   {
-   "path": "photos/book/b35-gardenindoor.webp",
-   "size": 122242,
-   "sha256": "a5d617218cbbfa615d6f86450e466b111cff92351d4ab13626e61e0a301fc6aa"
-  },
-  {
    "path": "photos/book/b35-supertreeday.webp",
    "size": 59982,
    "sha256": "78bd82e05749ecede97ba3c2fccf630c37cd0cad7e99b3486e856a377b2f41e0"
-  },
-  {
-   "path": "photos/book/b35-supertreenight.webp",
-   "size": 293420,
-   "sha256": "8364ca3363a58469b786a726da51840e25c0272364bc62a7321ce85f9db9582d"
   },
   {
    "path": "photos/book/b36-esplanade.webp",
@@ -303,34 +238,14 @@ self.PRECACHE = {
    "sha256": "2b006788660837490919ad9df1187f81fb72f069e332bbd779060f9d4f4473fd"
   },
   {
-   "path": "photos/book/b38-bakery.webp",
-   "size": 61294,
-   "sha256": "52547d68f2dc243dba66e07b659f6e9b7cfe639a35cde375b36a1b5688998645"
-  },
-  {
    "path": "photos/book/b40-fresh.webp",
    "size": 98702,
    "sha256": "33ef0adef47845386f83d39028c1b8b029c15c0847bacac8c7c35454bd9d43cc"
   },
   {
-   "path": "photos/book/b40-market.webp",
-   "size": 61418,
-   "sha256": "768a8519098400b632bd0a950a065f41a2be4fa96dae49f61011445a4c52ca61"
-  },
-  {
    "path": "photos/book/b41-chageesign.webp",
    "size": 113150,
    "sha256": "7132cca70eb9f3e408f423717848020bb849d7824b61dbb7c5730a09d065d9ec"
-  },
-  {
-   "path": "photos/book/b44-merlion.webp",
-   "size": 407472,
-   "sha256": "9b1d633eb985fa180d598957f0a4d8dd49566420bcfbe9c240641e6a6a1d373e"
-  },
-  {
-   "path": "photos/book/b46-kayatoast.webp",
-   "size": 196480,
-   "sha256": "cf7a2eea3c62f1e2cbb83be811f7cd0e2c5c85b35cbe91e94e151d67482ed350"
   },
   {
    "path": "photos/book/b46-lps.webp",
@@ -351,26 +266,6 @@ self.PRECACHE = {
    "path": "photos/book/b48-haji.webp",
    "size": 431182,
    "sha256": "a22be13e3acbd7e50ee6286ef594eb8ac28639c81b981199d79aa18c5d58c094"
-  },
-  {
-   "path": "photos/book/b48-hajishade.webp",
-   "size": 470530,
-   "sha256": "b6f22353b178f54f2810cd6cbfcd584194793787fb38d44f418663d77b28ccf5"
-  },
-  {
-   "path": "photos/book/b48-lantern.webp",
-   "size": 68432,
-   "sha256": "9eb63bf233956b27e1654e71187a7d4a8ad104e9dd07727c0a4b00838840abcb"
-  },
-  {
-   "path": "photos/book/b49-blanco.webp",
-   "size": 61720,
-   "sha256": "56f8e397f9dc32c48e64c064decbe0c99572d00c962a7f6f3d7eb217a4cd6af6"
-  },
-  {
-   "path": "photos/book/b49-blancosign.webp",
-   "size": 41278,
-   "sha256": "6d6a3984ae9cd2759e2f65914b42c42d8ec86306422fd0da021a7864f39d30e8"
   },
   {
    "path": "photos/book/b49-murtabak.webp",
@@ -433,21 +328,6 @@ self.PRECACHE = {
    "sha256": "2195b65eb014c9411811679deb5236baa91be05a9c179a30ce30cc762fac99b1"
   },
   {
-   "path": "photos/book/b59-wings.webp",
-   "size": 22846,
-   "sha256": "0ab043da45f11a4b2e15cb7164bf30feb780e05c4d828598d68355da90a1e807"
-  },
-  {
-   "path": "photos/book/b60-trapizza.webp",
-   "size": 57656,
-   "sha256": "5022643e062d20eb3323bc0383c8ea9f0dbb447cf979b0c430ea95d6986e3ef1"
-  },
-  {
-   "path": "photos/book/b60-trapizzafront.webp",
-   "size": 79086,
-   "sha256": "0b8ac7f5d32987ccaf00933d303c0daa666b277590229a3b411f7c3b45bbab7d"
-  },
-  {
    "path": "photos/book/b61-panda.webp",
    "size": 427880,
    "sha256": "24923d8ac2b2b147bfc7923653c9b948c3868361e068365428f3c566a6e25f88"
@@ -483,11 +363,6 @@ self.PRECACHE = {
    "sha256": "7786bce9960f813d391802c8bb4efb2ba26cfe8fb347dbada7e8560fdbd80e5b"
   },
   {
-   "path": "photos/book/b65-pandarest.webp",
-   "size": 18210,
-   "sha256": "6f033c30947f15e489fec2758e549aab44a65110a54344ecbf5d019bd435e96d"
-  },
-  {
    "path": "photos/extra/arab-street-lamps.webp",
    "size": 490170,
    "sha256": "e5796231df33e11581541b64798b90850a6f6b401fab999f28eeb320da4696b2"
@@ -506,11 +381,6 @@ self.PRECACHE = {
    "path": "photos/extra/funan-urban-farm.webp",
    "size": 220254,
    "sha256": "c6027c5c741a4336e2ea9355335d0c0934a14cf8fb184a81b01c1ea1b4489718"
-  },
-  {
-   "path": "photos/extra/haji-lane-street.webp",
-   "size": 356642,
-   "sha256": "332016e94093b066e77341bce469d2367700b9d37418be22cdf8e311c8b653b7"
   },
   {
    "path": "photos/extra/library-alcove.webp",
@@ -791,6 +661,36 @@ self.PRECACHE = {
    "path": "photos/little-india/tan-teng-niah.webp",
    "size": 342896,
    "sha256": "0d8af3f18c5fdca74d5490308e6dd989ce42fc20316113fa59117c62a9224d12"
+  },
+  {
+   "path": "photos/updates-02/lta-bus.webp",
+   "size": 116120,
+   "sha256": "6e4aa16c5f3cf7d4d690131278bd6e2480a345380b389e9e62656284d76470e2"
+  },
+  {
+   "path": "photos/updates-02/lta-rail.webp",
+   "size": 190064,
+   "sha256": "005e9d5c83b0880875d561b7c6a38f4d3cd564bea6b43c0531cd385bfb37f06d"
+  },
+  {
+   "path": "photos/updates-02/lta-transport-planner.webp",
+   "size": 228660,
+   "sha256": "16d3753d8494e3a249eb5a6c7a7bb57b51559eb95557bab6b336f117714868d9"
+  },
+  {
+   "path": "photos/updates-02/mbs-complex-view.webp",
+   "size": 111312,
+   "sha256": "5e2c01077a7483d3877412fa11990e8ab091ee88252830edccfd6a5314fafa20"
+  },
+  {
+   "path": "photos/updates-02/shoppes-interior.webp",
+   "size": 195014,
+   "sha256": "021317e4c8d0928f337973476cdbf5050c4590de4b087855657c4648c1cececc"
+  },
+  {
+   "path": "photos/updates-02/shoppes-sampan.webp",
+   "size": 201392,
+   "sha256": "732d8bfc67bfc20b3a0336455ba19e3b645dc984291ea4d656d98398b403a880"
   },
   {
    "path": "photos/web/arab.webp",
